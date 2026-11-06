@@ -4,6 +4,7 @@ from ai_service import (
     select_matching_products,
     generate_chat_reply,
 )
+from a2ui_builder import build_product_a2ui
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, Depends
@@ -251,6 +252,7 @@ def chat_message(
         return {
             "text": "Please tell me what you're looking for.",
             "ui": [],
+            "a2ui": [],
         }
 
     # Step 1: Understand the customer's request using Gemini
@@ -289,6 +291,7 @@ def chat_message(
         return {
             "text": generate_chat_reply(user_message, False),
             "ui": [],
+            "a2ui": [],
         }
 
     # Step 7: Prepare real product data for Gemini
@@ -337,6 +340,7 @@ def chat_message(
         return {
             "text": generate_chat_reply(user_message, False),
             "ui": [],
+            "a2ui": [],
         }
 
     # Step 9: Convert database products into UI data
@@ -383,12 +387,26 @@ def chat_message(
             }
         ]
 
-    # Step 11: Return the response to React Native
+        # Step 11: Build A2UI messages from real database products
+    a2ui_messages = []
+
+    for product in products:
+        a2ui_messages.extend(
+            build_product_a2ui(
+                {
+                    "id": product.id,
+                    "name": product.name,
+                    "price": float(product.price),
+                }
+            )
+        )
+
+    # Step 12: Return the response (existing ui + new a2ui)
     return {
         "text": generate_chat_reply(user_message, True),
         "ui": ui,
+        "a2ui": a2ui_messages,
     }
-    
 
 
 

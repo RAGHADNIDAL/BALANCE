@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BALANCE — Curated Culinary &amp; Nutrition Intelligence</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(27, 56, 43, 0.15); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(27, 56, 43, 0.25); }
+    
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+    .typing-dot-1 { animation: pulseDot 1.4s infinite ease-in-out; }
+    .typing-dot-2 { animation: pulseDot 1.4s infinite ease-in-out 0.2s; }
+    .typing-dot-3 { animation: pulseDot 1.4s infinite ease-in-out 0.4s; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#042217",
+            "primary-container": "#1b382b",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#82a291",
+            "primary-fixed": "#c9ead7",
+            "primary-fixed-dim": "#adcebc",
+            "secondary": "#41664e",
+            "secondary-container": "#c2edcd",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#294e37",
+            "secondary-fixed": "#c2edcd",
+            "secondary-fixed-dim": "#a7d0b2",
+            "tertiary": "#391000",
+            "tertiary-container": "#5b1f00",
+            "tertiary-fixed": "#ffdbcd",
+            "tertiary-fixed-dim": "#ffb596",
+            "on-tertiary-container": "#e48052",
+            "surface": "#f2fcf5",
+            "surface-bright": "#f2fcf5",
+            "surface-dim": "#d2dcd6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#ecf6ef",
+            "surface-container": "#e6f0ea",
+            "surface-container-high": "#e1ebe4",
+            "surface-container-highest": "#dbe5de",
+            "on-surface": "#151d1a",
+            "on-surface-variant": "#424844",
+            "outline": "#727974",
+            "outline-variant": "#c2c8c2",
+            "error": "#ba1a1a"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+            serif: ["Playfair Display", "serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container min-h-screen flex flex-col">
+<!-- Interactive Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 transition-all duration-300 ease-out flex items-center gap-3 bg-primary text-on-primary px-6 py-4 rounded-2xl shadow-2xl pointer-events-none" id="cart-toast">
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]">shopping_bag</span>
+<div>
+<p class="text-sm font-semibold" id="toast-title">Added to Bag</p>
+<p class="text-xs text-primary-fixed-dim" id="toast-message">Your selection is updated</p>
+</div>
+<button class="pointer-events-auto ml-2 px-3 py-1 rounded-full bg-primary-container text-secondary-fixed text-xs font-bold hover:bg-secondary transition-colors" onclick="switchTab('cart')">
+      View Bag
+    </button>
+</div>
+<!-- Header Navigation -->
+<header class="fixed top-0 w-full z-40 bg-surface/90 backdrop-blur-xl border-b border-surface-container-highest/60">
+<div class="h-20 w-full px-6 xl:px-12 flex items-center justify-between gap-4">
+<!-- Brand & Primary Nav -->
+<div class="flex items-center gap-10">
+<a class="flex items-center gap-2 group transition-transform active:scale-95" href="#">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-secondary-fixed shadow-sm group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">nest_eco_leaf</span>
+</div>
+<span class="font-serif text-2xl font-bold tracking-tight text-primary">BALANCE</span>
+</a>
+<nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-surface-container-low border border-surface-container-highest/40">
+<a aria-current="page" class="px-5 py-2 rounded-full bg-surface-container-lowest text-primary font-bold text-sm shadow-[0_1px_4px_rgba(27,56,43,0.06)] flex items-center gap-1.5" href="#">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+            Assistant
+          </a>
+<a class="px-5 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-sm font-medium transition-all" href="#">Meal Plans</a>
+<a class="px-5 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-sm font-medium transition-all" href="#">Market &amp; Pantry</a>
+<a class="px-5 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-sm font-medium transition-all" href="#">Insights</a>
+</nav>
+</div>
+<!-- Right Header Actions -->
+<div class="flex items-center gap-3">
+<!-- Target Calorie Ring Pill -->
+<div class="hidden sm:flex items-center gap-3 px-4 py-2 rounded-full bg-surface-container-lowest border border-surface-container-highest/50 shadow-sm">
+<div class="relative w-7 h-7 flex items-center justify-center">
+<svg class="w-7 h-7 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-on-tertiary-container stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="84, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container absolute"></span>
+</div>
+<div class="text-xs">
+<span class="text-on-surface-variant block leading-tight font-medium">Today</span>
+<span class="text-primary font-bold font-mono">1,850 / 2,200 kcal</span>
+</div>
+</div>
+<!-- Live Shopping Bag Button -->
+<button class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-container-lowest border border-surface-container-highest/60 hover:border-secondary hover:bg-surface-container-low transition-all shadow-sm group" onclick="switchTab('cart')">
+<span class="material-symbols-outlined text-[20px] text-secondary group-hover:scale-110 transition-transform">local_mall</span>
+<span class="text-xs font-bold text-primary" id="header-bag-label">3 items • 18.75 JOD</span>
+<span class="flex items-center justify-center w-5 h-5 rounded-full bg-primary text-secondary-fixed text-[11px] font-bold" id="header-bag-count">3</span>
+</button>
+<!-- User Profile Avatar -->
+<div class="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-surface-container-lowest border border-surface-container-highest/50 shadow-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-secondary-fixed flex items-center justify-center text-xs font-bold font-serif">
+            ER
+          </div>
+<span class="hidden md:inline text-xs font-semibold text-primary">Elena R.</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Split-Screen Workspace (Full Bleed Desktop Layout) -->
+<main class="w-full pt-24 pb-12 px-6 xl:px-12 flex-1 flex flex-col">
+<div class="w-full max-w-[1720px] mx-auto flex-1 flex flex-col lg:flex-row gap-8 items-start">
+<!-- ========================================== -->
+<!-- LEFT COLUMN: Intelligent AI Chatbot (~38%) -->
+<!-- ========================================== -->
+<aside class="w-full lg:w-[38%] flex flex-col bg-surface-container-lowest rounded-3xl border border-surface-container-highest/60 shadow-[0_8px_30px_rgba(27,56,43,0.04)] lg:sticky lg:top-24 h-[calc(100vh-120px)] overflow-hidden">
+<!-- Chat Header Meta Bar -->
+<div class="p-5 border-b border-surface-container-high/70 bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-2xl bg-secondary-container/80 flex items-center justify-center text-on-secondary-container shadow-sm">
+<span class="material-symbols-outlined text-[22px]">temp_preferences_custom</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary absolute -bottom-0.5 -right-0.5 ring-2 ring-white"></span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-bold text-primary text-base tracking-tight">BALANCE AI</h3>
+<span class="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant">
+                  Culinary Engine
+                </span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium">Chef &amp; Whole-Food Nutrition Guide</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[11px] font-medium text-secondary flex items-center gap-1 justify-end">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+              Oura Synced
+            </span>
+<span class="text-[11px] text-outline">Post-Workout</span>
+</div>
+</div>
+<!-- Dynamic Context Badge Strip -->
+<div class="px-5 py-2.5 bg-surface-container-low/70 border-b border-surface-container-high/50 flex items-center gap-2 overflow-x-auto text-xs">
+<span class="text-outline font-semibold uppercase text-[10px] tracking-wide whitespace-nowrap">Session Focus:</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-surface-container-highest text-primary font-medium whitespace-nowrap flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container">bolt</span>
+            Post-Workout Fueling
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-surface-container-highest text-primary font-medium whitespace-nowrap">
+            High Protein
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-surface-container-highest text-primary font-medium whitespace-nowrap">
+            Gluten-Conscious
+          </span>
+</div>
+<!-- Chat History Stream -->
+<div class="flex-1 overflow-y-auto p-5 space-y-4" id="chat-stream">
+<!-- Session Timestamp -->
+<div class="text-center">
+<span class="text-[11px] font-medium uppercase tracking-wider text-outline px-3 py-1 rounded-full bg-surface-container-low">
+              Today • 12:45 PM
+            </span>
+</div>
+<!-- User Message Bubble -->
+<div class="flex justify-end pl-6">
+<div class="bg-primary text-on-primary p-4 rounded-2xl rounded-tr-xs shadow-sm max-w-[92%] space-y-1">
+<p class="text-sm leading-relaxed text-on-primary">
+                Hey BALANCE, I just finished a solid 45-min workout! Need a high-protein, nutrient-rich lunch under 650 kcal with good clean carbs and healthy fats.
+              </p>
+<div class="flex items-center justify-end gap-1 text-[10px] text-primary-fixed-dim">
+<span>12:45 PM</span>
+<span class="material-symbols-outlined text-[12px]">done_all</span>
+</div>
+</div>
+</div>
+<!-- AI Assistant Message Bubble -->
+<div class="flex flex-col gap-2 pr-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-primary">BALANCE Nutritionist</span>
+<span class="text-[10px] text-outline font-medium">Just now</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl rounded-tl-xs p-4 text-on-surface space-y-3 border border-surface-container-highest/40">
+<p class="text-sm leading-relaxed text-on-surface">
+                Way to go! To restore your glycogen levels and support muscle repair, I've curated 3 wholesome chef-prepared meals crafted with whole food ingredients, each packing 38g–48g protein.
+              </p>
+<!-- Quick Nutrient Target Breakdown -->
+<div class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-surface-container-lowest border border-surface-container-high/60 text-center">
+<div>
+<span class="block text-[10px] uppercase font-bold text-outline">Target Protein</span>
+<span class="text-sm font-bold text-primary">38g – 48g</span>
+</div>
+<div>
+<span class="block text-[10px] uppercase font-bold text-outline">Clean Carbs</span>
+<span class="text-sm font-bold text-primary">26g – 48g</span>
+</div>
+<div>
+<span class="block text-[10px] uppercase font-bold text-outline">Calorie Cap</span>
+<span class="text-sm font-bold text-secondary">&lt; 540 kcal</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant">
+                Feel free to tap <span class="font-semibold text-primary">Customize Ingredients</span> on any bowl to fine-tune grain bases, dressings, and double-protein portions in real time.
+              </p>
+</div>
+</div>
+<!-- Subtle Animated Typing Indicator Wave -->
+<div class="flex items-center gap-2 py-1 text-on-surface-variant">
+<div class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-low text-xs border border-surface-container-high/40">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary typing-dot-1"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary typing-dot-2"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary typing-dot-3"></span>
+<span class="text-[11px] text-on-surface-variant ml-1 font-medium italic">BALANCE is reviewing fresh seasonal dishes...</span>
+</div>
+</div>
+</div>
+<!-- Suggested Prompt Chips -->
+<div class="px-5 py-2.5 bg-surface-container-lowest border-t border-surface-container-high/60">
+<p class="text-[11px] font-semibold text-outline uppercase tracking-wider mb-2">Suggested adjustments</p>
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-primary text-xs font-medium transition-all active:scale-95 flex items-center gap-1" onclick="handlePromptClick('Make it Dairy-Free')">
+<span class="material-symbols-outlined text-[14px] text-secondary">check</span>
+              Make it Dairy-Free
+            </button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-primary text-xs font-medium transition-all active:scale-95 flex items-center gap-1" onclick="handlePromptClick('Swap carbs for roasted greens')">
+<span class="material-symbols-outlined text-[14px] text-secondary">eco</span>
+              Swap carbs for roasted greens
+            </button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-primary text-xs font-medium transition-all active:scale-95 flex items-center gap-1" onclick="handlePromptClick('Show vegan bowls')">
+<span class="material-symbols-outlined text-[14px] text-secondary">nutrition</span>
+              Show vegan bowls
+            </button>
+</div>
+</div>
+<!-- Chat Input Console -->
+<div class="p-4 bg-surface-container-lowest border-t border-surface-container-highest/60">
+<form class="relative flex items-center bg-surface-container-low rounded-2xl p-1.5 focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition-all border border-surface-container-highest/50" onsubmit="handleChatSubmit(event)">
+<!-- Camera / Photo Upload -->
+<button class="w-9 h-9 flex items-center justify-center rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Snap meal or fridge for analysis" type="button">
+<span class="material-symbols-outlined text-[19px]">photo_camera</span>
+</button>
+<!-- Voice Input -->
+<button class="w-9 h-9 flex items-center justify-center rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Voice dictation" type="button">
+<span class="material-symbols-outlined text-[19px]">mic</span>
+</button>
+<!-- Text Input -->
+<input class="flex-1 bg-transparent border-0 px-2.5 py-1.5 text-sm text-on-surface placeholder:text-outline focus:outline-none" id="chat-input" placeholder="Ask BALANCE or request custom ingredients..." type="text"/>
+<!-- Send Button -->
+<button class="w-9 h-9 rounded-xl bg-primary hover:bg-primary-container text-secondary-fixed flex items-center justify-center transition-all active:scale-90 shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</form>
+<div class="flex items-center justify-between px-2 pt-2 text-[10px] text-outline">
+<span>Holistic whole-food nutrition guidance</span>
+<span class="text-secondary font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 100% Real-Food Verified</span>
+</div>
+</div>
+</aside>
+<!-- ========================================== -->
+<!-- RIGHT COLUMN: Dynamic A2UI Workspace (~62%)-->
+<!-- ========================================== -->
+<section class="w-full lg:w-[62%] flex flex-col gap-6">
+<!-- Workspace Tabs Switcher Header -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-sm border border-surface-container-highest/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-1.5 p-1 rounded-2xl bg-surface-container-low">
+<button class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-primary text-on-primary shadow-sm flex items-center gap-1.5" id="tab-btn-curated" onclick="switchTab('curated')">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+              Curated Recommendations (3)
+            </button>
+<button class="px-4 py-2 rounded-xl text-xs font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all flex items-center gap-1.5" id="tab-btn-customize" onclick="switchTab('customize')">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+              Live Meal Customization
+            </button>
+<button class="px-4 py-2 rounded-xl text-xs font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all flex items-center gap-1.5" id="tab-btn-cart" onclick="switchTab('cart')">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              Smart Cart &amp; Delivery
+            </button>
+</div>
+<div class="flex items-center gap-2 px-3 text-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Delivery to <strong class="text-primary font-bold">Amman, District 1</strong></span>
+</div>
+</div>
+<!-- ==================================== -->
+<!-- TAB 1: CURATED RECOMMENDATIONS STATE -->
+<!-- ==================================== -->
+<div class="flex flex-col gap-6" id="view-curated">
+<!-- Section Hero Banner -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 lg:p-8 shadow-sm border border-surface-container-highest/60 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-3 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-container text-xs font-bold uppercase tracking-wider">
+                  Post-Workout Recovery Bowls
+                </span>
+<span class="text-outline text-xs">•</span>
+<span class="text-xs font-medium text-secondary">Seasonal Winter Harvest</span>
+</div>
+<h1 class="font-serif text-3xl lg:text-4xl font-semibold text-primary">Chef-Crafted Recovery Meals</h1>
+<p class="text-sm text-on-surface-variant mt-1.5 max-w-xl">
+                Wholesome, kitchen-prepared post-workout bowls calibrated for nutrient repletion, easy digestion, and peak energy.
+              </p>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-between gap-2 p-4 rounded-2xl bg-surface-container-low border border-surface-container-highest/60 min-w-[160px]">
+<span class="text-[11px] font-bold text-outline uppercase tracking-wider">Metabolic Match</span>
+<span class="text-2xl font-bold font-serif text-primary">98.4%</span>
+<span class="text-[11px] text-secondary font-semibold">Glycogen Replenish</span>
+</div>
+</div>
+<!-- Meal Card 1: Wild Sumac Salmon & Za'atar Sweet Potato Bowl -->
+<article class="bg-surface-container-lowest rounded-3xl p-6 lg:p-7 border border-surface-container-highest/60 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row gap-6 group">
+<div class="relative w-full md:w-[260px] h-[220px] rounded-2xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img alt="Wild Sumac Salmon &amp; Za'atar Sweet Potato Bowl" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv8YZi8gxV7bPhQFPeNjDjBeBSHx6nEjvO3ZMMiCQL43Rqf0Vam6yKSrPuHaygjxgoK1-tY-jg1F7v46VnYB7sWdl6nL5QG3XWhy9Bghr5Rxo-YMI6tvhutEPfPR4jUdKzjsTSxx_HlTgcDdUpdom2ishgoXpmHBnQZgTfiKIZRDcz_0IRYCNgJvTCkoEz6QiUgdCE3HDr2b4Q56Adm7Y2RC4-v_dd27EnSDppGHA2h5iXrkorQmc"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-primary shadow-sm flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                Chef Favorite
+              </div>
+<div class="absolute bottom-3 left-3 bg-primary/85 backdrop-blur-sm text-on-primary px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase">
+                Wild-Caught Salmon
+              </div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-4 mb-1">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[11px] font-bold text-secondary uppercase tracking-wider">Rich in Omega-3</span>
+<span class="text-outline text-xs">•</span>
+<span class="text-[11px] font-semibold text-outline">Allergens: Fish</span>
+</div>
+<h2 class="font-serif text-2xl font-bold text-primary group-hover:text-secondary transition-colors">
+                      Wild Sumac Salmon &amp; Za'atar Sweet Potato Bowl
+                    </h2>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="text-2xl font-bold font-serif text-primary">9.50 <span class="text-sm font-sans font-semibold text-on-surface-variant">JOD</span></span>
+<span class="block text-[11px] text-outline font-medium">12-min prep</span>
+</div>
+</div>
+<!-- Color-Coded Macro Badges -->
+<div class="grid grid-cols-4 gap-2 my-3">
+<div class="bg-surface-container-low p-2 rounded-xl text-center">
+<span class="block text-[10px] text-outline uppercase font-semibold">Calories</span>
+<span class="text-base font-bold text-primary">540</span>
+<span class="block text-[10px] text-outline">kcal</span>
+</div>
+<div class="bg-tertiary-fixed/40 p-2 rounded-xl text-center">
+<span class="block text-[10px] text-tertiary-container uppercase font-bold">Protein</span>
+<span class="text-base font-bold text-tertiary-container">46g</span>
+<span class="block text-[10px] text-on-tertiary-container font-medium">Target Met</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-xl text-center">
+<span class="block text-[10px] text-outline uppercase font-semibold">Carbs</span>
+<span class="text-base font-bold text-primary">42g</span>
+<span class="block text-[10px] text-outline">Slow Burn</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-xl text-center">
+<span class="block text-[10px] text-outline uppercase font-semibold">Healthy Fats</span>
+<span class="text-base font-bold text-secondary">19g</span>
+<span class="block text-[10px] text-outline">Olive &amp; EPA</span>
+</div>
+</div>
+<!-- Dietary Tags -->
+<div class="flex items-center gap-1.5 flex-wrap mb-2 text-xs">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-semibold">Gluten-Free</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium">Dairy-Free</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium">Anti-Inflammatory</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface font-semibold">Ingredients:</strong> Pan-seared wild sockeye salmon fillet seasoned with sumac, roasted za'atar sweet potato cubes, tri-color quinoa, steamed Tuscan lacinato kale, and citrus garlic tahini dressing.
+                </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-between gap-3 pt-4 border-t border-surface-container-high/60 mt-3">
+<button class="px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container-high text-primary font-semibold text-xs flex items-center gap-1.5 transition-colors" onclick="openCustomizerFor('salmon')">
+<span class="material-symbols-outlined text-[17px]">tune</span>
+                  Customize Ingredients
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-bold text-xs flex items-center gap-2 shadow-sm transition-all active:scale-95" onclick="addToBag('Wild Sumac Salmon Bowl', 9.50)">
+<span class="material-symbols-outlined text-[17px]">add_shopping_cart</span>
+                  Add to Cart • 9.50 JOD
+                </button>
+</div>
+</div>
+</article>
+<!-- Meal Card 2: Herb-Charred Free-Range Chicken & Citrus Tahini Bowl -->
+<article class="bg-surface-container-lowest rounded-3xl p-6 lg:p-7 border border-surface-container-highest/60 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row gap-6 group">
+<div class="relative w-full md:w-[260px] h-[220px] rounded-2xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img alt="Herb-Charred Free-Range Chicken &amp; Citrus Tahini Bowl" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClcro_FJ5C6oFlcPYh_agpStSnnFLXaAPNG1CJDCCjjl6o6CiNm8NJa9FMvhX0dAGKTwUMbkEV1nyZX-V3dxMLfkey_q3Hd-dWYl9sp39p3CH7PMYB77_3RAtzuAK8SnVYGPbOXs8Bq-G6urAJiqM3CCv50zTZ26Ie_Q6YXUbp1ROIFX8B26oT9XsngRJfp4yZC5ubyPkFbkCyjazELeAzVaFaDMobHY3TyW3HlDmYQVw38QHbNrM"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-primary shadow-sm flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                Lean Protein Peak
+              </div>
+<div class="absolute bottom-3 left-3 bg-primary/85 backdrop-blur-sm text-on-primary px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase">
+                Pasture-Raised
+              </div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-4 mb-1">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[11px] font-bold text-secondary uppercase tracking-wider">High Leucine Synthesis</span>
+<span class="text-outline text-xs">•</span>
+<span class="text-[11px] font-semibold text-outline">Allergens: Sesame</span>
+</div>
+<h2 class="font-serif text-2xl font-bold text-primary group-hover:text-secondary transition-colors">
+                      Herb-Charred Free-Range Chicken &amp; Citrus Tahini Bowl
+                    </h2>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="text-2xl font-bold font-serif text-primary">8.25 <span class="text-sm font-sans font-semibold text-on-surface-variant">JOD</span></span>
+<span class="block text-[11px] text-outline font-medium">10-min prep</span>
+</div>
+</div>
+<!-- Macro Badges -->
+<div class="grid grid-cols-4 gap-2 my-3">
+<div class="bg-surface-container-low p-2 rounded-xl text-center">
+<span class="block text-[10px] text-outline uppercase font-semibold">Calories</span>
+<span class="text-base font-bold text-primary">490</span>
+<span class="block text-[10px] text-outline">kcal</span>
+</div>
+<div class="bg-tertiary-fixed/40 p-2 rounded-xl text-center">
+<span class="block text-[10px] text-tertiary-container uppercase font-bold">Protein</span>
+<span class="text-base font-bold text-tertiary-container">48g</span>
+<span class="block text-[10px] text-on-tertiary-container font-medium">Pure Lean</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-xl text-center">
+<span class="block text-[10px] text-outline uppercase font-semibold">Carbs</span>
+<span class="text-base font-bold text-primary">26g</span>
+<span class="block text-[10px] text-outline">Low Glycemic</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-xl text-center">
+<span class="block text-[10px] text-outline uppercase font-semibold">Healthy Fats</span>
+<span class="text-base font-bold text-secondary">18g</span>
+<span class="block text-[10px] text-outline">Hass Avocado</span>
+</div>
+</div>
+<!-- Dietary Tags -->
+<div class="flex items-center gap-1.5 flex-wrap mb-2 text-xs">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-semibold">Gluten-Free</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium">Grain-Free</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium">Keto-Friendly</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface font-semibold">Ingredients:</strong> Charred free-range chicken breast with oregano &amp; thyme, ripe sliced Hass avocado, organic heirloom cherry tomatoes, baby arugula, hemp hearts, and cold-pressed citrus tahini.
+                </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-between gap-3 pt-4 border-t border-surface-container-high/60 mt-3">
+<button class="px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container-high text-primary font-semibold text-xs flex items-center gap-1.5 transition-colors" onclick="openCustomizerFor('chicken')">
+<span class="material-symbols-outlined text-[17px]">tune</span>
+                  Customize Ingredients
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-bold text-xs flex items-center gap-2 shadow-sm transition-all active:scale-95" onclick="addToBag('Herb-Charred Chicken Bowl', 8.25)">
+<span class="material-symbols-outlined text-[17px]">add_shopping_cart</span>
+                  Add to Cart • 8.25 JOD
+                </button>
+</div>
+</div>
+</article>
+<!-- Meal Card 3: Pomegranate-Glazed Crispy Tofu & Edamame Quinoa -->
+<article class="bg-surface-container-lowest rounded-3xl p-6 lg:p-7 border border-surface-container-highest/60 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row gap-6 group">
+<div class="relative w-full md:w-[260px] h-[220px] rounded-2xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img alt="Pomegranate-Glazed Crispy Tofu &amp; Edamame Quinoa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL_sps1lNzYilpNWOOjTHqPLwdVqFgIScUDkR0KuHogZDuuhpnmu3hkJtuYE239fmVywY0blkZZAIPwdcVV0FDg1mjVjEwsBIOkVpvx1hFKfyCMSrhltTaMC6BkkOtti9pK-JJjqZo-xG2J4TyCaHefg37DnZ4ApwTO3hguhRxIvuNmIx4CuoaoK5yVlsLyWZaBXWGZ25PdOIz4viqouu223c_drZwyoNV8wsfIQlwv8iiNagrpu4"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-primary shadow-sm flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                100% Plant-Powered
+              </div>
+<div class="absolute bottom-3 left-3 bg-primary/85 backdrop-blur-sm text-on-primary px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase">
+                Organic Non-GMO
+              </div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-4 mb-1">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[11px] font-bold text-secondary uppercase tracking-wider">Antioxidant Rich</span>
+<span class="text-outline text-xs">•</span>
+<span class="text-[11px] font-semibold text-outline">Allergens: Soy</span>
+</div>
+<h2 class="font-serif text-2xl font-bold text-primary group-hover:text-secondary transition-colors">
+                      Pomegranate-Glazed Crispy Tofu &amp; Edamame Quinoa
+                    </h2>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="text-2xl font-bold font-serif text-primary">7.75 <span class="text-sm font-sans font-semibold text-on-surface-variant">JOD</span></span>
+<span class="block text-[11px] text-outline font-medium">8-min prep</span>
+</div>
+</div>
+<!-- Macro Badges -->
+<div class="grid grid-cols-4 gap-2 my-3">
+<div class="bg-surface-container-low p-2 rounded-xl text-center">
+<span class="block text-[10px] text-outline uppercase font-semibold">Calories</span>
+<span class="text-base font-bold text-primary">510</span>
+<span class="block text-[10px] text-outline">kcal</span>
+</div>
+<div class="bg-tertiary-fixed/40 p-2 rounded-xl text-center">
+<span class="block text-[10px] text-tertiary-container uppercase font-bold">Protein</span>
+<span class="text-base font-bold text-tertiary-container">38g</span>
+<span class="block text-[10px] text-on-tertiary-container font-medium">Complete Amino</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-xl text-center">
+<span class="block text-[10px] text-outline uppercase font-semibold">Carbs</span>
+<span class="text-base font-bold text-primary">48g</span>
+<span class="block text-[10px] text-outline">Fiber Heavy</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-xl text-center">
+<span class="block text-[10px] text-outline uppercase font-semibold">Healthy Fats</span>
+<span class="text-base font-bold text-secondary">16g</span>
+<span class="block text-[10px] text-outline">Toasted Sesame</span>
+</div>
+</div>
+<!-- Dietary Tags -->
+<div class="flex items-center gap-1.5 flex-wrap mb-2 text-xs">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-semibold">Vegan</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-semibold">Gluten-Free</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium">High Prebiotic</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface font-semibold">Ingredients:</strong> Pan-crisped organic tofu cubes drizzled with tart pomegranate molasses glaze, warm steamed edamame, tri-color quinoa, roasted king oyster mushrooms, and toasted sesame seeds.
+                </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-between gap-3 pt-4 border-t border-surface-container-high/60 mt-3">
+<button class="px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container-high text-primary font-semibold text-xs flex items-center gap-1.5 transition-colors" onclick="openCustomizerFor('tofu')">
+<span class="material-symbols-outlined text-[17px]">tune</span>
+                  Customize Ingredients
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-bold text-xs flex items-center gap-2 shadow-sm transition-all active:scale-95" onclick="addToBag('Pomegranate Crispy Tofu Bowl', 7.75)">
+<span class="material-symbols-outlined text-[17px]">add_shopping_cart</span>
+                  Add to Cart • 7.75 JOD
+                </button>
+</div>
+</div>
+</article>
+</div>
+<!-- ==================================== -->
+<!-- TAB 2: LIVE MEAL CUSTOMIZATION STATE -->
+<!-- ==================================== -->
+<div class="hidden flex flex-col gap-6" id="view-customize">
+<div class="bg-surface-container-lowest rounded-3xl p-6 lg:p-8 border border-surface-container-highest/60 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-surface-container-high">
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Interactive Culinary Studio</span>
+<h2 class="font-serif text-3xl font-bold text-primary mt-1" id="builder-title">Customizing: Wild Sumac Salmon Bowl</h2>
+<p class="text-xs text-on-surface-variant mt-1">Adjust portion sizes, base grains, and nutrient boosters with live recalculation.</p>
+</div>
+<div class="p-3 rounded-2xl bg-surface-container-low border border-surface-container-highest flex items-center gap-4">
+<div class="text-right">
+<span class="text-[10px] font-bold text-outline uppercase block">Recalculated Total</span>
+<span class="text-2xl font-bold font-serif text-primary" id="builder-price">9.50 JOD</span>
+</div>
+<div class="text-right pl-3 border-l border-surface-container-highest">
+<span class="text-[10px] font-bold text-outline uppercase block">Live Calories</span>
+<span class="text-2xl font-bold font-serif text-secondary" id="builder-calories">540 kcal</span>
+</div>
+</div>
+</div>
+<!-- Customizer Ingredient Groups -->
+<div class="py-6 space-y-6">
+<!-- 1. Protein Options -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<h4 class="text-sm font-bold text-primary uppercase tracking-wide flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-tertiary-fixed text-tertiary-container flex items-center justify-center text-xs">1</span>
+                    Protein Portion &amp; Boosters
+                  </h4>
+<span class="text-xs text-outline font-medium">Target: 46g+ Bioavailable Protein</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-primary">Standard Wild Salmon (160g)</p>
+<p class="text-xs text-on-surface-variant">Includes 34g protein, high Omega-3</p>
+</div>
+<span class="text-xs font-bold text-secondary px-2.5 py-1 rounded-full bg-surface-container-lowest">Included</span>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-primary">+ Extra Wild Salmon (+60g)</p>
+<p class="text-xs text-on-surface-variant">+14g Protein, +110 kcal</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-primary">+2.20 JOD</span>
+<input class="w-5 h-5 accent-primary rounded cursor-pointer" id="mod-extra-protein" onchange="updateCustomizer()" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Carbohydrate Base Selection -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<h4 class="text-sm font-bold text-primary uppercase tracking-wide flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant flex items-center justify-center text-xs">2</span>
+                    Carbohydrate &amp; Grain Base
+                  </h4>
+<span class="text-xs text-outline font-medium">Glycogen Recovery</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<label class="p-4 rounded-2xl bg-surface-container-low border-2 border-primary/60 cursor-pointer flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-primary">Tri-Color Quinoa &amp; Sweet Potato</span>
+<input checked="" class="accent-primary" name="base-choice" onchange="updateCustomizer()" type="radio"/>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Standard recovery balance (42g carbs)</p>
+<span class="text-xs font-semibold text-secondary mt-2">Default Base</span>
+</label>
+<label class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high hover:border-secondary cursor-pointer flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-primary">Forbidden Black Rice</span>
+<input class="accent-primary" id="mod-black-rice" name="base-choice" onchange="updateCustomizer()" type="radio"/>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Dense anthocyanins (+0.40 JOD, +30 kcal)</p>
+<span class="text-xs font-semibold text-primary mt-2">+0.40 JOD</span>
+</label>
+<label class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high hover:border-secondary cursor-pointer flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-primary">Cauliflower Herb Rice</span>
+<input class="accent-primary" id="mod-cauli" name="base-choice" onchange="updateCustomizer()" type="radio"/>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Low-carb Keto mode (-160 kcal, -28g carbs)</p>
+<span class="text-xs font-semibold text-secondary mt-2">Free Swap</span>
+</label>
+</div>
+</div>
+<!-- 3. Fresh Greens & Superfood Add-ons -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<h4 class="text-sm font-bold text-primary uppercase tracking-wide flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center text-xs">3</span>
+                    Greens, Seeds &amp; Dressings
+                  </h4>
+<span class="text-xs text-outline font-medium">Micronutrient Boost</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-primary">Double Massaged Tuscan Kale</p>
+<p class="text-xs text-on-surface-variant">Packed with Iron, Magnesium &amp; Vitamin K</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-secondary">Free</span>
+<input class="w-5 h-5 accent-primary rounded cursor-pointer" id="mod-double-kale" onchange="updateCustomizer()" type="checkbox"/>
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-primary">Electrolyte Pink Salt Garlic Tahini</p>
+<p class="text-xs text-on-surface-variant">Double house dressing on the side (+40 kcal)</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-primary">+0.60 JOD</span>
+<input class="w-5 h-5 accent-primary rounded cursor-pointer" id="mod-extra-dressing" onchange="updateCustomizer()" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Customizer CTAs -->
+<div class="pt-6 border-t border-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-4">
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-semibold text-xs transition-colors" onclick="switchTab('curated')">
+                ← Return to All Recommendations
+              </button>
+<div class="flex items-center gap-3">
+<button class="px-7 py-3 rounded-full bg-primary hover:bg-primary-container text-on-primary font-bold text-xs flex items-center gap-2 shadow-lg transition-all active:scale-95" onclick="saveAndAddCustomMeal()">
+<span class="material-symbols-outlined text-[18px]">done</span>
+                  Save &amp; Add Custom Bowl to Order
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================================== -->
+<!-- TAB 3: SMART CART & DELIVERY STATE  -->
+<!-- ==================================== -->
+<div class="hidden flex flex-col gap-6" id="view-cart">
+<div class="bg-surface-container-lowest rounded-3xl p-6 lg:p-8 border border-surface-container-highest/60 shadow-sm">
+<div class="flex items-center justify-between pb-6 border-b border-surface-container-high">
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Eco-Chilled Order Review</span>
+<h2 class="font-serif text-3xl font-bold text-primary mt-1">Your Curated Fuel Bag</h2>
+<p class="text-xs text-on-surface-variant mt-1">Packaged fresh in 100% compostable insulated mycelium trays.</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-xs font-bold">
+                Ready for Dispatch
+              </span>
+</div>
+<!-- Bag Itemized List -->
+<div class="py-6 space-y-4">
+<!-- Cart Item 1 -->
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv8YZi8gxV7bPhQFPeNjDjBeBSHx6nEjvO3ZMMiCQL43Rqf0Vam6yKSrPuHaygjxgoK1-tY-jg1F7v46VnYB7sWdl6nL5QG3XWhy9Bghr5Rxo-YMI6tvhutEPfPR4jUdKzjsTSxx_HlTgcDdUpdom2ishgoXpmHBnQZgTfiKIZRDcz_0IRYCNgJvTCkoEz6QiUgdCE3HDr2b4Q56Adm7Y2RC4-v_dd27EnSDppGHA2h5iXrkorQmc"/>
+</div>
+<div>
+<h4 class="text-sm font-bold text-primary">Wild Sumac Salmon &amp; Sweet Potato Bowl</h4>
+<p class="text-xs text-on-surface-variant">Qty: 1 • Tri-Color Quinoa Base • Zero Gluten</p>
+</div>
+</div>
+<div class="text-right flex items-center sm:block justify-between w-full sm:w-auto">
+<span class="text-sm font-bold text-primary font-serif">9.50 JOD</span>
+<span class="block text-[11px] text-secondary font-medium">540 kcal</span>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClcro_FJ5C6oFlcPYh_agpStSnnFLXaAPNG1CJDCCjjl6o6CiNm8NJa9FMvhX0dAGKTwUMbkEV1nyZX-V3dxMLfkey_q3Hd-dWYl9sp39p3CH7PMYB77_3RAtzuAK8SnVYGPbOXs8Bq-G6urAJiqM3CCv50zTZ26Ie_Q6YXUbp1ROIFX8B26oT9XsngRJfp4yZC5ubyPkFbkCyjazELeAzVaFaDMobHY3TyW3HlDmYQVw38QHbNrM"/>
+</div>
+<div>
+<h4 class="text-sm font-bold text-primary">Herb-Charred Chicken &amp; Avocado Harvest</h4>
+<p class="text-xs text-on-surface-variant">Qty: 1 • High Leucine • Extra Tahini</p>
+</div>
+</div>
+<div class="text-right flex items-center sm:block justify-between w-full sm:w-auto">
+<span class="text-sm font-bold text-primary font-serif">8.25 JOD</span>
+<span class="block text-[11px] text-secondary font-medium">490 kcal</span>
+</div>
+</div>
+<!-- Cart Item 3: Beverage -->
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest border border-surface-container-highest flex items-center justify-center text-on-tertiary-container flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">water_drop</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-primary">Cold-Pressed Citrus &amp; Pink Salt Electrolyte Tonic</h4>
+<p class="text-xs text-on-surface-variant">Qty: 1 • Potassium + Magnesium Recovery</p>
+</div>
+</div>
+<div class="text-right flex items-center sm:block justify-between w-full sm:w-auto">
+<span class="text-sm font-bold text-primary font-serif">1.00 JOD</span>
+<span class="block text-[11px] text-secondary font-medium">25 kcal</span>
+</div>
+</div>
+</div>
+<!-- Delivery & Address Block -->
+<div class="p-5 rounded-2xl bg-surface-container-low/70 border border-surface-container-high mb-6 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">location_on</span>
+<div>
+<h5 class="text-xs font-bold text-primary">Delivery Address: Amman, District 1</h5>
+<p class="text-[11px] text-on-surface-variant">Building 14, 5th Circle • Apt 302</p>
+</div>
+</div>
+<button class="text-xs font-bold text-secondary hover:underline">Change</button>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-surface-container-high/60 text-xs">
+<span class="text-on-surface-variant">Estimated Kitchen Time &amp; Dispatch:</span>
+<span class="font-bold text-primary">Arrives in ~28 mins (1:15 PM)</span>
+</div>
+</div>
+<!-- Financial Summary & Checkout -->
+<div class="pt-4 border-t border-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-4">
+<div>
+<span class="text-[11px] font-bold text-outline uppercase block">Order Total (Taxes Included)</span>
+<span class="text-3xl font-bold font-serif text-primary" id="cart-total-display">18.75 JOD</span>
+</div>
+<button class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2" onclick="showToastNotification('Proceeding to Chilled Checkout...')">
+<span class="material-symbols-outlined text-[19px]">lock</span>
+                Proceed to Chilled Checkout • 18.75 JOD
+              </button>
+</div>
+</div>
+</div>
+<!-- Fast Chilled Eco Delivery Transparency Banner -->
+<div class="bg-surface-container-low rounded-3xl p-6 border border-surface-container-highest/60 flex flex-col md:flex-row items-center justify-between gap-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-lowest flex items-center justify-center text-secondary shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[26px]">local_shipping</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-primary">Eco-Chilled Fleet Active in Amman</h4>
+<p class="text-xs text-on-surface-variant">Prepared within 2 hours of arrival in 100% compostable mycelium packaging.</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<span class="text-[10px] uppercase font-bold text-outline block">Delivery Window</span>
+<span class="text-xs font-bold text-primary font-mono">1:15 PM • ~28 mins</span>
+</div>
+<button class="px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-white text-primary text-xs font-bold border border-surface-container-highest shadow-sm transition-all" onclick="showToastNotification('Live eco-courier GPS tracking initialized')">
+              Track Courier
+            </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Clean Editorial Footer -->
+<footer class="w-full bg-surface-container-low py-6 border-t border-surface-container-highest/60">
+<div class="w-full max-w-[1720px] mx-auto px-6 xl:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">nest_eco_leaf</span>
+<span class="font-serif font-bold text-primary text-sm">BALANCE</span>
+<span class="text-outline text-xs ml-2">— Curated Culinary &amp; Nutrition Intelligence</span>
+</div>
+<div class="flex items-center gap-6 text-xs text-on-surface-variant font-medium">
+<a class="hover:text-primary transition-colors" href="#">Seasonal Farmers &amp; Producers</a>
+<a class="hover:text-primary transition-colors" href="#">Nutritional Transparency</a>
+<a class="hover:text-primary transition-colors" href="#">Dietary Standards</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="text-xs text-outline font-medium">
+        © 2025 BALANCE Wellness Inc. Amman, Jordan.
+      </div>
+</div>
+</footer>
+<!-- Interactive JavaScript Logic -->
+<script>
+    // Tab Switching Logic
+    function switchTab(tabId) {
+      const views = ['curated', 'customize', 'cart'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const btn = document.getElementById(`tab-btn-${v}`);
+        if (v === tabId) {
+          el.classList.remove('hidden');
+          btn.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-primary text-on-primary shadow-sm flex items-center gap-1.5";
+        } else {
+          el.classList.add('hidden');
+          btn.className = "px-4 py-2 rounded-xl text-xs font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all flex items-center gap-1.5";
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Dynamic Toast Notification
+    function showToastNotification(message, title = 'Notification') {
+      const toast = document.getElementById('cart-toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-y-28', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-28', 'opacity-0');
+      }, 3400);
+    }
+
+    let bagCount = 3;
+    let bagTotal = 18.75;
+
+    function addToBag(itemName, price) {
+      bagCount++;
+      bagTotal += price;
+      document.getElementById('header-bag-count').textContent = bagCount;
+      document.getElementById('header-bag-label').textContent = `${bagCount} items • ${bagTotal.toFixed(2)} JOD`;
+      document.getElementById('cart-total-display').textContent = `${bagTotal.toFixed(2)} JOD`;
+      showToastNotification(`Added ${itemName} (${price.toFixed(2)} JOD)`, 'Added to Fuel Bag');
+    }
+
+    // Customizer Modal State
+    let activeDish = {
+      name: "Wild Sumac Salmon Bowl",
+      basePrice: 9.50,
+      baseCals: 540
+    };
+
+    function openCustomizerFor(dishKey) {
+      if (dishKey === 'salmon') {
+        activeDish = { name: "Wild Sumac Salmon & Sweet Potato Bowl", basePrice: 9.50, baseCals: 540 };
+      } else if (dishKey === 'chicken') {
+        activeDish = { name: "Herb-Charred Chicken & Citrus Tahini Bowl", basePrice: 8.25, baseCals: 490 };
+      } else if (dishKey === 'tofu') {
+        activeDish = { name: "Pomegranate Crispy Tofu & Edamame Bowl", basePrice: 7.75, baseCals: 510 };
+      }
+      document.getElementById('builder-title').textContent = `Customizing: ${activeDish.name}`;
+      updateCustomizer();
+      switchTab('customize');
+    }
+
+    function updateCustomizer() {
+      let price = activeDish.basePrice;
+      let cals = activeDish.baseCals;
+
+      if (document.getElementById('mod-extra-protein').checked) {
+        price += 2.20;
+        cals += 110;
+      }
+
+      if (document.getElementById('mod-black-rice').checked) {
+        price += 0.40;
+        cals += 30;
+      } else if (document.getElementById('mod-cauli').checked) {
+        cals -= 160;
+      }
+
+      if (document.getElementById('mod-extra-dressing').checked) {
+        price += 0.60;
+        cals += 40;
+      }
+
+      document.getElementById('builder-price').textContent = `${price.toFixed(2)} JOD`;
+      document.getElementById('builder-calories').textContent = `${cals} kcal`;
+    }
+
+    function saveAndAddCustomMeal() {
+      const priceText = document.getElementById('builder-price').textContent;
+      const priceVal = parseFloat(priceText);
+      addToBag(`Custom ${activeDish.name}`, priceVal);
+      switchTab('cart');
+    }
+
+    // Chatbot Prompt Interactions
+    function handlePromptClick(promptText) {
+      document.getElementById('chat-input').value = promptText;
+      processChatMessage(promptText);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      processChatMessage(val);
+      input.value = '';
+    }
+
+    function processChatMessage(userText) {
+      const stream = document.getElementById('chat-stream');
+
+      // Append user bubble
+      const userBubble = document.createElement('div');
+      userBubble.className = "flex justify-end pl-6";
+      userBubble.innerHTML = `
+        <div class="bg-primary text-on-primary p-4 rounded-2xl rounded-tr-xs shadow-sm max-w-[92%] space-y-1">
+          <p class="text-sm leading-relaxed text-on-primary">${escapeHtml(userText)}</p>
+          <div class="flex items-center justify-end gap-1 text-[10px] text-primary-fixed-dim">
+            <span>Just now</span>
+            <span class="material-symbols-outlined text-[12px]">done</span>
+          </div>
+        </div>
+      `;
+      stream.appendChild(userBubble);
+      stream.scrollTop = stream.scrollHeight;
+
+      // Simulated assistant reply
+      setTimeout(() => {
+        const aiBubble = document.createElement('div');
+        aiBubble.className = "flex flex-col gap-2 pr-4";
+        aiBubble.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-primary">BALANCE Nutritionist</span>
+            <span class="text-[10px] text-outline font-medium">Just now</span>
+          </div>
+          <div class="bg-surface-container-low rounded-2xl rounded-tl-xs p-4 text-on-surface space-y-2 border border-surface-container-highest/40">
+            <p class="text-sm leading-relaxed text-on-surface">
+              Perfect! I've calibrated your recovery dishes for: <em>"${escapeHtml(userText)}"</em>. All active recipes match your 650 kcal limit and maximize post-workout glycogen synthesis.
+            </p>
+          </div>
+        `;
+        stream.appendChild(aiBubble);
+        stream.scrollTop = stream.scrollHeight;
+      }, 700);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+  </script>
+</body></html>

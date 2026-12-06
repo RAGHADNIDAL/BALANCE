@@ -14,6 +14,7 @@ import type { ImageSourcePropType } from 'react-native';
 
 import { COLORS } from '../constants/colors';
 import BalanceLogo from '../components/BalanceLogo';
+import InBodyScreen from '../components/InBodyScreen';
 
 // Meal data and local image assets
 type Meal = {
@@ -63,14 +64,23 @@ const normalizeIndex = (value: number) => {
   return ((value % meals.length) + meals.length) % meals.length;
 };
 
+// Button names: change them here
+const BROWSE_BUTTON_LABEL = 'Order Meals';
+const ASSISTANT_BUTTON_LABEL = 'Ask AI Assistant';
+
 export default function WelcomeScreen({
-  onStart,
+  onBrowseMeals,
+  onAskAssistant,
 }: {
-  onStart: () => void;
+  // Main button: go to the meals page
+  onBrowseMeals: () => void;
+  // Second button: go to the AI assistant chat
+  onAskAssistant: () => void;
 }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [message, setMessage] = useState('');
+    // The free InBody analysis opens as a full screen
+  const [inbodyOpen, setInbodyOpen] = useState(false);
 
   // Intro screen visibility
 const [showIntro, setShowIntro] = useState(false);
@@ -349,8 +359,6 @@ const [showIntro, setShowIntro] = useState(false);
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        
-
         {/* Brand header */}
         <View style={styles.header}>
           <View style={styles.brandContainer}>
@@ -503,47 +511,66 @@ const [showIntro, setShowIntro] = useState(false);
           </Text>
         </Pressable>
 
-        {/* Primary action */}
-       
-        {/* Primary action - Open authentication screen */}
+        {/* Primary action - the meals page (easiest way) */}
         <Pressable
           style={({ pressed }) => [
             styles.mainButton,
             pressed && styles.pressedButton,
           ]}
-          onPress={onStart}
+          onPress={onBrowseMeals}
           accessibilityRole="button"
-          accessibilityLabel="Find My Balance"
+          accessibilityLabel={BROWSE_BUTTON_LABEL}
         >
           <Text style={styles.mainButtonText}>
-            Find My Balance →
+            {BROWSE_BUTTON_LABEL} →
           </Text>
         </Pressable>
 
-        {/* AI assistant action - Temporary preview */}
-        <Pressable
-          style={({ pressed }) => [
-            styles.secondaryButton,
-            pressed && styles.pressedButton,
-          ]}
-          onPress={() =>
-            setMessage('AI Assistant coming soon!')
-          }
-          accessibilityRole="button"
-          accessibilityLabel="Explore AI Assistant"
-        >
-          <Text style={styles.secondaryText}>
-            ✧ Explore AI Assistant
-          </Text>
-        </Pressable>
+        {/* Second row: AI assistant + InBody, side by side */}
+        <View style={styles.secondaryRow}>
+          <Pressable
+            style={({ pressed }) => [
+              styles.secondaryButton,
+              pressed && styles.pressedButton,
+            ]}
+            onPress={onAskAssistant}
+            accessibilityRole="button"
+            accessibilityLabel={ASSISTANT_BUTTON_LABEL}
+          >
+            <Text
+              style={styles.secondaryText}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+            >
+              ✧ {ASSISTANT_BUTTON_LABEL}
+            </Text>
+          </Pressable>
 
-        {/* Feedback message */}
-        {message !== '' && (
-          <Text style={styles.feedback}>
-            {message}
-          </Text>
-        )}
+          <Pressable
+            style={({ pressed }) => [
+              styles.secondaryButton,
+              pressed && styles.pressedButton,
+            ]}
+            onPress={() => setInbodyOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel="Free InBody analysis"
+          >
+            <Text
+              style={styles.secondaryText}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+            >
+              ◈ InBody Analysis
+            </Text>
+          </Pressable>
+        </View>
       </ScrollView>
+
+      <InBodyScreen
+        visible={inbodyOpen}
+        onClose={() => setInbodyOpen(false)}
+      />
+
 
       {/* Animated intro overlay */}
       {showIntro && (
@@ -609,7 +636,6 @@ introOverlay: {
     maxWidth: 350,
     height: 145,
   },
-
   // Header layout
   header: {
     flexDirection: 'row',
@@ -842,10 +868,23 @@ titleItalic: {
     fontWeight: '700',
   },
 
-  // Secondary button
+   // Row that holds the two small buttons
+  secondaryRow: {
+    flexDirection: 'row',
+    gap: 12,
+    marginTop: 14,
+  },
+
+  // Small outlined button (thin green frame)
   secondaryButton: {
-    padding: 18,
+    flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.forest,
+    borderRadius: 30,
+    paddingVertical: 14,
+    paddingHorizontal: 8,
   },
 
   secondaryText: {
@@ -866,5 +905,41 @@ titleItalic: {
   pressedButton: {
     opacity: 0.75,
     transform: [{ scale: 0.97 }],
+  },
+    // Free InBody button
+  freeButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: COLORS.forest,
+    borderRadius: 35,
+    paddingVertical: 16,
+    marginTop: 4,
+  },
+  freeButtonText: {
+    color: COLORS.primary,
+    fontSize: 20,
+    fontWeight: '900',
+  },
+  freeBadge: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginLeft: 10,
+  },
+  freeBadgeText: {
+    color: COLORS.white,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1,
+  },
+    // InBody button: same look as the assistant button, but closer to it
+  inbodyButton: {
+    paddingHorizontal: 18,
+    paddingBottom: 18,
+    paddingTop: 0,
+    alignItems: 'center',
   },
 });

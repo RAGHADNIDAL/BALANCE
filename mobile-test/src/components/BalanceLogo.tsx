@@ -46,6 +46,8 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
+    direction: 'ltr',
+
   },
   textContainer: {
     marginLeft: 2,

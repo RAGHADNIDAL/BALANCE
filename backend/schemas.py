@@ -41,6 +41,11 @@ class ProductResponse(BaseModel):
     id: int
     category_id: int
     category_name: str
+    # Used by the meals page
+    category_slug: str | None = None
+    meal_type: str | None = None
+    image_url: str | None = None
+    customizable: bool = False
     name: str
     description: str | None
     price: str
@@ -50,8 +55,15 @@ class ProductResponse(BaseModel):
     fat_g: str | None
     is_available: bool
 
+class ChatHistoryItem(BaseModel):
+    role: str  # "user" or "assistant"
+    text: str
+    shown_products: list[str] = []
+
+
 class ChatMessageRequest(BaseModel):
     message: str
+    history: list[ChatHistoryItem] = []
 
 
 

@@ -1,0 +1,31 @@
+:root {
+  /* Main Brand Colors */
+  --color-primary: #042217;
+  --color-primary-light: #1b382b;
+  --color-sage: #8a9d8b;
+
+  /* Background Colors */
+  --color-background: #f6f8f2;
+  --color-surface: #ffffff;
+  --color-surface-soft: #edf3ed;
+
+  /* Text Colors */
+  --color-text: #173c2d;
+  --color-text-muted: #64766b;
+
+  /* Borders */
+  --color-border: #dce6dc;
+
+  /* Accent */
+  --color-accent: #eac9ad;
+
+  /* Layout */
+  --radius-card: 16px;
+  --radius-button: 8px;
+
+  /* Typography */
+  
+--font-heading: "Playfair Display", Georgia, serif;
+--font-body: "Plus Jakarta Sans", Arial, sans-serif;
+
+}

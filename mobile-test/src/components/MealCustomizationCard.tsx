@@ -22,11 +22,12 @@ export type MealIngredient = {
   removable?: boolean;
 };
 
-// The customized result returned to the parent
 export type CustomizedIngredient = {
   id: string;
   grams: number;
   included: boolean;
+  // Number of portions (the server prices the order from this)
+  portions?: number;
 };
 
 type Props = {

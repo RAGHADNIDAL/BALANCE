@@ -1,0 +1,962 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BALANCE — Curated Culinary &amp; Nutrition Intelligence</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#042217",
+            "primary-container": "#1b382b",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#82a291",
+            "primary-fixed": "#c9ead7",
+            "primary-fixed-dim": "#adcebc",
+            "secondary": "#41664e",
+            "secondary-container": "#c2edcd",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#294e37",
+            "secondary-fixed": "#c2edcd",
+            "secondary-fixed-dim": "#a7d0b2",
+            "tertiary": "#391000",
+            "tertiary-container": "#5b1f00",
+            "tertiary-fixed": "#ffdbcd",
+            "tertiary-fixed-dim": "#ffb596",
+            "on-tertiary-container": "#e48052",
+            "surface": "#f2fcf5",
+            "surface-bright": "#f9fbf9",
+            "surface-dim": "#d2dcd6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#ecf6ef",
+            "surface-container": "#e6f0ea",
+            "surface-container-high": "#e1ebe4",
+            "surface-container-highest": "#dbe5de",
+            "on-surface": "#151d1a",
+            "on-surface-variant": "#424844",
+            "outline": "#727974",
+            "outline-variant": "#c2c8c2",
+            "error": "#ba1a1a"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+            serif: ["Playfair Display", "serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(27, 56, 43, 0.15); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(27, 56, 43, 0.28); }
+
+    .view-transition {
+      transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .view-hidden {
+      display: none !important;
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .view-active {
+      display: flex !important;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+    .typing-dot-1 { animation: pulseDot 1.4s infinite ease-in-out; }
+    .typing-dot-2 { animation: pulseDot 1.4s infinite ease-in-out 0.2s; }
+    .typing-dot-3 { animation: pulseDot 1.4s infinite ease-in-out 0.4s; }
+  </style>
+<meta content="web_dashboard" name="shell-type"></head>
+<body class="bg-surface font-sans text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container min-h-screen flex flex-col">
+<!-- Interactive Floating Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 transition-all duration-300 ease-out flex items-center gap-3 bg-primary text-on-primary px-5 py-3.5 rounded-2xl shadow-2xl pointer-events-none" id="cart-toast">
+<span class="material-symbols-outlined text-secondary-fixed text-[22px]">shopping_bag</span>
+<div>
+<p class="text-xs font-bold" id="toast-title">Bag Updated</p>
+<p class="text-[11px] text-primary-fixed-dim" id="toast-message">Item successfully added to fuel bag</p>
+</div>
+<button class="pointer-events-auto ml-2 px-3 py-1 rounded-full bg-primary-container text-secondary-fixed text-[11px] font-bold hover:bg-secondary transition-colors" onclick="switchWorkspaceState('cart')">
+    View Bag
+  </button>
+</div>
+<!-- Chat History Dropdown / Modal Backdrop -->
+<div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs transition-opacity duration-200 hidden opacity-0" id="history-modal-backdrop" onclick="toggleChatHistoryModal(false)">
+<div class="absolute top-20 left-4 sm:left-12 lg:left-24 w-80 sm:w-96 bg-surface-container-lowest rounded-3xl p-5 shadow-2xl border border-surface-container-highest" onclick="event.stopPropagation()">
+<div class="flex items-center justify-between pb-3 border-b border-surface-container-high">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">history</span>
+<h3 class="font-bold text-primary text-sm">Chat History</h3>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-surface-container text-outline">3 active</span>
+</div>
+<button class="w-7 h-7 rounded-full hover:bg-surface-container text-outline flex items-center justify-center transition-colors" onclick="toggleChatHistoryModal(false)">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="mt-3 space-y-2">
+<div class="p-3 rounded-2xl bg-surface-container-low border border-secondary/40 cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between text-xs font-bold text-primary">
+<span class="">Post-Workout Recovery</span>
+<span class="text-[9px] uppercase px-1.5 py-0.2 rounded bg-secondary-fixed text-on-secondary-fixed-variant">Active</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1 line-clamp-1">Salmon customization &amp; carb swapping</p>
+<span class="text-[10px] text-outline mt-1 block">Today • 12:45 PM</span>
+</div>
+<div class="p-3 rounded-2xl bg-surface-container-lowest border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors" onclick="loadArchivedChat('Low-FODMAP Weekly Prep')">
+<div class="flex items-center justify-between text-xs font-bold text-primary">
+<span class="">Low-FODMAP Weekly Prep</span>
+<span class="text-[10px] text-outline">Yesterday</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1 line-clamp-1">Gut-friendly bowl options without alliums</p>
+</div>
+<div class="p-3 rounded-2xl bg-surface-container-lowest border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors" onclick="loadArchivedChat('Keto Dinner Party in Amman')">
+<div class="flex items-center justify-between text-xs font-bold text-primary">
+<span class="">Keto Dinner Party in Amman</span>
+<span class="text-[10px] text-outline">3 days ago</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1 line-clamp-1">Family platter with sumac lamb &amp; tahini</p>
+</div>
+</div>
+<div class="pt-3 mt-3 border-t border-surface-container-high flex justify-between items-center">
+<button class="text-xs font-bold text-error hover:underline flex items-center gap-1" onclick="showToastNotification('Chat history cleared')">
+<span class="material-symbols-outlined text-[14px]">delete_sweep</span> Clear All
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-primary text-secondary-fixed text-xs font-bold hover:bg-primary-container transition-colors" onclick="startNewChat()">
+        + New Session
+      </button>
+</div>
+</div>
+</div>
+<!-- Header Navigation -->
+<header class="fixed top-0 w-full z-40 bg-surface/90 backdrop-blur-xl border-b border-surface-container-highest/60">
+<div class="h-18 py-3.5 w-full max-w-[1580px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+<!-- Brand & Primary Nav -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 group transition-transform active:scale-95" href="#">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-secondary-fixed shadow-sm group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">nest_eco_leaf</span>
+</div>
+<span class="font-serif text-2xl font-bold tracking-tight text-primary">BALANCE</span>
+</a>
+<nav class="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface-container-low border border-surface-container-highest/40">
+<a class="px-4 py-1.5 rounded-full bg-surface-container-lowest text-primary font-bold text-xs shadow-sm flex items-center gap-1.5" href="#">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+          Culinary Assistant
+        </a>
+<a class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs font-medium transition-all" href="#">Meal Plans</a>
+<a class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs font-medium transition-all" href="#">Market &amp; Pantry</a>
+<a class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs font-medium transition-all" href="javascript:void(0)" onclick="switchWorkspaceState('insights')">Insights</a>
+</nav>
+</div>
+<!-- Right Header Actions -->
+<div class="flex items-center gap-3">
+<!-- Target Calorie Ring Pill -->
+<div class="hidden sm:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-surface-container-highest/50 shadow-sm cursor-pointer hover:border-secondary transition-all" onclick="switchWorkspaceState('insights')">
+<div class="relative w-6 h-6 flex items-center justify-center">
+<svg class="w-6 h-6 -rotate-90" viewBox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-on-tertiary-container stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="67, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container absolute"></span>
+</div>
+<div class="text-[11px]">
+<span class="text-on-surface-variant font-medium">Daily Goal</span>
+<span class="text-primary font-bold ml-1 font-mono">1,480 / 2,200 kcal</span>
+</div>
+</div>
+<!-- Live Shopping Bag Button -->
+<button class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-surface-container-highest/60 hover:border-secondary hover:bg-surface-container-low transition-all shadow-sm group" onclick="switchWorkspaceState('cart')">
+<span class="material-symbols-outlined text-[19px] text-secondary group-hover:scale-110 transition-transform">local_mall</span>
+<span class="text-xs font-bold text-primary" id="header-bag-label">3 items • 24.25 JOD</span>
+<span class="flex items-center justify-center w-5 h-5 rounded-full bg-primary text-secondary-fixed text-[11px] font-bold" id="header-bag-count">3</span>
+</button>
+<!-- User Profile Avatar -->
+<div class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-surface-container-lowest border border-surface-container-highest/50 shadow-sm">
+<div class="w-7 h-7 rounded-full bg-primary-container text-secondary-fixed flex items-center justify-center text-[11px] font-bold font-serif">
+          ER
+        </div>
+<span class="hidden md:inline text-xs font-semibold text-primary">Elena R.</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Mobile View Switcher Tab Bar (visible < lg) -->
+<div class="lg:hidden w-full pt-20 px-4">
+<div class="max-w-[1580px] mx-auto bg-surface-container-lowest p-1 rounded-2xl border border-surface-container-highest flex gap-1">
+<button class="flex-1 py-2 text-xs font-bold rounded-xl transition-all bg-primary text-on-primary" id="mobile-toggle-chat" onclick="toggleMobilePane('chat')">
+      AI Assistant
+    </button>
+<button class="flex-1 py-2 text-xs font-semibold text-on-surface-variant hover:text-primary rounded-xl transition-all" id="mobile-toggle-workspace" onclick="toggleMobilePane('workspace')">
+      Workspace (4 States)
+    </button>
+</div>
+</div>
+<!-- Main Split-Screen Workspace (37% AI Chatbot, 63% Dynamic A2UI Workspace) -->
+<main class="w-full pt-4 lg:pt-20 pb-10 px-4 sm:px-6 lg:px-8 flex-1 flex flex-col"><div class="flex flex-col w-full">
+<!-- Subheader / Workspace View Controls -->
+<div class="w-full bg-surface-container-low px-4 sm:px-6 lg:px-8 py-3 rounded-2xl shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2 overflow-x-auto py-1">
+<button class="px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-all flex items-center gap-2 whitespace-nowrap" onclick="switchWorkspaceState('curated')">
+<span class="material-symbols-outlined text-secondary text-[18px]">auto_awesome</span>
+        Curated Recommendations
+      </button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm flex items-center gap-2 whitespace-nowrap">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+        Live Meal Customization <span class="bg-primary-container text-secondary-fixed text-[10px] px-2 py-0.5 rounded-full font-bold ml-1">Editing 1 Meal</span>
+</button>
+<button class="px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-all flex items-center gap-2 whitespace-nowrap" onclick="switchWorkspaceState('cart')">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+        Smart Shopping Cart
+      </button>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-xs">
+<span class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+<span class="font-semibold text-primary">Amman, District 1</span>
+<span class="text-outline text-xs">• 28-35 min delivery</span>
+</div>
+</div>
+</div>
+<!-- Dual Workspace Panels: 36% Conversational AI & 64% Dynamic A2UI Customization Studio -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-start">
+<!-- LEFT PANEL: Conversational AI Assistant (36% / 4-5 cols of 12) -->
+<aside class="lg:col-span-4 flex flex-col bg-surface-container-lowest rounded-3xl p-5 shadow-sm space-y-4" id="left-chat-pane">
+<!-- AI Header -->
+<div class="flex items-center justify-between pb-3 bg-surface-container-low -mx-5 -mt-5 p-5 rounded-t-3xl">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-primary text-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[19px]">arrow_back_ios_new</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-primary tracking-tight">BALANCE AI</h2>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px] uppercase tracking-wider font-bold">Culinary Engine</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Real-time dietary &amp; recipe orchestrator</p>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors" onclick="startNewChat()" title="Start New Session">
+<span class="material-symbols-outlined text-[18px]">add_comment</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors" onclick="toggleChatHistoryModal(true)" title="Session History">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</button>
+</div>
+</div>
+<!-- Active Goal Badges -->
+<div class="flex flex-wrap items-center gap-1.5 pt-1">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Active: Herb-Charred Chicken
+        </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium">
+          &lt;550 kcal target
+        </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium">
+          Low Glycemic
+        </span>
+</div>
+<!-- Chat Stream -->
+<div class="flex flex-col space-y-4 max-h-[510px] overflow-y-auto pr-1" id="chat-stream">
+<!-- Initial Context Bubble -->
+<div class="flex flex-col gap-1 pr-4">
+<span class="font-label-sm text-label-sm text-outline">BALANCE Nutritionist • 12:44 PM</span>
+<div class="bg-surface-container-low rounded-2xl rounded-tl-xs p-3.5 text-on-surface font-body-sm text-body-sm space-y-2">
+<p class="">I reviewed your post-workout logs. The <span class="font-bold text-primary">Herb-Charred Chicken &amp; Citrus Tahini Bowl</span> fits your lean mass threshold. Would you like to adjust carbs or sauces?</p>
+</div>
+</div>
+<!-- User Bubble -->
+<div class="flex justify-end pl-6">
+<div class="bg-primary text-on-primary p-3.5 rounded-2xl rounded-tr-xs shadow-xs max-w-[92%] space-y-1">
+<p class="font-body-sm text-body-sm leading-relaxed text-surface-bright">I like the chicken bowl, but remove the rice, add extra chicken, and replace the sauce.</p>
+<div class="flex items-center justify-end gap-1 text-[10px] text-primary-fixed-dim">
+<span class="">12:45 PM</span>
+<span class="material-symbols-outlined text-[12px]">done_all</span>
+</div>
+</div>
+</div>
+<!-- AI Dynamic Response Card -->
+<div class="flex flex-col gap-1.5 pr-2">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-[13px] font-bold text-primary">BALANCE Assistant</span>
+<span class="font-label-sm text-[10px] text-secondary font-bold uppercase tracking-wide">A2UI Synchronized</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl rounded-tl-xs p-4 text-on-surface font-body-sm text-body-sm space-y-3">
+<p class="font-medium text-primary">I've recalibrated your bowl directly on the customizer studio:</p>
+<div class="space-y-2 bg-surface-container-lowest p-3 rounded-xl shadow-xs">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5">swap_horiz</span>
+<p class="font-body-sm text-body-sm"><span class="font-semibold text-primary">Charred Lemon Cauliflower Rice</span> swapped for Basmati <span class="text-secondary font-bold">(-24g carbs)</span>.</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container text-[16px] mt-0.5">add_circle</span>
+<p class="font-body-sm text-body-sm"><span class="font-semibold text-primary">+50g Extra Pasture Chicken</span> applied <span class="text-on-tertiary-container font-bold">(+16g protein, +1.75 JOD)</span>.</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5">check_circle</span>
+<p class="font-body-sm text-body-sm"><span class="font-semibold text-primary">Citrus Herb Tahini &amp; Sumac Dressing</span> substituted for Garlic Yogurt (Dairy-Free confirmed).</p>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Review your real-time macro balance and portion sliders on the right canvas.</p>
+</div>
+</div>
+<!-- AI Typing Indicator Container (dynamically used by JS) -->
+<div class="flex items-center gap-2 py-1 px-3 rounded-full bg-surface-container w-fit" id="ai-typing-indicator">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary typing-dot-1"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary typing-dot-2"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary typing-dot-3"></span>
+<span class="font-label-sm text-[10px] text-outline font-semibold">Live Nutrition Sync Active</span>
+</div>
+</div>
+<!-- Quick Action Suggestion Chips -->
+<div class="pt-2">
+<p class="font-label-sm text-[11px] uppercase tracking-wider text-outline mb-2">Suggested Refinements</p>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-3 py-1 rounded-full bg-surface-container hover:bg-secondary-fixed text-primary font-label-md text-label-md transition-colors flex items-center gap-1" onclick="handleSuggestionClick('Make it Dairy-Free')">
+<span class="material-symbols-outlined text-[14px]">eco</span> Make it 100% Dairy-Free
+          </button>
+<button class="px-3 py-1 rounded-full bg-surface-container hover:bg-secondary-fixed text-primary font-label-md text-label-md transition-colors flex items-center gap-1" onclick="handleSuggestionClick('Add Extra Avocado')">
+<span class="material-symbols-outlined text-[14px]">add</span> Add Extra Avocado (+1.20 JOD)
+          </button>
+<button class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors" onclick="resetCustomizationState()">
+            Reset to Chef Baseline
+          </button>
+<button class="px-3 py-1 rounded-full bg-primary-container text-secondary-fixed font-label-md text-label-md hover:bg-primary transition-colors flex items-center gap-1" onclick="confirmAndPushCart()">
+<span class="material-symbols-outlined text-[14px]">check</span> Confirm &amp; Add to Bag
+          </button>
+</div>
+</div>
+<!-- Chat Input Area -->
+<form class="pt-2 relative" onsubmit="handleChatSubmit(event)">
+<div class="flex items-center bg-surface-container-low rounded-2xl p-1.5 focus-within:bg-surface-container-lowest focus-within:shadow-md transition-all">
+<button class="w-9 h-9 rounded-xl text-outline hover:text-primary flex items-center justify-center transition-colors" title="Scan meal with camera" type="button">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</button>
+<input class="flex-1 bg-transparent px-2 text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none" id="chat-input" placeholder="Ask BALANCE, swap ingredients, or modify order..." type="text">
+<button class="w-9 h-9 rounded-xl text-outline hover:text-primary flex items-center justify-center transition-colors" title="Voice command" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<button class="w-9 h-9 rounded-xl bg-primary text-secondary-fixed flex items-center justify-center hover:bg-primary-container shadow-sm transition-all active:scale-95" type="submit">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</div>
+<div class="flex items-center justify-between text-[11px] text-outline font-medium px-1 mt-2">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> A2UI Real-Time Connection</span>
+<span class="">Verified Whole-Food Sourcing</span>
+</div>
+</form>
+</aside>
+<!-- RIGHT PANEL: Dynamic A2UI Meal Customization Studio (64% / 7-8 cols of 12) -->
+<main class="lg:col-span-8 flex flex-col space-y-6" id="right-workspace-pane">
+<!-- Top Action Ribbon -->
+<div class="flex items-center justify-between"><div class="flex items-center gap-3"><button class="h-10 px-3.5 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container border border-surface-container-highest flex items-center gap-1.5 shadow-xs transition-colors" onclick="switchWorkspaceState('curated')"><span class="material-symbols-outlined text-[20px] text-secondary">arrow_back</span><span class="font-label-md text-[13px] font-semibold text-primary hidden sm:inline">Back to Recommendations</span></button><div><div class="flex items-center gap-2"><span class="font-label-sm text-[12px] uppercase tracking-wider text-secondary font-bold">A2UI Studio</span><span class="w-1.5 h-1.5 rounded-full bg-outline"></span><span class="font-body-sm text-[13px] text-outline font-medium">Interactive Recipe Customization</span></div><h1 class="font-headline-md text-headline-md text-primary tracking-tight mt-0.5">Herb-Charred Free-Range Chicken Bowl</h1></div></div><div class="flex items-center gap-2"><button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high border border-surface-container-highest text-on-surface font-label-md text-[13px] font-semibold transition-colors flex items-center gap-1.5 shadow-xs" onclick="resetCustomizationState()"><span class="material-symbols-outlined text-[18px] text-outline">restart_alt</span><span class="">Reset to Chef Baseline</span></button></div></div>
+<!-- Meal Hero Header Card -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm overflow-hidden relative">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+<div class="md:col-span-5 relative group overflow-hidden rounded-2xl">
+<img class="w-full h-56 object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500" data-alt="Gourmet macro bowl featuring grilled sliced pasture-raised chicken breast, charred cauliflower rice, ripe sliced Hass avocado, roasted cherry tomatoes, wild mint, and a silky golden citrus tahini drizzle, captured on artisan matte ceramic tableware in natural diffused daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpoY20C1cRxgPieZ7I2Yp37mCJLmEM1rB_lMD5GhW6UNZFSDUwDVxOnN7ezxhtmH0p5MeuZM9oLMKHEMp4lXdwA-Umjebqj4JAvPaUUnevhuyj9-uJ01gIiMcpNlNyaAQGMzXIxU00jOss2M1b7zp1wEfY0J3N7U33Ln96Hs4fyx7Dx1EypXo2PLU7t4ak9Yo4Kxl8gjI0Fafbkam-sLD5bu8zwy6YHzOojyqEY4fLIwJBKVH2aaE">
+<div class="absolute top-3 left-3 flex flex-col gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary text-secondary-fixed font-label-sm text-[10px] uppercase font-bold shadow-xs">Pasture-Raised</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-[10px] uppercase font-bold shadow-xs">High-Protein</span>
+</div>
+<div class="absolute bottom-3 right-3 px-2 py-1 rounded-xl bg-surface/90 backdrop-blur-sm text-primary font-label-sm text-[10px] font-bold shadow-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">psychology</span> AI-Calibrated
+            </div>
+</div>
+<div class="md:col-span-7 space-y-3">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">Active AI Customization</span>
+<span class="text-outline text-xs">Standard Chef Edition: 8.25 JOD</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Herb-Charred Free-Range Chicken &amp; Citrus Tahini Bowl</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Charred local free-range chicken breast infused with wild Jordanian za'atar, tossed with charred lemon cauliflower rice, heirloom greens, creamy Hass avocado, and velvety citrus-sumac tahini dressing.
+            </p>
+<div class="pt-2 flex flex-wrap items-center gap-4 text-xs font-semibold text-primary">
+<div class="flex items-center gap-1 bg-surface-container-low px-3 py-1.5 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-[16px]">local_fire_department</span>
+<span class="">Original: 490 kcal</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-3 py-1.5 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-[16px]">fitness_center</span>
+<span class="">Base: 48g Protein</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-3 py-1.5 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-[16px]">timer</span>
+<span class="">Prep: Fresh Daily</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Macro & Price Dynamic Impact Ribbon -->
+<div class="bg-primary text-on-primary rounded-3xl p-5 shadow-md space-y-4"><!-- Header Status --><div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-primary-container pb-4"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-secondary-fixed"><span class="material-symbols-outlined text-[20px]">analytics</span></div><div><div class="flex items-center gap-2"><h3 class="font-title-lg text-[17px] text-on-primary font-bold">Dynamic Macro &amp; Price Impact</h3><span class="px-2.5 py-0.5 rounded-full bg-secondary text-surface font-label-sm text-[11px] uppercase tracking-wide font-bold">Live Synchronized</span></div><p class="font-body-sm text-[12px] text-primary-fixed-dim">Values update in real-time based on portion modifications • Illustrative estimates</p></div></div><div class="flex items-center gap-2 bg-primary-container/60 px-3 py-1.5 rounded-xl"><span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span><span class="font-body-sm text-[12px] text-primary-fixed-dim">A2UI Engine connected</span></div></div><!-- Structured 2-Block Grid: Price Breakdown & Macro Metrics --><div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1"><!-- Price Breakdown Block (5 cols) --><div class="lg:col-span-5 bg-primary-container/70 rounded-2xl p-4 flex flex-col justify-between space-y-3 border border-secondary/20"><div class="flex items-center justify-between border-b border-primary-container pb-2"><span class="font-label-sm text-[12px] uppercase tracking-wider text-primary-fixed-dim font-bold">Price Calculation</span><span class="font-label-sm text-[11px] text-on-primary-container font-medium">Itemized Breakdown</span></div><div class="space-y-2 font-body-sm text-[13px]"><div class="flex items-center justify-between text-primary-fixed-dim"><span class="">Original Chef Recipe:</span><span class="font-mono font-semibold text-on-primary">8.25 JOD</span></div><div class="flex items-center justify-between text-secondary-fixed-dim"><span class="">Customization Adjustments (+50g Protein):</span><span class="font-mono font-semibold text-on-tertiary-container">+1.75 JOD</span></div><div class="flex items-center justify-between text-primary-fixed-dim"><span class="">Grain Swap (Cauliflower Rice):</span><span class="font-mono font-semibold text-secondary-fixed">+0.00 JOD</span></div></div><div class="pt-2 border-t border-primary-container flex items-baseline justify-between"><span class="font-title-md text-[14px] text-on-primary font-bold">Updated Total:</span><span class="font-headline-sm text-[24px] text-secondary-fixed font-bold font-mono" id="impact-price-display">10.00 JOD</span></div></div><!-- Estimated Nutritional Macros Block (7 cols) --><div class="lg:col-span-7 bg-primary-container/40 rounded-2xl p-4 flex flex-col justify-between space-y-3 border border-secondary/20"><div class="flex items-center justify-between border-b border-primary-container pb-2"><span class="font-label-sm text-[12px] uppercase tracking-wider text-primary-fixed-dim font-bold">Estimated Nutritional Metrics</span><span class="text-[11px] text-on-primary-container italic font-medium">*Calculated estimates</span></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"><!-- Calories --><div class="bg-primary-container/90 rounded-xl p-3 space-y-1"><div class="flex items-center justify-between text-[12px] text-on-primary-container"><span class="font-medium">Calories</span><span class="text-secondary-fixed-dim font-bold text-[11px]">↓ 5 kcal</span></div><div class="flex items-baseline gap-1"><span class="font-headline-sm text-[22px] font-bold text-on-primary font-mono" id="macro-calories">485</span><span class="text-[12px] text-primary-fixed-dim">kcal</span></div><div class="w-full bg-primary/80 h-1.5 rounded-full overflow-hidden mt-1"><div class="bg-secondary-fixed h-full rounded-full" style="width: 76%;"></div></div></div><!-- Protein (Prominent) --><div class="bg-secondary-container text-on-secondary-container rounded-xl p-3 space-y-1 shadow-xs"><div class="flex items-center justify-between text-[12px] font-bold"><span class="text-on-secondary-container">Protein</span><span class="text-primary font-bold text-[11px]">↑ 16g</span></div><div class="flex items-baseline gap-1"><span class="font-headline-sm text-[22px] font-bold text-primary font-mono" id="macro-protein">64</span><span class="text-[12px] font-bold text-on-secondary-container">grams</span></div><div class="w-full bg-primary/20 h-1.5 rounded-full overflow-hidden mt-1"><div class="bg-primary h-full rounded-full" style="width: 90%;"></div></div></div><!-- Net Carbs --><div class="bg-primary-container/90 rounded-xl p-3 space-y-1"><div class="flex items-center justify-between text-[12px] text-on-primary-container"><span class="font-medium">Net Carbs</span><span class="text-secondary-fixed-dim font-bold text-[11px]">↓ 14g</span></div><div class="flex items-baseline gap-1"><span class="font-headline-sm text-[22px] font-bold text-on-primary font-mono" id="macro-carbs">12</span><span class="text-[12px] text-primary-fixed-dim">grams</span></div><div class="w-full bg-primary/80 h-1.5 rounded-full overflow-hidden mt-1"><div class="bg-primary-fixed h-full rounded-full" style="width: 25%;"></div></div></div><!-- Beneficial Fats --><div class="bg-primary-container/90 rounded-xl p-3 space-y-1"><div class="flex items-center justify-between text-[12px] text-on-primary-container"><span class="font-medium">Good Fats</span><span class="text-on-tertiary-container font-bold text-[11px]">+1g</span></div><div class="flex items-baseline gap-1"><span class="font-headline-sm text-[22px] font-bold text-on-primary font-mono" id="macro-fats">19</span><span class="text-[12px] text-primary-fixed-dim">grams</span></div><div class="w-full bg-primary/80 h-1.5 rounded-full overflow-hidden mt-1"><div class="bg-on-tertiary-container h-full rounded-full" style="width: 45%;"></div></div></div></div></div></div><!-- Verified Ingredients & HACCP Badge --><div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-primary-container text-[12px] text-primary-fixed-dim"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px] text-secondary-fixed">verified_user</span><span class="">Allergen Profile: <strong class="text-on-primary font-semibold">Sesame (Tahini)</strong>. Dairy-Free &amp; Gluten-Free verified ingredients.</span></div><span class="text-[12px] text-on-primary-container italic">Kitchen protocol operates with certified whole-food traceability.</span></div></div>
+<!-- Interactive Ingredient Customizer Modules -->
+<div class="space-y-6">
+<!-- SECTION A: Core Base & Protein -->
+<section class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm space-y-4"><div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-primary text-secondary-fixed flex items-center justify-center font-bold text-xs">A</span><div><h3 class="font-title-lg text-title-lg text-primary">Core Base &amp; Protein Selection</h3><p class="font-body-sm text-[13px] text-outline">Select baseline ingredients and customize portion weights</p></div></div><span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-[12px] font-bold uppercase tracking-wide">Calibrated by AI</span></div><div class="space-y-4"><!-- 1. Base Grain/Veg Row --><div class="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-surface-container-highest flex flex-col md:flex-row md:items-center justify-between gap-4"><div class="flex items-center gap-3.5"><div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-secondary shadow-xs"><span class="material-symbols-outlined text-[26px]">nutrition</span></div><div><div class="flex items-center gap-2 flex-wrap"><h4 class="font-title-md text-[16px] text-primary font-bold">Charred Lemon Cauliflower Rice</h4><span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-[11px] uppercase font-bold">Active Swap</span></div><p class="font-body-sm text-[13px] text-outline mt-0.5">Replaced Turmeric Basmati Rice • -24g carbs, high antioxidant</p></div></div><div class="flex items-center gap-3 flex-wrap justify-between md:justify-end"><div class="flex items-center gap-2"><label class="font-label-sm text-[12px] text-outline font-semibold whitespace-nowrap" for="select-base-swap">Swap Base:</label><select class="bg-surface-container-lowest text-primary font-label-md text-[13px] rounded-xl px-3 py-2 border border-surface-container-highest shadow-xs focus:ring-2 focus:ring-secondary cursor-pointer" id="select-base-swap" onchange="handleBaseSwap(this.value)"><option selected="" value="cauli">Charred Cauliflower Rice (+0.00 JOD)</option><option value="quinoa">Tricolor Andean Quinoa (+0.50 JOD)</option><option value="rice">Original Turmeric Basmati Rice (+0.00 JOD)</option><option value="greens">Double Heirloom Greens (+0.00 JOD)</option></select></div><span class="font-label-sm text-[13px] font-bold text-secondary whitespace-nowrap bg-surface-container-lowest px-2.5 py-1.5 rounded-lg border border-surface-container-highest">Included</span></div></div><!-- 2. Primary Protein Row --><div class="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-surface-container-highest flex flex-col md:flex-row md:items-center justify-between gap-4"><div class="flex items-center gap-3.5"><div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-secondary shadow-xs"><span class="material-symbols-outlined text-[26px]">egg_alt</span></div><div><div class="flex items-center gap-2 flex-wrap"><h4 class="font-title-md text-[16px] text-primary font-bold">Pasture-Raised Charred Chicken Breast</h4><span class="px-2.5 py-0.5 rounded-full bg-on-tertiary-container text-surface-container-lowest font-label-sm text-[11px] uppercase font-bold">+50g Extra Applied</span></div><p class="font-body-sm text-[13px] text-outline mt-0.5">Herb-marinated local Jordanian poultry, hormone-free (Base: 150g)</p></div></div><div class="flex items-center gap-4 flex-wrap justify-between md:justify-end"><div class="flex items-center gap-2"><span class="font-label-sm text-[12px] text-outline font-semibold">Portion:</span><div class="flex items-center bg-surface-container-lowest rounded-full p-1 border border-surface-container-highest shadow-xs"><button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high text-primary flex items-center justify-center transition-colors active:scale-95" onclick="adjustChickenWeight(-25)" title="Decrease portion by 25g"><span class="material-symbols-outlined text-[18px]">remove</span></button><span class="px-3 font-title-md text-[15px] text-primary font-bold font-mono min-w-[54px] text-center" id="chicken-weight-label">200g</span><button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high text-primary flex items-center justify-center transition-colors active:scale-95" onclick="adjustChickenWeight(25)" title="Increase portion by 25g"><span class="material-symbols-outlined text-[18px]">add</span></button></div></div><span class="font-label-sm text-[13px] font-bold text-on-tertiary-container whitespace-nowrap bg-surface-container-lowest px-2.5 py-1.5 rounded-lg border border-surface-container-highest" id="chicken-price-delta">+1.75 JOD</span></div></div><!-- 3. Healthy Lipids Row --><div class="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-surface-container-highest flex flex-col md:flex-row md:items-center justify-between gap-4"><div class="flex items-center gap-3.5"><div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-secondary shadow-xs"><span class="material-symbols-outlined text-[26px]">eco</span></div><div><div class="flex items-center gap-2"><h4 class="font-title-md text-[16px] text-primary font-bold">Sliced Fresh Hass Avocado</h4><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[11px] font-medium">Healthy Fats</span></div><p class="font-body-sm text-[13px] text-outline mt-0.5">Monounsaturated oleic acid &amp; dietary potassium</p></div></div><div class="flex items-center gap-3 flex-wrap justify-between md:justify-end"><div class="flex items-center gap-2"><span class="font-label-sm text-[12px] text-outline font-semibold">Serving:</span><div class="flex items-center bg-surface-container-lowest rounded-full p-1 border border-surface-container-highest shadow-xs"><button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high text-primary flex items-center justify-center transition-colors active:scale-95" onclick="adjustAvocado(-1)" title="Decrease avocado serving"><span class="material-symbols-outlined text-[18px]">remove</span></button><span class="px-3 font-title-md text-[14px] text-primary font-bold min-w-[90px] text-center" id="avocado-label">Half (60g)</span><button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high text-primary flex items-center justify-center transition-colors active:scale-95" onclick="adjustAvocado(1)" title="Increase avocado serving"><span class="material-symbols-outlined text-[18px]">add</span></button></div></div><button class="px-3 py-2 rounded-xl bg-surface-container-lowest border border-surface-container-highest text-outline hover:text-error hover:border-error/30 transition-colors flex items-center gap-1.5 shadow-xs font-label-md text-[12px] font-semibold" onclick="removeAvocado()" title="Remove avocado from bowl"><span class="material-symbols-outlined text-[18px]">delete</span><span class="">Remove</span></button></div></div></div></section>
+<!-- SECTION B: Sauces & Dressings -->
+<section class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-secondary-fixed flex items-center justify-center font-bold text-xs">B</span>
+<h3 class="font-title-lg text-title-lg text-primary">House Sauces &amp; Emulsions</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">1 choice included</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+<!-- Active Sauce -->
+<label class="cursor-pointer bg-surface-container-low p-4 rounded-2xl flex flex-col justify-between space-y-3 transition-all hover:shadow-xs group">
+<div class="flex items-center justify-between">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<input checked="" class="text-primary focus:ring-0 cursor-pointer" name="sauce_option" onchange="updateSauce(this.value)" type="radio" value="tahini">
+</div>
+<div>
+<p class="font-title-md text-title-md text-primary font-bold">Citrus Herb Tahini &amp; Sumac</p>
+<p class="font-body-sm text-body-sm text-outline mt-1">Raw sesame, fresh lemon zest &amp; Ajloun wild sumac (Dairy-Free).</p>
+</div>
+<span class="font-label-sm text-xs font-bold text-secondary">Active Choice</span>
+</label>
+<!-- Sauce 2 -->
+<label class="cursor-pointer bg-surface-container-low p-4 rounded-2xl flex flex-col justify-between space-y-3 transition-all hover:shadow-xs group">
+<div class="flex items-center justify-between">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<input class="text-primary focus:ring-0 cursor-pointer" name="sauce_option" onchange="updateSauce(this.value)" type="radio" value="pomegranate">
+</div>
+<div>
+<p class="font-title-md text-title-md text-primary font-bold">Pomegranate Molasses Vinaigrette</p>
+<p class="font-body-sm text-body-sm text-outline mt-1">Cold-pressed olive oil &amp; tart molasses reduction.</p>
+</div>
+<span class="font-label-sm text-xs text-outline">+0.00 JOD</span>
+</label>
+<!-- Sauce 3 -->
+<label class="cursor-pointer bg-surface-container-low p-4 rounded-2xl flex flex-col justify-between space-y-3 transition-all hover:shadow-xs group">
+<div class="flex items-center justify-between">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<input class="text-primary focus:ring-0 cursor-pointer" name="sauce_option" onchange="updateSauce(this.value)" type="radio" value="garlic_evoo">
+</div>
+<div>
+<p class="font-title-md text-title-md text-primary font-bold">Garlic Herb Cold EVOO</p>
+<p class="font-body-sm text-body-sm text-outline mt-1">Extra virgin olive oil with steeped rosemary &amp; thyme.</p>
+</div>
+<span class="font-label-sm text-xs text-outline">+0.00 JOD</span>
+</label>
+<!-- Sauce 4 -->
+<label class="cursor-pointer bg-surface-container-low p-4 rounded-2xl flex flex-col justify-between space-y-3 transition-all hover:shadow-xs group">
+<div class="flex items-center justify-between">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<input class="text-primary focus:ring-0 cursor-pointer" name="sauce_option" onchange="updateSauce(this.value)" type="radio" value="side">
+</div>
+<div>
+<p class="font-title-md text-title-md text-primary font-bold">Dressing on the Side</p>
+<p class="font-body-sm text-body-sm text-outline mt-1">Packaged in 100% compostable PLA condiment cups.</p>
+</div>
+<span class="font-label-sm text-xs text-secondary font-bold">Precision Control</span>
+</label>
+</div>
+</section>
+<!-- SECTION C: Chef Additions & Boosters -->
+<section class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-secondary-fixed flex items-center justify-center font-bold text-xs">C</span>
+<h3 class="font-title-lg text-title-lg text-primary">Chef-Curated Additions &amp; Superfood Boosters</h3>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Pick your micro-nutrients</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+<!-- Booster 1 -->
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col justify-between space-y-3 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-primary">Crispy Spiced Chickpeas</h4>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">+4g prebiotic fiber</p>
+</div>
+<span class="font-label-sm text-xs font-bold text-primary">+0.75 JOD</span>
+</div>
+<button class="w-full py-1.5 rounded-xl bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-secondary-fixed transition-colors flex items-center justify-center gap-1 shadow-xs" id="addon-btn-chickpeas" onclick="toggleAddon('chickpeas', 0.75)">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Item
+              </button>
+</div>
+<!-- Booster 2 (Pre-added by AI) -->
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col justify-between space-y-3 shadow-xs">
+<div class="flex items-start justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-primary">Pickled Red Onions &amp; Sumac</h4>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">Fermented gut-friendly</p>
+</div>
+<span class="font-label-sm text-xs font-bold text-primary">+0.50 JOD</span>
+</div>
+<button class="w-full py-1.5 rounded-xl bg-primary text-secondary-fixed font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center justify-center gap-1" id="addon-btn-onions" onclick="toggleAddon('onions', 0.50)">
+<span class="material-symbols-outlined text-[16px]">check</span> Added to Bowl
+              </button>
+</div>
+<!-- Booster 3 -->
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col justify-between space-y-3 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-primary">Toasted Pine Nuts &amp; Hemp</h4>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">+6g essential omegas</p>
+</div>
+<span class="font-label-sm text-xs font-bold text-primary">+1.25 JOD</span>
+</div>
+<button class="w-full py-1.5 rounded-xl bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-secondary-fixed transition-colors flex items-center justify-center gap-1 shadow-xs" id="addon-btn-nuts" onclick="toggleAddon('nuts', 1.25)">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Item
+              </button>
+</div>
+<!-- Booster 4 -->
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col justify-between space-y-3 hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-primary">Soft-Poached Pasture Egg</h4>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">+7g bioavailable protein</p>
+</div>
+<span class="font-label-sm text-xs font-bold text-primary">+0.90 JOD</span>
+</div>
+<button class="w-full py-1.5 rounded-xl bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-secondary-fixed transition-colors flex items-center justify-center gap-1 shadow-xs" id="addon-btn-egg" onclick="toggleAddon('egg', 0.90)">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Item
+              </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Non-Medical Wellness Disclaimer -->
+<p class="font-body-sm text-body-sm text-outline text-center px-4">
+        * Nutritional values and macros are calculated estimates based on standard portion weights. Prepared freshly in Amman with certified non-GMO organic ingredients.
+      </p>
+<!-- Bottom Persistent Action Bar / Checkout Dock -->
+<div class="sticky bottom-6 z-30 bg-surface-container-lowest rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div class="space-y-1.5"><div><div class="flex items-baseline gap-2.5"><span class="font-body-sm text-[14px] text-outline font-medium">Customized Bowl Total:</span><span class="font-headline-md text-[26px] font-bold text-primary font-mono" id="dock-total-price">10.00 JOD</span><span class="text-[13px] text-outline font-medium">(Base 8.25 + 1.75 custom)</span></div><div class="flex items-center gap-1.5 mt-1 text-[13px] text-secondary font-semibold"><span class="material-symbols-outlined text-[16px]">auto_fix_high</span><span id="dock-modifications-summary" class="">3 Modifications: +50g Protein, Cauliflower Swap, Citrus Tahini</span></div></div></div><div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3"><!-- Secondary Action: Save Custom Recipe --><div class="flex flex-col items-center sm:items-end"><button class="w-full sm:w-auto px-4 py-3 rounded-full bg-surface-container-lowest border-2 border-secondary/40 hover:bg-surface-container hover:border-secondary text-primary font-label-md text-[13px] font-bold flex items-center justify-center gap-2 transition-all shadow-xs" id="btn-save-custom-recipe" onclick="saveRecipeBookmark()"><span class="material-symbols-outlined text-[19px] text-secondary">bookmark_add</span><span class="">Save Custom Recipe</span></button><span class="text-[11px] text-outline mt-1 font-medium hidden sm:block">Saves to your saved recipes without adding to cart</span></div><!-- Primary Action: Add to Fuel Bag --><button class="px-6 py-3.5 rounded-full bg-primary text-secondary-fixed hover:bg-primary-container font-label-md text-[14px] font-bold flex items-center justify-center gap-2.5 shadow-lg transition-transform active:scale-95" onclick="confirmAndPushCart()"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="">Add to Fuel Bag • <span class="font-mono" id="btn-price-label">10.00 JOD</span></span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div>
+</main>
+</div>
+</div>
+<script>
+  // Live Studio Calculation State
+  let studioState = {
+    basePrice: 8.25,
+    chickenExtraGrams: 50,
+    chickenPrice: 1.75,
+    baseSwapExtra: 0.00,
+    avocadoServings: 1, // 1 = Half, 2 = Whole, 0 = None
+    sauceKey: 'tahini',
+    addons: {
+      chickpeas: false,
+      onions: true, // pre-selected
+      nuts: false,
+      egg: false
+    },
+    addonPrices: {
+      chickpeas: 0.75,
+      onions: 0.50,
+      nuts: 1.25,
+      egg: 0.90
+    }
+  };
+
+  function recalculateStudio() {
+    let totalPrice = studioState.basePrice + studioState.chickenPrice + studioState.baseSwapExtra;
+    
+    // Addons
+    if (studioState.addons.chickpeas) totalPrice += studioState.addonPrices.chickpeas;
+    if (studioState.addons.onions) totalPrice += studioState.addonPrices.onions;
+    if (studioState.addons.nuts) totalPrice += studioState.addonPrices.nuts;
+    if (studioState.addons.egg) totalPrice += studioState.addonPrices.egg;
+
+    // Avocado adjustment (if whole, +1.20)
+    if (studioState.avocadoServings === 2) {
+      totalPrice += 1.20;
+    }
+
+    // Macro recalculation
+    let protein = 48 + Math.round((studioState.chickenExtraGrams / 50) * 16);
+    if (studioState.addons.egg) protein += 7;
+    if (studioState.addons.nuts) protein += 3;
+
+    let carbs = 12;
+    if (studioState.baseSwapExtra === 0.50) carbs += 18; // Quinoa
+    if (studioState.addons.chickpeas) carbs += 8;
+
+    let calories = 485 + (studioState.chickenExtraGrams * 1.8);
+    if (studioState.addons.onions) calories += 25;
+    if (studioState.addons.nuts) calories += 70;
+    if (studioState.addons.egg) calories += 72;
+    if (studioState.avocadoServings === 2) calories += 80;
+
+    // Update UI elements
+    const formattedPrice = `${totalPrice.toFixed(2)} JOD`;
+    document.getElementById('impact-price-display').textContent = formattedPrice;
+    document.getElementById('dock-total-price').textContent = formattedPrice;
+    document.getElementById('btn-price-label').textContent = formattedPrice;
+
+    document.getElementById('macro-protein').textContent = Math.round(protein);
+    document.getElementById('macro-carbs').textContent = Math.round(carbs);
+    document.getElementById('macro-calories').textContent = Math.round(calories);
+  }
+
+  // Stepper handlers
+  function adjustChickenWeight(delta) {
+    studioState.chickenExtraGrams = Math.max(0, Math.min(150, studioState.chickenExtraGrams + delta));
+    const label = 150 + studioState.chickenExtraGrams;
+    document.getElementById('chicken-weight-label').textContent = `${label}g`;
+    
+    studioState.chickenPrice = (studioState.chickenExtraGrams / 50) * 1.75;
+    document.getElementById('chicken-price-delta').textContent = `+${studioState.chickenPrice.toFixed(2)} JOD`;
+
+    recalculateStudio();
+    showToastNotification(`Adjusted Pasture Chicken to ${label}g`, 'Portion Recalibrated');
+  }
+
+  function adjustAvocado(delta) {
+    studioState.avocadoServings = Math.max(0, Math.min(2, studioState.avocadoServings + delta));
+    const labels = ['None (Removed)', 'Half (60g)', 'Whole Avocado (120g, +1.20)'];
+    document.getElementById('avocado-label').textContent = labels[studioState.avocadoServings];
+    recalculateStudio();
+  }
+
+  function removeAvocado() {
+    studioState.avocadoServings = 0;
+    document.getElementById('avocado-label').textContent = 'None (Removed)';
+    recalculateStudio();
+    showToastNotification('Removed avocado from recipe', 'Lipids Adjusted');
+  }
+
+  function handleBaseSwap(val) {
+    if (val === 'quinoa') studioState.baseSwapExtra = 0.50;
+    else studioState.baseSwapExtra = 0.00;
+    recalculateStudio();
+    showToastNotification(`Base switched to ${val}`, 'Carb Source Adjusted');
+  }
+
+  function updateSauce(sauce) {
+    studioState.sauceKey = sauce;
+    showToastNotification(`Dressing choice updated to ${sauce}`, 'Emulsion Changed');
+  }
+
+  function toggleAddon(key, price) {
+    studioState.addons[key] = !studioState.addons[key];
+    const btn = document.getElementById(`addon-btn-${key}`);
+    
+    if (studioState.addons[key]) {
+      btn.className = "w-full py-1.5 rounded-xl bg-primary text-secondary-fixed font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center justify-center gap-1";
+      btn.innerHTML = `<span class="material-symbols-outlined text-[16px]">check</span> Added to Bowl`;
+      showToastNotification(`Added superfood booster (+${price.toFixed(2)} JOD)`, 'Addon Selected');
+    } else {
+      btn.className = "w-full py-1.5 rounded-xl bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-secondary-fixed transition-colors flex items-center justify-center gap-1 shadow-xs";
+      btn.innerHTML = `<span class="material-symbols-outlined text-[16px]">add</span> Add Item`;
+      showToastNotification(`Removed booster from bowl`, 'Addon Removed');
+    }
+    recalculateStudio();
+  }
+
+  function resetCustomizationState() {
+    studioState.chickenExtraGrams = 0;
+    studioState.chickenPrice = 0.00;
+    studioState.baseSwapExtra = 0.00;
+    studioState.avocadoServings = 1;
+    studioState.addons = { chickpeas: false, onions: false, nuts: false, egg: false };
+    
+    document.getElementById('chicken-weight-label').textContent = '150g';
+    document.getElementById('chicken-price-delta').textContent = '+0.00 JOD';
+    document.getElementById('avocado-label').textContent = 'Half (60g)';
+    document.getElementById('select-base-swap').value = 'cauli';
+
+    ['chickpeas', 'onions', 'nuts', 'egg'].forEach(k => {
+      const b = document.getElementById(`addon-btn-${k}`);
+      if (b) {
+        b.className = "w-full py-1.5 rounded-xl bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-secondary-fixed transition-colors flex items-center justify-center gap-1 shadow-xs";
+        b.innerHTML = `<span class="material-symbols-outlined text-[16px]">add</span> Add Item`;
+      }
+    });
+
+    recalculateStudio();
+    showToastNotification('Reverted to Chef Baseline Recipe (8.25 JOD)', 'Recipe Reset');
+  }
+
+  function handleSuggestionClick(text) {
+    const chatInput = document.getElementById('chat-input');
+    chatInput.value = text;
+    document.querySelector('form').dispatchEvent(new Event('submit', { cancelable: true }));
+  }
+
+  function saveRecipeBookmark() {
+    showToastNotification('Recipe saved to your "Elena’s Post-Workout" cookbook', 'Customization Saved');
+  }
+
+  function confirmAndPushCart() {
+    showToastNotification('Customized Herb-Charred Chicken Bowl added to fuel bag', 'Order Bag Updated');
+    updateHeaderBag(1);
+    setTimeout(() => {
+      switchWorkspaceState('cart');
+    }, 600);
+  }
+</script></main>
+<!-- Editorial Footer -->
+<footer class="w-full bg-surface-container-low py-5 border-t border-surface-container-highest/60">
+<div class="w-full max-w-[1580px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">nest_eco_leaf</span>
+<span class="font-serif font-bold text-primary text-sm">BALANCE</span>
+<span class="text-outline text-xs ml-2">— Curated Whole-Food Culinary &amp; Nutrition Intelligence</span>
+</div>
+<div class="flex items-center gap-5 text-xs text-on-surface-variant font-medium">
+<a class="hover:text-primary transition-colors" href="#">Seasonal Producers</a>
+<a class="hover:text-primary transition-colors" href="#">Nutritional Transparency</a>
+<a class="hover:text-primary transition-colors" href="#">Dietary Standards</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="text-xs text-outline font-medium">
+      © 2025 BALANCE Wellness Inc. Amman, Jordan.
+    </div>
+</div>
+</footer>
+<!-- Interactive JavaScript Logic -->
+<script>
+  // State Management for 4 Connected States
+  function switchWorkspaceState(stateKey) {
+    const states = ['curated', 'customize', 'cart', 'insights'];
+    
+    states.forEach(s => {
+      const viewEl = document.getElementById(`view-${s}`);
+      const btnEl = document.getElementById(`tab-btn-${s}`);
+
+      if (s === stateKey) {
+        viewEl.classList.remove('view-hidden');
+        viewEl.classList.add('view-active');
+        btnEl.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-primary text-on-primary shadow-sm flex items-center gap-1.5 whitespace-nowrap";
+      } else {
+        viewEl.classList.remove('view-active');
+        viewEl.classList.add('view-hidden');
+        btnEl.className = "px-3.5 py-2 rounded-xl text-xs font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all flex items-center gap-1.5 whitespace-nowrap";
+      }
+    });
+
+    // Ensure pane is visible on mobile
+    if (window.innerWidth < 1024) {
+      toggleMobilePane('workspace');
+    }
+  }
+
+  // Toast Notification Trigger
+  function showToastNotification(message, title = 'Notification') {
+    const toast = document.getElementById('cart-toast');
+    document.getElementById('toast-title').textContent = title;
+    document.getElementById('toast-message').textContent = message;
+    toast.classList.remove('translate-y-28', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-28', 'opacity-0');
+    }, 3200);
+  }
+
+  // Add Item Handler
+  function addItemToBag(itemName, price) {
+    showToastNotification(`Added ${itemName} (${price.toFixed(2)} JOD) to Fuel Bag`, 'Added to Bag');
+    updateHeaderBag(1);
+  }
+
+  function updateHeaderBag(delta) {
+    const bagCount = document.getElementById('header-bag-count');
+    let current = parseInt(bagCount.textContent, 10) || 0;
+    current = Math.max(0, current + delta);
+    bagCount.textContent = current;
+    document.getElementById('header-bag-label').textContent = `${current} items • 24.25 JOD`;
+  }
+
+  // Customizer Studio Interactions
+  function updateCustomizerState() {
+    let basePrice = 9.50 + 0.50 + 0.75; // 10.75 JOD
+    let baseKcal = 485;
+    let baseProtein = 52;
+
+    const extraSalmon = document.getElementById('extra-salmon-toggle').checked;
+    if (extraSalmon) {
+      basePrice += 1.75;
+      baseKcal += 90;
+      baseProtein += 6;
+    }
+
+    document.getElementById('studio-stat-price').textContent = `${basePrice.toFixed(2)} JOD`;
+    document.getElementById('meter-price').textContent = `${basePrice.toFixed(2)} JOD`;
+    document.getElementById('meter-kcal').textContent = `${baseKcal} kcal`;
+    document.getElementById('meter-protein').textContent = `${baseProtein}g`;
+  }
+
+  function updateDressingSlider(val) {
+    const labels = {
+      '1': 'Light Dressing (Side)',
+      '2': 'Dressing On Side (Standard)',
+      '3': 'Extra Dressing (Side)'
+    };
+    document.getElementById('slider-label').textContent = labels[val] || 'Standard';
+  }
+
+  function resetToOriginal() {
+    document.getElementById('extra-salmon-toggle').checked = false;
+    document.getElementById('dressing-slider').value = 2;
+    updateCustomizerState();
+    showToastNotification('Reverted recipe to Chef Original baseline', 'Reset Complete');
+  }
+
+  function saveAndGoToCart() {
+    showToastNotification('Customized Wild Sumac Salmon Bowl added to cart', 'Studio Bowl Saved');
+    switchWorkspaceState('cart');
+  }
+
+  // Cart Adjustments
+  function adjustItemQty(key, delta) {
+    const el = document.getElementById(`qty-${key}`);
+    if (!el) return;
+    let count = parseInt(el.textContent, 10) || 1;
+    count = Math.max(1, count + delta);
+    el.textContent = count;
+    showToastNotification(`Updated item quantity to ${count}`, 'Cart Adjusted');
+  }
+
+  function removeItem(key) {
+    showToastNotification('Item removed from your chilled bag', 'Item Removed');
+  }
+
+  function clearCart() {
+    showToastNotification('Cart cleared of current dishes', 'Cart Cleared');
+  }
+
+  function confirmOrderCheckout() {
+    showToastNotification('Authorizing Apple Pay for 24.25 JOD dispatch...', 'Checkout Initiated');
+  }
+
+  // Water Tracker Interaction
+  function logWaterIntake() {
+    document.getElementById('water-text').textContent = "2,350 ml / 2,800 ml (84% completed)";
+    showToastNotification('+250ml logged to daily cellular hydration', 'Water Recorded');
+  }
+
+  // Chat History Modal Toggle
+  function toggleChatHistoryModal(open) {
+    const modal = document.getElementById('history-modal-backdrop');
+    if (open) {
+      modal.classList.remove('hidden');
+      setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    } else {
+      modal.classList.add('opacity-0');
+      setTimeout(() => modal.classList.add('hidden'), 200);
+    }
+  }
+
+  function startNewChat() {
+    toggleChatHistoryModal(false);
+    showToastNotification('Started new session with BALANCE AI', 'New Session');
+  }
+
+  function loadArchivedChat(title) {
+    toggleChatHistoryModal(false);
+    showToastNotification(`Loaded past conversation: "${title}"`, 'Session Restored');
+  }
+
+  // Chat Submission Handler
+  function handleChatSubmit(e) {
+    e.preventDefault();
+    const input = document.getElementById('chat-input');
+    const val = input.value.trim();
+    if (!val) return;
+
+    const stream = document.getElementById('chat-stream');
+
+    // Add user bubble
+    const userBubble = document.createElement('div');
+    userBubble.className = "flex justify-end pl-8";
+    userBubble.innerHTML = `
+      <div class="bg-primary-container text-on-primary p-3.5 rounded-2xl rounded-tr-xs shadow-sm max-w-[94%] space-y-1">
+        <p class="text-xs leading-relaxed text-on-primary">${escapeHtml(val)}</p>
+        <div class="flex items-center justify-end gap-1 text-[9px] text-primary-fixed-dim">
+          <span>Just now</span>
+          <span class="material-symbols-outlined text-[11px]">done</span>
+        </div>
+      </div>
+    `;
+    stream.appendChild(userBubble);
+    stream.scrollTop = stream.scrollHeight;
+    input.value = '';
+
+    // Show typing state then reply
+    const typingIndicator = document.getElementById('ai-typing-indicator');
+    typingIndicator.scrollIntoView({ behavior: 'smooth' });
+
+    setTimeout(() => {
+      const lower = val.toLowerCase();
+      let replyText = "I've recalibrated your recommendations based on your preferences.";
+
+      if (lower.includes('water') || lower.includes('macro') || lower.includes('insight')) {
+        switchWorkspaceState('insights');
+        replyText = "I've opened your Daily Nutrition & Water Insights log with today's metabolic breakdown.";
+      } else if (lower.includes('custom') || lower.includes('salmon')) {
+        switchWorkspaceState('customize');
+        replyText = "I've loaded the Live Meal Customization studio with your custom swaps.";
+      } else if (lower.includes('cart') || lower.includes('order')) {
+        switchWorkspaceState('cart');
+        replyText = "Here is your Smart Cart with 3 active items ready for chilled delivery in Amman.";
+      } else {
+        switchWorkspaceState('curated');
+        replyText = "Here are our current whole-food chef recovery dishes calibrated for your workout.";
+      }
+
+      const aiBubble = document.createElement('div');
+      aiBubble.className = "flex flex-col gap-1.5 pr-4";
+      aiBubble.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-primary">BALANCE Nutritionist</span>
+          <span class="text-[10px] text-outline font-medium">Just now</span>
+        </div>
+        <div class="bg-surface-container-low rounded-2xl rounded-tl-xs p-3.5 text-on-surface space-y-2 border border-surface-container-highest/40">
+          <p class="text-xs leading-relaxed text-on-surface">${replyText}</p>
+        </div>
+      `;
+      stream.insertBefore(aiBubble, typingIndicator);
+      stream.scrollTop = stream.scrollHeight;
+    }, 700);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Mobile Pane Toggler
+  function toggleMobilePane(pane) {
+    const chatPane = document.getElementById('left-chat-pane');
+    const workspacePane = document.getElementById('right-workspace-pane');
+    const chatBtn = document.getElementById('mobile-toggle-chat');
+    const workspaceBtn = document.getElementById('mobile-toggle-workspace');
+
+    if (pane === 'chat') {
+      chatPane.classList.remove('hidden');
+      workspacePane.classList.add('hidden');
+      chatBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl transition-all bg-primary text-on-primary";
+      workspaceBtn.className = "flex-1 py-2 text-xs font-semibold text-on-surface-variant hover:text-primary rounded-xl transition-all";
+    } else {
+      chatPane.classList.add('hidden');
+      workspacePane.classList.remove('hidden');
+      workspaceBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl transition-all bg-primary text-on-primary";
+      chatBtn.className = "flex-1 py-2 text-xs font-semibold text-on-surface-variant hover:text-primary rounded-xl transition-all";
+    }
+  }
+</script>
+
+
+</body></html>

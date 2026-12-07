@@ -57,7 +57,14 @@ class User(Base):
         nullable=False,
         default="email",
     )
-        # "user" (customer) or "admin" (restaurant staff)
+    # The id Google gives to this person (stable, unlike the email)
+    google_sub: Mapped[str | None] = mapped_column(
+        String(64),
+        unique=True,
+        nullable=True,
+        index=True,
+    )
+    # "user" (customer) or "admin" (restaurant staff)
     role: Mapped[str] = mapped_column(
         String(10),
         nullable=False,

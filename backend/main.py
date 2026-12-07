@@ -52,6 +52,7 @@ from security import (
 )
 from meal_routes import router as meal_router
 from password_reset import router as password_reset_router
+from google_auth import router as google_auth_router
 from dashboard_routes import router as dashboard_router
 from admin_reports import router as admin_reports_router
 from admin_routes import router as admin_router
@@ -66,6 +67,7 @@ app = FastAPI(
 app.include_router(meal_router)
 app.include_router(order_router)
 app.include_router(password_reset_router)
+app.include_router(google_auth_router)
 app.include_router(dashboard_router)
 app.include_router(admin_router)
 app.include_router(admin_reports_router)

@@ -110,7 +110,6 @@ function Donut({
   const circumference = 2 * Math.PI * radius;
   const center = size / 2;
 
-  let used = 0; // how much of the ring is already painted
 
   return (
     <Svg width={size} height={size}>
@@ -127,6 +126,9 @@ function Donut({
         />
 
         {slices.map((slice, index) => {
+          const used = Math.min(circumference, slices.slice(0, index).reduce(
+            (sum, item) => sum + circumference * item.percent / 100, 0
+          ));
           // never paint past the end of the ring (rounded percentages)
           const length = Math.min(
             (circumference * slice.percent) / 100,
@@ -145,7 +147,6 @@ function Donut({
               strokeDashoffset={-used}
             />
           );
-          used += length;
           return circle;
         })}
       </G>
@@ -165,24 +166,13 @@ export default function DashboardScreen({
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
 
-  const load = useCallback(async (isRefresh: boolean) => {
-    if (isRefresh) setRefreshing(true);
-    setError('');
-
-    try {
-      setData(await getDashboard());
-    } catch (e) {
-      setError(
-        e instanceof Error ? e.message : 'Could not load your dashboard.'
-      );
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, []);
+  const load = useCallback(() => getDashboard()
+    .then(dashboard => { setError(''); setData(dashboard); })
+    .catch(error => { setError(error instanceof Error ? error.message : 'Could not load your dashboard.'); })
+    .finally(() => { setLoading(false); setRefreshing(false); }), []);
 
   useEffect(() => {
-    load(false);
+    load();
   }, [load]);
   
   // ---- InBody progress (a failure here never breaks the dashboard) ----
@@ -190,16 +180,13 @@ export default function DashboardScreen({
   const [latest, setLatest] = useState<InBodyRecord | null>(null);
   const [showInBody, setShowInBody] = useState(false);
 
-  const loadBody = useCallback(async () => {
-    try {
-      const history = await getInBodyHistory();
+  const loadBody = useCallback(() => getInBodyHistory()
+    .then(async history => {
+      const record = history.length ? await getInBodyRecord(history[0].id) : null;
       setScans(history);
-      setLatest(history.length ? await getInBodyRecord(history[0].id) : null);
-    } catch {
-      setScans(null);
-      setLatest(null);
-    }
-  }, []);
+      setLatest(record);
+    })
+    .catch(() => { setScans(null); setLatest(null); }), []);
 
   useEffect(() => {
     loadBody();
@@ -231,7 +218,7 @@ export default function DashboardScreen({
             style={styles.retryButton}
             onPress={() => {
               setLoading(true);
-              load(false);
+              load();
             }}
           >
             <Text style={styles.retryText}>Try again</Text>
@@ -288,7 +275,7 @@ export default function DashboardScreen({
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
-            onRefresh={() => load(true)}
+            onRefresh={() => { setRefreshing(true); void load(); }}
           />
         }
       >

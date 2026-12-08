@@ -704,4 +704,8 @@ export const messages: Record<string, string> = {
   "DINNER": "العشاء",
   "SALAD": "السلطة",
   "SWEETS & SNACKS": "حلويات ووجبات خفيفة",
+  "Google sign-in requires the Android development build. It is not available in Expo Go.": "تسجيل الدخول بحساب Google يحتاج نسخة Android مخصّصة للتطوير، ولا يتوفر داخل Expo Go.",
+  "Google sign-in setup is not finished yet.": "إعداد تسجيل الدخول بحساب Google لم يكتمل بعد.",
+  "Use your existing sign-in method for this email.": "استخدم طريقة تسجيل الدخول الأصلية لهذا البريد الإلكتروني.",
+  "Unable to load Google sign-in. Please try again.": "تعذّر تحميل تسجيل الدخول بحساب Google. حاول مرة أخرى.",
 };

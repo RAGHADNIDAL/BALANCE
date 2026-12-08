@@ -5,9 +5,10 @@ import { getAccessToken } from './tokenStorage';
 // Backend address for local development
 
 const API_HOST =
-  Platform.OS === 'web'
+  process.env.EXPO_PUBLIC_API_URL ??
+  (Platform.OS === 'web'
     ? 'http://127.0.0.1:8000'
-    : 'http://192.168.1.111:8000';
+    : 'http://192.168.1.111:8000');
 
 
 export const API_BASE_URL = API_HOST;
@@ -74,14 +75,15 @@ export async function loginUser(
 
 // Log in with a Google ID token (the backend checks it with Google)
 export async function loginWithGoogle(
-  idToken: string
+  idToken: string,
+  nonce?: string
 ): Promise<LoginResponse> {
   const response = await fetch(`${API_BASE_URL}/auth/google`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ id_token: idToken }),
+    body: JSON.stringify({ id_token: idToken, ...(nonce ? { nonce } : {}) }),
   });
 
   if (!response.ok) {
@@ -93,7 +95,8 @@ export async function loginWithGoogle(
       throw new Error('Google sign-in is not configured');
     }
 
-    throw new Error(`Google login failed: ${response.status}`);
+    if (response.status === 409) throw new Error('Use your existing sign-in method for this email.');
+    throw new Error('Google sign in failed. Please try again.');
   }
 
   return (await response.json()) as LoginResponse;
@@ -836,4 +839,11 @@ export type DashboardData = {
 // Everything the dashboard shows, calculated by the server
 export function getDashboard(): Promise<DashboardData> {
   return orderRequest<DashboardData>('/dashboard/me', 'GET');
+}
+
+export type GoogleAuthConfig = { configured: boolean; web_client_id: string | null };
+export async function getGoogleAuthConfig(): Promise<GoogleAuthConfig> {
+  const response = await fetch(`${API_BASE_URL}/auth/google/config`);
+  if (!response.ok) throw new Error('Unable to load Google sign-in. Please try again.');
+  return response.json() as Promise<GoogleAuthConfig>;
 }

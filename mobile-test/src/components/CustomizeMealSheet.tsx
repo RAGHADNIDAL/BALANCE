@@ -31,7 +31,7 @@ type Props = {
   onAddToCart: (meal: CustomMealToCart) => void;
 };
  
-export default function CustomizeMealSheet({
+function CustomizeMealSession({
   productId,
   onClose,
   onAddToCart,
@@ -39,7 +39,7 @@ export default function CustomizeMealSheet({
   const [meal, setMeal] = useState<MealCustomization | null>(null);
   const [portions, setPortions] = useState<Record<number, number>>({});
   const [totals, setTotals] = useState<MealTotals | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
  
   // Ignore answers of old requests when the customer taps quickly
@@ -50,10 +50,6 @@ export default function CustomizeMealSheet({
     if (productId === null) return;
  
     let cancelled = false;
-    setMeal(null);
-    setTotals(null);
-    setError('');
-    setLoading(true);
  
     getMealCustomization(productId)
       .then((data) => {
@@ -75,6 +71,7 @@ export default function CustomizeMealSheet({
  
     return () => {
       cancelled = true;
+      requestCounter.current += 1;
     };
   }, [productId]);
  
@@ -494,3 +491,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 });
+
+export default function CustomizeMealSheet(props: Props) {
+  if (props.productId === null) return null;
+  return <CustomizeMealSession key={props.productId} {...props} />;
+}

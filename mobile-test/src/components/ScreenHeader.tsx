@@ -29,7 +29,7 @@ export default function ScreenHeader({
         accessibilityLabel={backLabel}
       >
         <Text style={[icon === 'back' ? styles.arrow : styles.close, { writingDirection: 'ltr' }]}>
-          {icon === 'back' ? '‹' : '✕'}
+          {icon === 'back' ? (isRTL ? '›' : '‹') : '✕'}
         </Text>
       </Pressable>
 

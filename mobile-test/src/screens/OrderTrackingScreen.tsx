@@ -1,6 +1,7 @@
+import { useAnimatedValue } from '../hooks/useAnimatedValue';
 import { getActiveLanguage } from '../i18n/localize';
 import { Alert, Pressable, Text, View } from '../i18n/ui';
-import { useEffect, useRef, useState } from 'react';import {
+import { useEffect, useState } from 'react';import {
   Animated,
   Easing,
   Linking,
@@ -155,7 +156,7 @@ export default function OrderTrackingScreen({
   }, [order.id, finished]);
 
   // Screen enters softly
-  const enter = useRef(new Animated.Value(0)).current;
+  const enter = useAnimatedValue(0);
   useEffect(() => {
     Animated.timing(enter, {
       toValue: 1,
@@ -166,7 +167,7 @@ export default function OrderTrackingScreen({
   }, [enter]);
 
   // Blinking "live" dot
-  const pulse = useRef(new Animated.Value(0.35)).current;
+  const pulse = useAnimatedValue(0.35);
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
@@ -179,9 +180,7 @@ export default function OrderTrackingScreen({
   }, [pulse]);
 
   // Progress bar between the five stages
-  const bar = useRef(
-    new Animated.Value(Math.max(order.stage_index, 0) / 4)
-  ).current;
+  const bar = useAnimatedValue(Math.max(order.stage_index, 0) / 4);
   useEffect(() => {
     Animated.timing(bar, {
       toValue: Math.max(order.stage_index, 0) / 4,

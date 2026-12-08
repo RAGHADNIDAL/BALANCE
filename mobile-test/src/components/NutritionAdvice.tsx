@@ -1,5 +1,6 @@
+import { useAnimatedValue } from '../hooks/useAnimatedValue';
 import { Pressable, Text, View } from '../i18n/ui';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -32,7 +33,7 @@ export default function NutritionAdvice({ advice, nutrition }: Props) {
   const [addedId, setAddedId] = useState<number | null>(null);
 
   // The card appears softly
-  const enter = useRef(new Animated.Value(0)).current;
+  const enter = useAnimatedValue(0);
   useEffect(() => {
     Animated.timing(enter, {
       toValue: 1,

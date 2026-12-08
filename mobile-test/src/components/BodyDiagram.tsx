@@ -1,5 +1,5 @@
 import { Text, View } from '../i18n/ui';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -133,7 +133,7 @@ export default function BodyDiagram({
   const byKey = Object.fromEntries(segments.map((s) => [s.key, s]));
 
   // The cards appear one after the other
-  const fades = useRef(PARTS.map(() => new Animated.Value(0))).current;
+  const [fades] = useState(() => PARTS.map(() => new Animated.Value(0)));
   useEffect(() => {
     Animated.stagger(
       110,

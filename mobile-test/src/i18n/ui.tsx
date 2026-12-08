@@ -44,8 +44,15 @@ export const TextInput = forwardRef<ComponentRef<typeof NativeTextInput>, TextIn
     style={[props.style, { writingDirection: ltr ? 'ltr' : isRTL ? 'rtl' : 'ltr', textAlign: ltr ? 'left' : isRTL ? 'right' : 'left' }]} />;
 });
 export function View({ style, ...props }: ViewProps) {
-  const { isRTL } = useLanguage();
-  return <NativeView {...props} style={[{ direction: isRTL ? 'rtl' : 'ltr' }, style]} />;
+  const { isRTL, language } = useLanguage();
+  const flat = StyleSheet.flatten(style);
+  const direction = flat?.direction ?? (isRTL ? 'rtl' : 'ltr');
+  if (Platform.OS === 'web') {
+    const { direction: ignoredDirection, ...webStyle } = flat ?? {};
+    void ignoredDirection;
+    return <NativeView {...props} {...{ dir: direction, lang: language }} style={webStyle} />;
+  }
+  return <NativeView {...props} style={[{ direction }, style]} />;
 }
 export function Pressable(props: PressableProps) {
   const { language } = useLanguage();

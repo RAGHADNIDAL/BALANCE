@@ -1,6 +1,6 @@
 import { localize } from '../i18n/localize';
 import { Alert, Pressable, Text, TextInput, View } from '../i18n/ui';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -462,7 +462,7 @@ export default function AIChatScreen({
  
   
 // viaVoice = the question was spoken, so the reply is spoken too
-const sendMessage = async (text: string, viaVoice = false) => {
+const sendMessage = useCallback(async (text: string, viaVoice = false) => {
   const cleanText = text.trim();
  
   if (!cleanText || isSending) return;
@@ -530,7 +530,7 @@ const sendMessage = async (text: string, viaVoice = false) => {
   } finally {
     setIsSending(false);
   }
-};
+}, [isSending, messages]);
  
  
   const submitGoal = () => {

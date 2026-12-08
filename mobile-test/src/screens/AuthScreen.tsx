@@ -2,7 +2,8 @@ import { Alert, Pressable, Text, TextInput, View } from '../i18n/ui';
 import { useState } from 'react';
 import BalanceLogo from '../components/BalanceLogo';
 import { loginUser, loginWithGoogle, registerUser } from '../services/api';
-import { signInWithGoogle } from '../services/googleSignIn';
+import GoogleSignInButton from '../components/GoogleSignInButton';
+import type { GoogleCredential } from '../components/GoogleSignInButton.types';
 import { saveAccessToken } from '../services/tokenStorage';
 import {
   KeyboardAvoidingView,
@@ -110,52 +111,18 @@ export default function AuthScreen({
       setIsLoading(false);
     }
   };
-    // Continue with Google: Google gives an ID token, our backend checks it
-  const handleGoogleLogin = async () => {
-    if (isLoading) return;
-
-    setAuthError('');
-
+  const handleGoogleCredential = async ({ idToken, nonce }: GoogleCredential) => {
     try {
-      const google = await signInWithGoogle();
-
-      // The Google library is only inside a development build, not Expo Go
-      if (google.status === 'unavailable') {
-        Alert.alert(
-          'Google Sign In',
-          'Google sign in will be connected later.'
-        );
-        return;
-      }
-
-      if (google.status === 'not_configured') {
-        Alert.alert(
-          'Google Sign In',
-          'Google sign in is not set up yet.'
-        );
-        return;
-      }
-
-      // The user closed the Google window
-      if (google.status === 'cancelled') {
-        return;
-      }
-
-      setIsLoading(true);
-
-      // Send the token to our backend and get our own JWT back
-      const result = await loginWithGoogle(google.idToken);
-
-      if (!result.access_token) {
-        throw new Error('Missing access token');
-      }
-
+      const result = await loginWithGoogle(idToken, nonce);
+      if (!result.access_token) throw new Error('Missing access token');
       await saveAccessToken(result.access_token);
       onContinue();
-    } catch {
-      setAuthError('Google sign in failed. Please try again.');
-    } finally {
-      setIsLoading(false);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      setAuthError(message === 'Google sign-in is not configured'
+        ? 'Google sign-in setup is not finished yet.'
+        : message === 'Use your existing sign-in method for this email.'
+          ? message : 'Google sign in failed. Please try again.');
     }
   };
 
@@ -339,17 +306,8 @@ export default function AuthScreen({
             </View>
 
             <View style={styles.socialRow}>
-              <Pressable
-                style={({ pressed }) => [
-                  styles.socialCircle,
-                  pressed && styles.socialPressed,
-                ]}
-                onPress={handleGoogleLogin}
-                accessibilityRole="button"
-                accessibilityLabel="Continue with Google"
-              >
-                <Text style={styles.googleIcon}>G</Text>
-              </Pressable>
+              <GoogleSignInButton disabled={isLoading} onCredential={handleGoogleCredential}
+                onBusyChange={setIsLoading} onError={setAuthError} />
 
               <Pressable
                 style={({ pressed }) => [

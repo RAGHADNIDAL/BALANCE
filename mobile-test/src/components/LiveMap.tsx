@@ -91,11 +91,14 @@ export default function LiveMap({
   destination,
 }: LiveMapProps) {
   const mapRef = useRef<MapView>(null);
-  const target = destination ?? FALLBACK_DESTINATION;
+  const latitude = destination?.latitude ?? FALLBACK_DESTINATION.latitude;
+  const longitude = destination?.longitude ?? FALLBACK_DESTINATION.longitude;
+  const target = useMemo(() => ({ latitude, longitude }), [latitude, longitude]);
 
   const [route, setRoute] = useState<LatLng[] | null>(null);
   const [approximate, setApproximate] = useState(false);
-  const [fraction, setFraction] = useState(0);
+  const [progressFraction, setFraction] = useState(0);
+  const fraction = status === 'delivered' ? 1 : status === 'on_the_way' ? progressFraction : 0;
   // Custom markers must be drawn once before we stop re-checking them
   const [drawMarkers, setDrawMarkers] = useState(true);
 
@@ -126,7 +129,7 @@ export default function LiveMap({
     return () => {
       alive = false;
     };
-  }, [target.latitude, target.longitude]);
+  }, [target]);
 
   // Zoom the map so the whole route is visible
   useEffect(() => {
@@ -141,14 +144,7 @@ export default function LiveMap({
 
   // The rider moves while the order is "on the way"
   useEffect(() => {
-    if (status === 'delivered') {
-      setFraction(1);
-      return;
-    }
-    if (status !== 'on_the_way') {
-      setFraction(0);
-      return;
-    }
+    if (status !== 'on_the_way') return;
 
     const parsed = onTheWayAt ? new Date(onTheWayAt).getTime() : NaN;
     const startedAt = Number.isNaN(parsed) ? Date.now() : parsed;
@@ -158,7 +154,6 @@ export default function LiveMap({
       setFraction(Math.min(Math.max(progress, 0), 1));
     };
 
-    update();
     const timer = setInterval(update, 500);
     return () => clearInterval(timer);
   }, [status, onTheWayAt]);

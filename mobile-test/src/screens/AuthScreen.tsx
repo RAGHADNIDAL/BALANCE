@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import BalanceLogo from '../components/BalanceLogo';
-import { loginUser, registerUser } from '../services/api';
+import { loginUser, loginWithGoogle, registerUser } from '../services/api';
+import { signInWithGoogle } from '../services/googleSignIn';
 import { saveAccessToken } from '../services/tokenStorage';
 import {
   Alert,
@@ -109,6 +110,54 @@ export default function AuthScreen({
       } else {
         setAuthError('Unable to connect. Please try again.');
       }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+    // Continue with Google: Google gives an ID token, our backend checks it
+  const handleGoogleLogin = async () => {
+    if (isLoading) return;
+
+    setAuthError('');
+
+    try {
+      const google = await signInWithGoogle();
+
+      // The Google library is only inside a development build, not Expo Go
+      if (google.status === 'unavailable') {
+        Alert.alert(
+          'Google Sign In',
+          'Google sign in will be connected later.'
+        );
+        return;
+      }
+
+      if (google.status === 'not_configured') {
+        Alert.alert(
+          'Google Sign In',
+          'Google sign in is not set up yet.'
+        );
+        return;
+      }
+
+      // The user closed the Google window
+      if (google.status === 'cancelled') {
+        return;
+      }
+
+      setIsLoading(true);
+
+      // Send the token to our backend and get our own JWT back
+      const result = await loginWithGoogle(google.idToken);
+
+      if (!result.access_token) {
+        throw new Error('Missing access token');
+      }
+
+      await saveAccessToken(result.access_token);
+      onContinue();
+    } catch {
+      setAuthError('Google sign in failed. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -299,12 +348,7 @@ export default function AuthScreen({
                   styles.socialCircle,
                   pressed && styles.socialPressed,
                 ]}
-                onPress={() =>
-                  Alert.alert(
-                    'Google Sign In',
-                    'Google sign in will be connected later.'
-                  )
-                }
+                onPress={handleGoogleLogin}
                 accessibilityRole="button"
                 accessibilityLabel="Continue with Google"
               >

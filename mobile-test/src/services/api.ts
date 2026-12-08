@@ -72,7 +72,34 @@ export async function loginUser(
   return (await response.json()) as LoginResponse;
 }
 
-export type RegisterCredentials = {
+// Log in with a Google ID token (the backend checks it with Google)
+export async function loginWithGoogle(
+  idToken: string
+): Promise<LoginResponse> {
+  const response = await fetch(`${API_BASE_URL}/auth/google`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ id_token: idToken }),
+  });
+
+  if (!response.ok) {
+    if (response.status === 401) {
+      throw new Error('Invalid Google token');
+    }
+
+    if (response.status === 503) {
+      throw new Error('Google sign-in is not configured');
+    }
+
+    throw new Error(`Google login failed: ${response.status}`);
+  }
+
+  return (await response.json()) as LoginResponse;
+}
+
+export type RegisterCredentials = { 
   full_name: string;
   email: string;
   password: string;

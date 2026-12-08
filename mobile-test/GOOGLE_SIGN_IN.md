@@ -1,5 +1,7 @@
 # Google sign-in
 
+For the completed local Cloud configuration and observed real-login results, see [LOCAL_GOOGLE_VERIFICATION.md](../docs/LOCAL_GOOGLE_VERIFICATION.md). Native device verification is still a separate test gate.
+
 BALANCE uses Google Identity Services in the browser and the native Google Sign-In SDK in an Android/iOS development build. Both send the signed Google ID token to `POST /auth/google`; the backend verifies signature, expiry, issuer, audience and email verification, then issues the normal BALANCE access token. Browser requests also check their nonce. No client secret or Gemini API key is used.
 
 ## Google Cloud setup

@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
-import { checkBackendHealth } from './src/services/api';
-import { useState } from 'react';
+import { LanguageProvider, useLanguage } from './src/i18n/LanguageContext';
+import LanguageScreen from './src/screens/LanguageScreen';
+import LanguageSwitcher from './src/i18n/LanguageSwitcher';
+import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useEventListener } from 'expo';
@@ -68,6 +69,7 @@ function AnimatedLogoIntro({
 
 function BalanceApp() {
   const { clearCart } = useCart();
+  const { ready, hasChosenLanguage, isRTL } = useLanguage();
   // Track whether the user is authenticated
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   // Identify each authenticated session
@@ -177,6 +179,9 @@ function BalanceApp() {
   []);
 
 
+  if (!ready) return <View style={styles.introScreen} />;
+  if (!hasChosenLanguage) return <LanguageScreen />;
+
   // Wait for native session verification
   if (!sessionChecked) {
     return (
@@ -196,7 +201,8 @@ function BalanceApp() {
   }
 
   return (
-    <View style={styles.appContainer}>
+    <View style={[styles.appContainer, { direction: isRTL ? 'rtl' : 'ltr' }]}>
+      <LanguageSwitcher />
       <StatusBar style="dark" />
 
       {currentScreen === 'welcome' ? (
@@ -312,9 +318,12 @@ function BalanceApp() {
 
 export default function App() {
   return (
+    <LanguageProvider>
     <CartProvider>
     <BalanceApp />
-    </CartProvider>  );
+    </CartProvider>
+    </LanguageProvider>
+  );
 }
 
 const styles = StyleSheet.create({

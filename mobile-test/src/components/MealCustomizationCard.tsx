@@ -1,11 +1,7 @@
+import { Pressable, Text, View } from '../i18n/ui';
 
 import { useState } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { StyleSheet } from 'react-native';
 
 // Ingredient data supplied by the parent component
 export type MealIngredient = {
@@ -24,6 +20,8 @@ export type MealIngredient = {
 
 export type CustomizedIngredient = {
   id: string;
+  // Display metadata only; requests continue to use ingredient IDs.
+  name?: string;
   grams: number;
   included: boolean;
   // Number of portions (the server prices the order from this)
@@ -47,6 +45,7 @@ export default function MealCustomizationCard({
     () =>
       ingredients.map((ingredient) => ({
         id: ingredient.id,
+        name: ingredient.name,
         grams: ingredient.grams,
         included: true,
       }))

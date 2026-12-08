@@ -1,5 +1,7 @@
+import LanguageSwitcher from '../i18n/LanguageSwitcher';
+import { Pressable, Text, View } from '../i18n/ui';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 
 // First letter of the user's name, for the round avatar
@@ -162,15 +164,16 @@ export default function ProfileMenu({
             <Text style={styles.avatarText}>{userInitial(userName)}</Text>
           </View>
           <View style={styles.profileText}>
-            <Text style={styles.profileName} numberOfLines={1}>
+            <Text localize={false} style={styles.profileName} numberOfLines={1}>
               {userName || 'My BALANCE Account'}
             </Text>
-            <Text style={styles.profileSubtitle} numberOfLines={1}>
+            <Text localize={false} style={styles.profileSubtitle} numberOfLines={1}>
               {userEmail || 'Personalized nutrition'}
             </Text>
           </View>
         </View>
 
+        <LanguageSwitcher />
         {/* what the user can open */}
         <Text style={styles.sectionTitle}>MY HEALTH</Text>
         <View style={styles.group}>

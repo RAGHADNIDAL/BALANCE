@@ -1,5 +1,6 @@
+import { View } from '../i18n/ui';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Animated, Easing, View } from 'react-native';
+import { Animated, Easing } from 'react-native';
 import Svg, {
   Circle,
   Defs,
@@ -256,7 +257,7 @@ export default function AvocadoMascot({
 // Small wrapper for chat rows
 export function MascotAvatar({ mood = 'idle' }: { mood?: MascotMood }) {
   return (
-    <View style={{ width: 34, height: 41, marginRight: 9 }}>
+    <View style={{ width: 34, height: 41, marginEnd: 9 }}>
       <AvocadoMascot mood={mood} size={34} animated={false} />
     </View>
   );

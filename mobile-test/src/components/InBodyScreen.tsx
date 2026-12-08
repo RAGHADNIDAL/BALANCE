@@ -1,14 +1,11 @@
+import { Pressable, Text, TextInput, View } from '../i18n/ui';
 import { useState } from 'react';
 import {
   ActivityIndicator,
   Modal,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
-  View,
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import AvocadoMascot from './AvocadoMascot';
@@ -408,7 +405,7 @@ const styles = StyleSheet.create({
   chipRow: { flexDirection: 'row', flexWrap: 'wrap' },
   chip: {
     backgroundColor: '#EEF3EB', borderRadius: 18, paddingHorizontal: 14,
-    paddingVertical: 9, marginRight: 8, marginBottom: 6,
+    paddingVertical: 9, marginEnd: 8, marginBottom: 6,
   },
   chipOn: { backgroundColor: '#042217' },
   chipText: { color: '#042217', fontSize: 13, fontWeight: '600' },
@@ -428,7 +425,7 @@ const styles = StyleSheet.create({
   attentionRow: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 4 },
   attentionDot: {
     width: 7, height: 7, borderRadius: 4, backgroundColor: '#E07B39',
-    marginTop: 7, marginRight: 9,
+    marginTop: 7, marginEnd: 9,
   },
   attentionText: { flex: 1, fontSize: 13, lineHeight: 20, color: '#315240' },
   tipCard: {

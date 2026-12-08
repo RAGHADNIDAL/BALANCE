@@ -1,13 +1,11 @@
+import { Pressable, Text, View } from '../i18n/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { 
+import {
   Animated,
   Easing,
   Image,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
 
 import type { ImageSourcePropType } from 'react-native';
@@ -656,7 +654,7 @@ introOverlay: {
   brandLogo: {
     width: 50,
     height: 48,
-    marginRight: 1,
+    marginEnd: 1,
     tintColor: '#042217',
   },
 
@@ -927,7 +925,7 @@ titleItalic: {
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 3,
-    marginLeft: 10,
+    marginStart: 10,
   },
   freeBadgeText: {
     color: COLORS.white,

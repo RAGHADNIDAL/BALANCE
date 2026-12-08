@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from '../i18n/ui';
+import { StyleSheet } from 'react-native';
 import AvocadoMascot from './AvocadoMascot';
 
 type Props = {
@@ -36,8 +37,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#042217',
     borderRadius: 30,
     paddingVertical: 8,
-    paddingLeft: 8,
-    paddingRight: 18,
+    paddingStart: 8,
+    paddingEnd: 18,
     shadowColor: '#000',
     shadowOpacity: 0.22,
     shadowRadius: 8,
@@ -53,7 +54,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 10,
+    marginEnd: 10,
   },
   label: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
 });

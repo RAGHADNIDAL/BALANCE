@@ -1,12 +1,6 @@
+import { Pressable, Text, View } from '../i18n/ui';
 import * as Location from 'expo-location';
-import { useState } from 'react';import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { useState } from 'react';import { ActivityIndicator, ScrollView, StyleSheet } from 'react-native';
 
 import ScreenHeader from '../components/ScreenHeader';
 import { COLORS } from '../constants/colors';
@@ -132,13 +126,13 @@ export default function OrderReviewScreen({
             </Pressable>
           </View>
 
-          <Text style={styles.value}>{deliveryDetails.fullName}</Text>
-          <Text style={styles.line}>{deliveryDetails.phoneNumber}</Text>
-          <Text style={styles.line}>
+          <Text localize={false} style={styles.value}>{deliveryDetails.fullName}</Text>
+          <Text localize={false} style={styles.line}>{deliveryDetails.phoneNumber}</Text>
+          <Text localize={false} style={styles.line}>
             {deliveryDetails.streetAddress}, {deliveryDetails.city}
           </Text>
           {deliveryDetails.deliveryNotes ? (
-            <Text style={styles.note}>“{deliveryDetails.deliveryNotes}”</Text>
+            <Text localize={false} style={styles.note}>“{deliveryDetails.deliveryNotes}”</Text>
           ) : null}
         </View>
 
@@ -150,7 +144,7 @@ export default function OrderReviewScreen({
             <View key={item.id} style={styles.itemRow}>
               <View style={styles.itemInfo}>
                 <Text style={styles.itemName}>{item.name}</Text>
-                <Text style={styles.line}>
+                <Text localize={false} style={styles.line}>
                   Qty {item.quantity}
                   {item.customization.length > 0 ? ' · Customized' : ''}
                 </Text>
@@ -165,7 +159,7 @@ export default function OrderReviewScreen({
         {/* Payment */}
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>Payment</Text>
-          <Text style={styles.value}>
+          <Text localize={false} style={styles.value}>
             {deliveryDetails.paymentMethod === 'cash'
               ? 'Cash on delivery'
               : 'Credit / debit card (demo)'}
@@ -289,7 +283,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     color: COLORS.ink,
-    marginLeft: 12,
+    marginStart: 12,
   },
   summaryRow: {
     flexDirection: 'row',

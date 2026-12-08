@@ -1,18 +1,14 @@
+import { Alert, Pressable, Text, TextInput, View } from '../i18n/ui';
 import { useState } from 'react';
 import BalanceLogo from '../components/BalanceLogo';
 import { loginUser, loginWithGoogle, registerUser } from '../services/api';
 import { signInWithGoogle } from '../services/googleSignIn';
 import { saveAccessToken } from '../services/tokenStorage';
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
-  View,
 } from 'react-native';
 
 type AuthMode = 'signup' | 'login';
@@ -517,7 +513,7 @@ const styles = StyleSheet.create({
     color: '#376748',
     fontSize: 12,
     fontWeight: '700',
-    marginLeft: 10,
+    marginStart: 10,
   },
   forgotPassword: {
     alignSelf: 'flex-end',
@@ -574,7 +570,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E2ECE1',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
+    marginEnd: 14,
   },
   backArrow: {
     color: '#042217',

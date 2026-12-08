@@ -1,13 +1,12 @@
+import { getActiveLanguage } from '../i18n/localize';
+import { Pressable, Text, View } from '../i18n/ui';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
-  Pressable,
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
 import Svg, { Circle, G } from 'react-native-svg';
 
@@ -32,11 +31,6 @@ type DashboardScreenProps = {
 // Small helpers
 // ---------------------------------------------------------------------
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MONTHS = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-];
-
 // "2026-11-22" -> "Sun" (built from the parts, so no time zone surprises)
 function weekdayOf(isoDate: string): string {
   const [y, m, d] = isoDate.split('-').map(Number);
@@ -45,7 +39,7 @@ function weekdayOf(isoDate: string): string {
 
 function shortDate(iso: string): string {
   const date = new Date(iso);
-  return `${date.getDate()} ${MONTHS[date.getMonth()]}`;
+  return date.toLocaleDateString(getActiveLanguage() === 'ar' ? 'ar-JO' : 'en-GB', { day: 'numeric', month: 'short' });
 }
 const VERDICT_COLORS = {
   good: '#2F6B3F',
@@ -658,7 +652,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 20,
-    paddingRight: 30,
+    paddingEnd: 30,
   },
   heroValue: { color: '#FFFFFF', fontSize: 26, fontWeight: '800' },
   heroLabel: { color: COLORS.cream, fontSize: 11, marginTop: 2 },
@@ -777,20 +771,20 @@ const styles = StyleSheet.create({
 
   // Donut
   donutRow: { flexDirection: 'row', alignItems: 'center' },
-  legend: { flex: 1, marginLeft: 18 },
+  legend: { flex: 1, marginStart: 18 },
   legendRow: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 8,
   },
-  dot: { width: 10, height: 10, borderRadius: 5, marginRight: 8 },
+  dot: { width: 10, height: 10, borderRadius: 5, marginEnd: 8 },
   legendName: { flex: 1, color: COLORS.charcoal, fontSize: 12 },
   legendPercent: { color: COLORS.ink, fontSize: 12, fontWeight: '700' },
 
   // Lists
   listRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },
   listDivider: { borderTopWidth: 1, borderTopColor: '#EEF1E8' },
-  thumb: { width: 46, height: 46, borderRadius: 23, marginRight: 12 },
+  thumb: { width: 46, height: 46, borderRadius: 23, marginEnd: 12 },
   thumbEmpty: { backgroundColor: COLORS.sage },
   listText: { flex: 1 },
   listTitle: { color: COLORS.ink, fontSize: 13, fontWeight: '700' },

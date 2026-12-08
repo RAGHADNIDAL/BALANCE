@@ -1,4 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useLanguage } from '../i18n/LanguageContext';
+import { Pressable, Text, View } from '../i18n/ui';
+import { StyleSheet } from 'react-native';
 
 import { COLORS } from '../constants/colors';
 
@@ -17,6 +19,7 @@ export default function ScreenHeader({
   backLabel = 'Back',
   icon = 'back',
 }: ScreenHeaderProps) {
+  const { isRTL } = useLanguage();
   return (
     <View style={styles.header}>
       <Pressable
@@ -25,7 +28,7 @@ export default function ScreenHeader({
         accessibilityRole="button"
         accessibilityLabel={backLabel}
       >
-        <Text style={icon === 'back' ? styles.arrow : styles.close}>
+        <Text style={[icon === 'back' ? styles.arrow : styles.close, { writingDirection: 'ltr' }]}>
           {icon === 'back' ? '‹' : '✕'}
         </Text>
       </Pressable>

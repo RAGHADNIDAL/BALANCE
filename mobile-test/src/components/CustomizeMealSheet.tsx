@@ -1,12 +1,10 @@
+import { Pressable, Text, View } from '../i18n/ui';
 import { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Modal,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
 import { COLORS } from '../constants/colors';
 import {
@@ -69,7 +67,7 @@ export default function CustomizeMealSheet({
         setTotals(data.totals);
       })
       .catch(() => {
-        if (!cancelled) setError('تعذر تحميل المكونات. حاولي مرة أخرى.');
+        if (!cancelled) setError('Could not load ingredients. Please try again.');
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -93,7 +91,7 @@ export default function CustomizeMealSheet({
       })
       .catch(() => {
         if (ticket !== requestCounter.current) return;
-        setError('تعذر حساب القيم. تحقق من الاتصال.');
+        setError('Could not calculate nutrition. Check your connection.');
       });
   };
  
@@ -147,6 +145,7 @@ export default function CustomizeMealSheet({
         const count = portions[item.ingredient_id] ?? item.default_portions;
         return {
           id: String(item.ingredient_id),
+          name: item.name,
           grams: count * item.portion_g,
           included: count > 0,
           portions: count,
@@ -169,10 +168,10 @@ export default function CustomizeMealSheet({
           <View style={styles.header}>
             <View style={styles.headerText}>
               <Text style={styles.title} numberOfLines={2}>
-                {meal?.product.name ?? 'تخصيص الوجبة'}
+                {meal?.product.name ?? 'Customize meal'}
               </Text>
               <Text style={styles.subtitle}>
-                عدّلي كمية كل مكون وستتغير القيم والسعر
+                Adjust each ingredient to update nutrition and price
               </Text>
             </View>
             <Pressable style={styles.closeButton} onPress={onClose}>
@@ -214,7 +213,7 @@ export default function CustomizeMealSheet({
                       </Text>
                       <Text style={styles.ingredientMeta}>
                         {removed
-                          ? 'محذوف'
+                          ? 'Removed'
                           : `${count * item.portion_g} g`}
                         {priceDiff !== 0
                           ? `  ·  ${priceDiff > 0 ? '+' : '-'}${Math.abs(
@@ -264,11 +263,11 @@ export default function CustomizeMealSheet({
           {totals && (
             <View style={styles.footer}>
               <View style={styles.totalsRow}>
-                <Total label="سعرات" value={`${totals.calories}`} />
-                <Total label="بروتين" value={`${totals.protein_g}g`} />
-                <Total label="كارب" value={`${totals.carbs_g}g`} />
-                <Total label="دهون" value={`${totals.fat_g}g`} />
-                <Total label="وزن" value={`${totals.serving_size_g}g`} />
+                <Total label="Calories" value={`${totals.calories}`} />
+                <Total label="Protein" value={`${totals.protein_g}g`} />
+                <Total label="Carbs" value={`${totals.carbs_g}g`} />
+                <Total label="Fat" value={`${totals.fat_g}g`} />
+                <Total label="Weight" value={`${totals.serving_size_g}g`} />
               </View>
  
               <View style={styles.actions}>
@@ -280,12 +279,12 @@ export default function CustomizeMealSheet({
                   disabled={!isCustomized}
                   onPress={reset}
                 >
-                  <Text style={styles.resetText}>إعادة ضبط</Text>
+                  <Text style={styles.resetText}>Reset</Text>
                 </Pressable>
  
                 <Pressable style={styles.addButton} onPress={addToCart}>
                   <Text style={styles.addText}>
-                    أضف للسلة · {totals.price.toFixed(2)} JOD
+                    Add to cart · {totals.price.toFixed(2)} JOD
                   </Text>
                 </Pressable>
               </View>
@@ -325,8 +324,8 @@ const styles = StyleSheet.create({
   sheet: {
     maxHeight: '88%',
     backgroundColor: COLORS.background,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    borderTopStartRadius: 28,
+    borderTopEndRadius: 28,
     paddingTop: 18,
     paddingBottom: 28,
   },

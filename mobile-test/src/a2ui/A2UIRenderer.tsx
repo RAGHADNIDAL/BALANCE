@@ -1,10 +1,8 @@
+import { Pressable, Text, View } from '../i18n/ui';
 import type { ReactNode } from 'react';
 import {
   Image,
-  Pressable,
   StyleSheet,
-  Text,
-  View,
   type DimensionValue,
   type ImageStyle,
   type TextStyle,

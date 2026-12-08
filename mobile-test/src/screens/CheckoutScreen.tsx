@@ -1,15 +1,11 @@
+import { Alert, Pressable, Text, TextInput, View } from '../i18n/ui';
 import * as Location from 'expo-location';
 import { useState } from 'react';import {
-  Alert,
   Image,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
-  View,
 } from 'react-native';
 
 import ScreenHeader from '../components/ScreenHeader';
@@ -447,7 +443,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     backgroundColor: COLORS.sage,
     overflow: 'hidden',
-    marginRight: 12,
+    marginEnd: 12,
   },
   thumbImage: {
     width: '100%',
@@ -465,7 +461,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     color: COLORS.ink,
-    marginLeft: 10,
+    marginStart: 10,
   },
   payOption: {
     flexDirection: 'row',
@@ -483,7 +479,7 @@ const styles = StyleSheet.create({
   },
   payIcon: {
     fontSize: 24,
-    marginRight: 12,
+    marginEnd: 12,
   },
   payText: {
     flex: 1,
@@ -506,7 +502,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.moss,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 10,
+    marginStart: 10,
   },
   radioSelected: {
     borderColor: COLORS.forest,

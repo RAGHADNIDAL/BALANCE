@@ -1,13 +1,11 @@
+import { Pressable, Text, View } from '../i18n/ui';
 import { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
   Image,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
 
 import { COLORS } from '../constants/colors';
@@ -217,7 +215,7 @@ const styles = StyleSheet.create({
   macroRow: {
     flexDirection: 'row',
     marginTop: 18,
-    marginRight: -6,
+    marginEnd: -6,
   },
   macro: {
     flex: 1,
@@ -225,7 +223,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingVertical: 10,
     paddingHorizontal: 10,
-    marginRight: 6,
+    marginEnd: 6,
   },
   macroValue: {
     fontSize: 17,
@@ -252,7 +250,7 @@ const styles = StyleSheet.create({
     height: 7,
     borderRadius: 4,
     marginTop: 5,
-    marginRight: 8,
+    marginEnd: 8,
   },
   noteText: {
     flex: 1,
@@ -279,7 +277,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: 18,
     padding: 12,
-    marginRight: 10,
+    marginEnd: 10,
   },
   dish: {
     width: 84,

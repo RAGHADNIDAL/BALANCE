@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import BalanceLogo from '../components/BalanceLogo';
@@ -44,7 +49,7 @@ export default function LanguageScreen() {
               key={option.code}
               onPress={() => setSelected(option.code)}
               accessibilityRole="radio"
-              accessibilityState={{ selected: active }}
+              accessibilityState={{ checked: active }}
               style={[styles.card, active && styles.cardActive]}
             >
               <View style={styles.cardText}>

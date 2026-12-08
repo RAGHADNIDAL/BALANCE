@@ -1,15 +1,12 @@
+import { localize } from '../i18n/localize';
+import { Alert, Pressable, Text, TextInput, View } from '../i18n/ui';
 import { useEffect, useRef, useState } from 'react';
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   Image,
-  TextInput,
-  View,
   type ScrollViewInstance,
 } from 'react-native';
 import BalanceLogo from '../components/BalanceLogo';
@@ -75,6 +72,7 @@ type Message = {
   ui?: UIBlock[];
   a2ui?: A2UIMessage[];
   isError?: boolean;
+  isLocalMessage?: boolean;
 };
  
 type DynamicUIRendererProps = {
@@ -319,6 +317,7 @@ export default function AIChatScreen({
     {
       id: 1,
       role: 'assistant',
+      isLocalMessage: true,
       text:
         "Hey there! 👋 I'm your BALANCE AI companion. " +
         "Let's start with your nutrition goals.",
@@ -449,6 +448,7 @@ export default function AIChatScreen({
       {
         id: Date.now(),
         role: 'assistant',
+        isLocalMessage: true,
         text:
           "Hey there! 👋 I'm your BALANCE AI companion. " +
           "Let's start with your nutrition goals.",
@@ -550,14 +550,15 @@ setShowMealRecommendation(false);
       {
         id: timestamp,
         role: 'user',
+        isLocalMessage: true,
         text: goal.label,
       },
       {
         id: timestamp + 1,
         role: 'assistant',
+        isLocalMessage: true,
         text:
-          `Great! Your goal is to ${goal.label.toLowerCase()}. ` +
-          "Tell me a little more about your food preferences.",
+          `Your goal: ${goal.label}. Tell me a little more about your food preferences.`,
       },
     ]);
   };
@@ -642,7 +643,7 @@ setShowMealRecommendation(false);
       {greetingWord}{firstName ? `, ${firstName}` : ''}!
     </Text>
     <Text style={styles.heroSubtitle}>
-      I'm your BALANCE AI companion. What are we eating today?
+      I&apos;m your BALANCE AI companion. What are we eating today?
     </Text>
     <View style={styles.chipRow}>
       {[
@@ -653,7 +654,7 @@ setShowMealRecommendation(false);
         <Pressable
           key={chip}
           style={styles.chip}
-          onPress={() => sendMessage(chip)}
+          onPress={() => sendMessage(localize(chip))}
           disabled={isSending}
         >
           <Text style={styles.chipText}>{chip}</Text>
@@ -691,7 +692,7 @@ setShowMealRecommendation(false);
             : styles.assistantBubble,
         ]}
       >
-        <Text
+        <Text localize={message.isLocalMessage === true || message.isError === true}
           style={[
             styles.messageText,
             message.role === 'user' && styles.userMessageText,
@@ -800,7 +801,7 @@ setShowMealRecommendation(false);
             </Text>
  
             <Text style={styles.cardTitle}>
-              What's your main goal?
+              What&apos;s your main goal?
             </Text>
  
  
@@ -1155,7 +1156,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E2ECE1',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 9,
+    marginEnd: 9,
   },
  
   avatarText: {
@@ -1171,12 +1172,12 @@ const styles = StyleSheet.create({
  
   assistantBubble: {
     backgroundColor: '#E6EEE3',
-    borderTopLeftRadius: 5,
+    borderTopStartRadius: 5,
   },
  
   userBubble: {
     backgroundColor: '#042217',
-    borderBottomRightRadius: 5,
+    borderBottomEndRadius: 5,
   },
  
   messageText: {
@@ -1193,7 +1194,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 23,
     padding: 19,
-    marginLeft: 43,
+    marginStart: 43,
     borderWidth: 1,
     borderColor: '#E1E9DD',
   },
@@ -1241,7 +1242,7 @@ const styles = StyleSheet.create({
  
   goalIcon: {
     fontSize: 19,
-    marginRight: 10,
+    marginEnd: 10,
   },
  
   goalLabel: {
@@ -1308,7 +1309,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#042217',
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 8,
+    marginStart: 8,
   },
  
   stopVoice: {
@@ -1333,7 +1334,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E2ECE1',
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 8,
+    marginStart: 8,
   },
  
   micInputText: {
@@ -1394,7 +1395,7 @@ const styles = StyleSheet.create({
   },
     mealRecommendation: {
     marginTop: 12,
-    marginLeft: 43,
+    marginStart: 43,
   },
  
   mealSectionTitle: {
@@ -1405,14 +1406,14 @@ const styles = StyleSheet.create({
   },
   customizationSection: {
   marginTop: 12,
-  marginLeft: 43,
+  marginStart: 43,
 },
 cartIndicator: {
   backgroundColor: '#E2ECE1',
   borderRadius: 20,
   paddingHorizontal: 10,
   paddingVertical: 9,
-  marginRight: 8,
+  marginEnd: 8,
 },
  cartIndicatorRow: {
   flexDirection: 'row',
@@ -1431,7 +1432,7 @@ messageContainer: {
  
 generatedUIContainer: {
   width: '100%',
-  paddingLeft: 43,
+  paddingStart: 43,
 },
 productCard: {
   backgroundColor: '#FFFFFF',

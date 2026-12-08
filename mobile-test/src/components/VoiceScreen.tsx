@@ -1,5 +1,6 @@
+import { Pressable, Text, View } from '../i18n/ui';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Modal, StyleSheet } from 'react-native';
 import {
   RecordingPresets,
   requestRecordingPermissionsAsync,
@@ -214,7 +215,7 @@ export default function VoiceScreen({ visible, onClose, onSend }: Props) {
           ) : (
             <>
               <Text style={styles.status}>{statusLabel}</Text>
-              {!!shownText && <Text style={styles.transcript}>{shownText}</Text>}
+              {!!shownText && <Text localize={false} style={styles.transcript}>{shownText}</Text>}
             </>
           )}
         </View>

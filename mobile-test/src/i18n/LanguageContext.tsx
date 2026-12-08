@@ -10,12 +10,14 @@ import {
 import { I18nManager, Platform } from 'react-native';
 
 import { getSavedLanguage, saveLanguage } from './languageStorage';
+import { setActiveLanguage } from './localize';
 import { translations, type Language, type TextKey } from './translations';
 
 type LanguageContextValue = {
   language: Language;
   isRTL: boolean;
   ready: boolean;
+  hasChosenLanguage: boolean;
   t: (key: TextKey, values?: Record<string, string | number>) => string;
   setLanguage: (language: Language) => Promise<void>;
 };
@@ -34,15 +36,20 @@ function clearSystemDirection() {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>('en');
+  const [hasChosenLanguage, setHasChosenLanguage] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
 
     clearSystemDirection();
-    getSavedLanguage().then(() => {
+    getSavedLanguage().then((saved) => {
       if (cancelled) return;
-      // language switching is turned off: always English
+      if (saved) {
+        setLanguageState(saved);
+        setActiveLanguage(saved);
+        setHasChosenLanguage(true);
+      }
       setReady(true);
     });
 
@@ -52,7 +59,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setLanguage = useCallback(async (next: Language) => {
+    setActiveLanguage(next);
     setLanguageState(next);
+    setHasChosenLanguage(true);
     await saveLanguage(next);
   }, []);
 
@@ -63,6 +72,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       language,
       isRTL: language === 'ar',
       ready,
+      hasChosenLanguage,
       t: (key, values) => {
         let text = dictionary[key] ?? translations.en[key] ?? key;
         if (values) {
@@ -74,7 +84,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       },
       setLanguage,
     };
-  }, [language, ready, setLanguage]);
+  }, [language, ready, hasChosenLanguage, setLanguage]);
 
   return (
     <LanguageContext.Provider value={value}>

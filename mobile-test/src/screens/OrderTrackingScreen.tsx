@@ -1,13 +1,11 @@
+import { getActiveLanguage } from '../i18n/localize';
+import { Alert, Pressable, Text, View } from '../i18n/ui';
 import { useEffect, useRef, useState } from 'react';import {
-  Alert,
   Animated,
   Easing,
   Linking,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import LiveMap from '../components/LiveMap';
@@ -51,7 +49,7 @@ function clockTime(iso: string): string {
   if (Number.isNaN(date.getTime())) {
     return '';
   }
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleTimeString(getActiveLanguage() === 'ar' ? 'ar-JO' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
 }
 
 // ---------------------------------------------------------------------
@@ -524,7 +522,7 @@ const styles = StyleSheet.create({
     height: 8,
     borderRadius: 4,
     backgroundColor: COLORS.accent,
-    marginRight: 7,
+    marginEnd: 7,
   },
   liveText: {
     fontSize: 10,
@@ -549,7 +547,7 @@ const styles = StyleSheet.create({
     height: 74,
     borderRadius: 37,
     backgroundColor: COLORS.forest,
-    marginLeft: 14,
+    marginStart: 14,
   },
   etaNumber: {
     fontSize: 28,
@@ -667,7 +665,7 @@ const styles = StyleSheet.create({
   },
   riderInfo: {
     flex: 1,
-    marginLeft: 12,
+    marginStart: 12,
   },
   riderName: {
     fontSize: 15,
@@ -732,7 +730,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 13,
     color: COLORS.moss,
-    marginLeft: 8,
+    marginStart: 8,
   },
   timelineLabelOn: {
     color: COLORS.ink,
@@ -752,7 +750,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: COLORS.ink,
     fontWeight: '600',
-    marginRight: 10,
+    marginEnd: 10,
   },
   itemPrice: {
     fontSize: 13,

@@ -1,13 +1,10 @@
+import { Pressable, Text, TextInput, View } from '../i18n/ui';
 import { useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
-  View,
 } from 'react-native';
 import BalanceLogo from '../components/BalanceLogo';
 import { forgotPassword, resetPassword } from '../services/api';
@@ -253,7 +250,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E2ECE1',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
+    marginEnd: 14,
   },
   backArrow: { color: '#042217', fontSize: 32, lineHeight: 36 },
   title: {
@@ -313,7 +310,7 @@ const styles = StyleSheet.create({
     color: '#376748',
     fontSize: 12,
     fontWeight: '700',
-    marginLeft: 10,
+    marginStart: 10,
   },
   primaryButton: {
     backgroundColor: '#042217',

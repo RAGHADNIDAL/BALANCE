@@ -1,5 +1,6 @@
+import { Text, View } from '../i18n/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import MapView, { Marker, Polyline, type LatLng } from 'react-native-maps';
 
 import { COLORS } from '../constants/colors';

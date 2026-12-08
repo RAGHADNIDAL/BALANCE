@@ -1,5 +1,11 @@
+import { Text, View } from '../i18n/ui';
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  useWindowDimensions,
+} from 'react-native';
 import Svg, {
   Circle,
   Defs,

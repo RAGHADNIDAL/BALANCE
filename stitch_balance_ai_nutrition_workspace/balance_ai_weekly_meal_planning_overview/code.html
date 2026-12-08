@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#294e37","outline":"#727974","primary-fixed-dim":"#adcebc","secondary-container":"#c2edcd","secondary-fixed-dim":"#a7d0b2","surface-container-highest":"#dbe5de","surface-container-lowest":"#ffffff","tertiary-container":"#5b1f00","inverse-primary":"#adcebc","inverse-on-surface":"#e9f3ec","secondary":"#41664e","primary":"#042217","error":"#ba1a1a","background":"#f2fcf5","surface-container-high":"#e1ebe4","tertiary-fixed":"#ffdbcd","on-secondary-container":"#476d54","surface-bright":"#f2fcf5","on-primary-container":"#82a291","surface-container":"#e6f0ea","surface-container-low":"#ecf6ef","on-secondary":"#ffffff","outline-variant":"#c2c8c2","primary-container":"#1b382b","on-background":"#151d1a","primary-fixed":"#c9ead7","surface-tint":"#476556","on-error-container":"#93000a","on-error":"#ffffff","error-container":"#ffdad6","tertiary-fixed-dim":"#ffb596","inverse-surface":"#29322e","on-tertiary-fixed":"#360f00","surface":"#f2fcf5","secondary-fixed":"#c2edcd","on-secondary-fixed":"#002110","on-surface-variant":"#424844","tertiary":"#391000","on-tertiary":"#ffffff","surface-dim":"#d2dcd6","on-primary-fixed-variant":"#304d3f","on-tertiary-fixed-variant":"#7a2f06","on-primary-fixed":"#022015","on-primary":"#ffffff","on-surface":"#151d1a","on-tertiary-container":"#e48052","surface-variant":"#dbe5de"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-md":"1rem","margin":"1.5rem","space-lg":"1.5rem","space-sm":"0.5rem","gutter":"1.25rem","margin-desktop":"2.5rem","margin-mobile":"1rem","gutter-mobile":"0.75rem","space-xs":"0.25rem","space-xl":"2.25rem","gutter-desktop":"1.75rem"},fontFamily:{"headline-lg-mobile":["Playfair Display"],"headline-md":["Playfair Display"],"headline-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"display-lg":["Playfair Display"],"headline-lg":["Playfair Display"],"body-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Playfair Display"],"title-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"]},fontSize:{"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-md":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"700"}],"display-lg":["52px",{"lineHeight":"60px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"body-lg":["17px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"400"}],"display-lg-mobile":["38px",{"lineHeight":"46px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0.005em","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-background text-on-surface font-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(27,56,43,0.05)]"><div class="h-20 w-full px-6 lg:px-8 flex items-center justify-between gap-6"><div class="flex items-center gap-8"><a class="flex flex-col group" data-path="dashboard" href="#"><span class="font-headline-md text-headline-md tracking-tight text-primary leading-none">BALANCE</span><span class="font-label-sm text-[10px] tracking-widest uppercase text-secondary font-medium mt-1">Culinary Wellness &amp; AI Nutrition</span></a><nav class="hidden xl:flex items-center gap-1.5 p-1 rounded-full bg-surface-container-low" data-active-classes="bg-primary-container text-on-primary font-title-md shadow-sm"><a class="px-3.5 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="dashboard" href="#">Dashboard</a><a aria-current="page" class="px-3.5 py-2 rounded-full transition-all bg-primary-container text-on-primary font-title-md shadow-sm" data-path="meal-plans" href="#">Meal Plans</a><a class="px-3.5 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="culinary-assistant" href="#">AI Assistant</a><a class="px-3.5 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="meal-history-and-food-journal" href="#">Food Journal</a><a class="px-3.5 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="notifications" href="#">Notifications</a></nav></div><div class="flex items-center gap-4"><div class="hidden md:flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><div class="flex items-center gap-1.5 text-secondary"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span>Amman District 1</span></div><span class="w-1 h-1 rounded-full bg-outline-variant"></span><span class="text-on-surface font-title-md text-[12px]">28–35 min delivery</span></div><div class="flex items-center gap-3 pl-2"><div class="hidden sm:flex flex-col text-right"><span class="font-title-md text-[13px] text-primary leading-tight">Elena Rostova</span><span class="font-label-sm text-[10px] text-secondary leading-tight tracking-wider uppercase font-semibold">Premium Member</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-surface-container-low"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><aside class="fixed top-20 left-0 bottom-0 w-64 bg-surface-container-low border-r border-outline-variant/30 p-5 flex flex-col justify-between z-40 hidden lg:flex"><div class="space-y-6"><div><p class="font-label-sm text-label-sm text-secondary tracking-widest uppercase font-semibold px-3 mb-2">Meal Planning</p><nav class="space-y-1" data-active-classes="bg-primary-container text-on-primary font-title-md shadow-sm"><a aria-current="page" class="flex items-center px-3.5 py-2.5 rounded-xl transition-all bg-primary-container text-on-primary font-title-md shadow-sm" data-path="meal-plans" href="#">Weekly Overview</a><a class="flex items-center px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="daily-planner" href="#">Daily Planner</a><a class="flex items-center px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="culinary-assistant" href="#">AI Recipe Builder</a><a class="flex items-center px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="market-and-pantry" href="#">Pantry &amp; Prep Sync</a></nav></div><div class="p-4 rounded-2xl bg-surface-container border border-outline-variant/40"><div class="flex items-center justify-between text-xs font-semibold text-primary mb-1"><span>Weekly Target</span><span class="text-secondary font-bold">86%</span></div><div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-secondary rounded-full w-[86%]"></div></div><p class="text-[11px] text-on-surface-variant mt-2">21 of 21 planned culinary meals aligned with metabolic protocol.</p></div></div><div class="p-3 rounded-2xl bg-surface-container-lowest border border-outline-variant/40 flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container"><span class="material-symbols-outlined text-[20px]">psychology</span></div><div><p class="font-title-md text-[12px] text-primary leading-tight">Chef Sommelier AI</p><p class="font-label-sm text-[10px] text-secondary">Live Synchronized</p></div></div></aside><main class="w-full pt-20 lg:pl-64 bg-background min-h-screen"><div class="px-6 lg:px-8 pt-6 pb-2"><nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant"><a class="hover:text-primary transition-colors" data-path="dashboard" href="#">Dashboard</a><span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span><a class="hover:text-primary transition-colors" data-path="meal-plans" href="#">Meal Planning</a><span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span><span class="text-primary font-semibold">Daily Planner</span></nav></div><div class="flex flex-col w-full">
+<div class="px-6 lg:px-8 pb-16 space-y-8 max-w-[1560px] mx-auto w-full">
+<!-- Top Header & Primary Action Deck -->
+<header class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-2">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm tracking-wider uppercase">Culinary Plan Oct 20–26</span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Metabolic Sync Active
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">AI Weekly Meal Planning Overview</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Seven-day curated culinary roadmap balancing whole-food nutrition, home-cooked rituals, and fresh kitchen delivery.
+        </p>
+</div>
+<!-- Quick Action Deck -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-3 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">autorenew</span>
+<span>Regenerate Week</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-primary-container text-on-primary font-label-md text-label-md transition-all hover:bg-primary shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Save Weekly Plan</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-tertiary-container text-on-tertiary font-label-md text-label-md transition-all hover:opacity-95 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Weekly Cart (8 items • 34.50 JOD)</span>
+</button>
+</div>
+</header>
+<!-- Controls Ribbon: Week Selector, Mode Toggle, Budget Progress -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 rounded-3xl bg-surface-container-low shadow-sm items-center">
+<!-- Week Selector -->
+<div class="md:col-span-4 flex items-center justify-between sm:justify-start gap-3 bg-surface-container-lowest px-4 py-2.5 rounded-2xl">
+<div class="flex items-center gap-1.5">
+<button aria-label="Previous week" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="font-title-md text-title-md text-primary">Oct 20 – Oct 26, 2025</span>
+<button aria-label="Next week" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">This Week</span>
+</div>
+<!-- Plan Mode Segmented Control -->
+<div class="md:col-span-4 flex justify-center">
+<div class="inline-flex p-1 rounded-full bg-surface-container gap-1 w-full max-w-xs justify-between">
+<button class="flex-1 py-1.5 px-3 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all text-center" type="button">
+            Daily Planner
+          </button>
+<button class="flex-1 py-1.5 px-3 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm transition-all text-center" type="button">
+            Weekly Overview
+          </button>
+</div>
+</div>
+<!-- Weekly Budget Tracker -->
+<div class="md:col-span-4 flex flex-col justify-center px-3">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1.5">
+<span class="text-on-surface-variant">Weekly Store Budget</span>
+<span class="text-primary font-bold">34.50 / 60.00 JOD <span class="text-secondary font-normal">(42% used)</span></span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-[42%] transition-all"></div>
+</div>
+</div>
+</section>
+<!-- Weekly Metabolic Targets & Summary Deck -->
+<section class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+<!-- Energy Card -->
+<div class="p-5 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Avg Daily Energy</p>
+<div class="flex items-baseline gap-1.5 mt-1">
+<span class="font-headline-md text-headline-md text-primary">2,150</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">kcal / day</span>
+</div>
+</div>
+<div class="w-9 h-9 rounded-2xl bg-secondary-container text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Target: 2,200 kcal</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">98% aligned</span>
+</div>
+</div>
+<!-- Daily Protein Average -->
+<div class="p-5 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Daily Protein</p>
+<div class="flex items-baseline gap-1.5 mt-1">
+<span class="font-headline-md text-headline-md text-primary">142</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">grams avg</span>
+</div>
+</div>
+<div class="w-9 h-9 rounded-2xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Target: 140g baseline</span>
+<span class="text-secondary font-semibold">+2g buffer</span>
+</div>
+</div>
+<!-- Homemade vs Store Ratio -->
+<div class="p-5 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Home vs Kitchen Sync</p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-md text-headline-md text-primary">65%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Home / 35% Store</span>
+</div>
+</div>
+<div class="w-9 h-9 rounded-2xl bg-surface-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">soup_kitchen</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1.5">
+<div class="h-2 rounded-full bg-primary flex-1"></div>
+<div class="h-2 rounded-full bg-on-tertiary-container w-[35%]"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">18 Homemade meals • 10 Pantry packs</p>
+</div>
+<!-- Micronutrient Diversity -->
+<div class="p-5 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Micronutrient Diversity</p>
+<p class="font-title-md text-title-md text-primary mt-1 line-clamp-1">Optimal Polyphenols</p>
+</div>
+<div class="w-9 h-9 rounded-2xl bg-secondary-container text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">spa</span>
+</div>
+</div>
+<div class="mt-3 flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-[10px] text-on-surface-variant">14 Wild Herbs</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-[10px] text-on-surface-variant">Omega 3 Rich</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-[10px] text-on-surface-variant">Fiber 38g/d</span>
+</div>
+<p class="font-label-sm text-[10px] text-on-surface-variant mt-2 leading-tight">
+          Disclaimer: Totals reflect planned menus and do not alter actual recorded entries in Food Journal.
+        </p>
+</div>
+</section>
+<!-- 7-Day Interactive Timeline Ribbon -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary">Seven-Day Culinary Schedule</h2>
+<span class="font-label-sm text-label-sm text-secondary">Click any day to view or edit</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+<!-- Monday -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest opacity-80 hover:opacity-100 transition-all flex flex-col justify-between cursor-pointer shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mon, Oct 20</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+</div>
+<span class="font-title-md text-title-md text-primary">2,120 <span class="font-body-sm text-[11px] text-on-surface-variant">kcal</span></span>
+<span class="mt-2 font-label-sm text-[10px] text-secondary font-semibold">Completed</span>
+</div>
+<!-- Tuesday -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest opacity-80 hover:opacity-100 transition-all flex flex-col justify-between cursor-pointer shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tue, Oct 21</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+</div>
+<span class="font-title-md text-title-md text-primary">2,180 <span class="font-body-sm text-[11px] text-on-surface-variant">kcal</span></span>
+<span class="mt-2 font-label-sm text-[10px] text-secondary font-semibold">Completed</span>
+</div>
+<!-- Wednesday -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest opacity-80 hover:opacity-100 transition-all flex flex-col justify-between cursor-pointer shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Wed, Oct 22</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+</div>
+<span class="font-title-md text-title-md text-primary">2,210 <span class="font-body-sm text-[11px] text-on-surface-variant">kcal</span></span>
+<span class="mt-2 font-label-sm text-[10px] text-secondary font-semibold">Completed</span>
+</div>
+<!-- Thursday -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest opacity-80 hover:opacity-100 transition-all flex flex-col justify-between cursor-pointer shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Thu, Oct 23</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+</div>
+<span class="font-title-md text-title-md text-primary">2,140 <span class="font-body-sm text-[11px] text-on-surface-variant">kcal</span></span>
+<span class="mt-2 font-label-sm text-[10px] text-secondary font-semibold">Completed</span>
+</div>
+<!-- Friday - TODAY ACTIVE -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between cursor-pointer relative overflow-hidden ring-2 ring-primary">
+<div class="absolute top-0 right-0 left-0 h-1 bg-primary"></div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-primary font-bold">Fri, Oct 24</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-[10px]">Today</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">2,140 <span class="font-body-sm text-[11px] text-on-surface-variant">kcal</span></span>
+<div class="mt-2 flex items-center justify-between font-label-sm text-[10px] text-secondary">
+<span>4 Meals</span>
+<span class="font-bold">5.30 JOD</span>
+</div>
+</div>
+<!-- Saturday -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-low transition-all flex flex-col justify-between cursor-pointer shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sat, Oct 25</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Family</span>
+</div>
+<span class="font-title-md text-title-md text-primary">2,250 <span class="font-body-sm text-[11px] text-on-surface-variant">kcal</span></span>
+<span class="mt-2 font-label-sm text-[10px] text-on-surface-variant">Weekend Ritual</span>
+</div>
+<!-- Sunday -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-low transition-all flex flex-col justify-between cursor-pointer shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sun, Oct 26</span>
+<span class="font-label-sm text-[10px] text-secondary">Batch</span>
+</div>
+<span class="font-title-md text-title-md text-primary">2,080 <span class="font-body-sm text-[11px] text-on-surface-variant">kcal</span></span>
+<span class="mt-2 font-label-sm text-[10px] text-on-surface-variant">Prep Day Sync</span>
+</div>
+</div>
+</section>
+<!-- Main Content Split: Friday In-Depth Cards + Culinary Advisory Side Dock -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Friday Full Expanded Cards & Saturday/Sunday Previews -->
+<div class="xl:col-span-8 space-y-6">
+<!-- Active Day Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-3xl bg-surface-container-low">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<h3 class="font-headline-md text-headline-md text-primary">Friday, Oct 24 • Active Menu</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">High-antioxidant cadence with wild Levant sumac and slow-release fats.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-surface-container shadow-sm flex items-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit Day</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-surface-container shadow-sm flex items-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+<span>Swap Meal</span>
+</button>
+<button class="px-3 py-2 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-surface-container shadow-sm flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- 4-Meal Grid for Friday -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Breakfast Card -->
+<div class="group rounded-3xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="relative w-full h-44 rounded-2xl overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Chilled almond milk chia pudding in an artisanal ceramic bowl topped with fresh wild raspberries, toasted coconut flakes, and crushed golden pistachios in soft morning daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK0pFat8HWjrN4DA2YEph2az50UqUCIMKMc3RQa-c-ZNzKQv5t91vHClire-ZLLOt2YlxpsiCOVqcUocP6ZHvF_-PhNgPAnBWbOiJc8lihFN4-XcQVv3upwIzM4DVuubwwyVrt8LkAumZ4NjdOZPk-Sok4ymlaXTs7yN149vH8Mls1KwXOhMzSKIYCvUWGgg8GaIaRQvBmV818fliH5T8feNm1NgySPaBaqi5i9bnXYQpJITqNj7c"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-sm text-label-sm font-semibold">Breakfast</span>
+<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-[10px]">Store Pantry • 3.20 JOD</span>
+</div>
+<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-sm text-label-sm font-bold">385 kcal</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-primary leading-tight">Almond Milk Chia Pudding</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Cold soaked organic seeds with wild raspberry puree and crushed Amman pistachios.</p>
+<div class="flex items-center gap-3 mt-3 pt-3 text-on-surface-variant font-label-sm text-label-sm">
+<span>P: 14g</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>C: 32g</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>F: 22g</span>
+</div>
+</div>
+</div>
+<!-- Lunch Card -->
+<div class="group rounded-3xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="relative w-full h-44 rounded-2xl overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Tender herb-grilled pasture chicken breast sliced atop a bed of warm brown basmati rice, charred zucchini ribbons, and fresh mint leaves plated on bespoke earthenware." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLau37-yRo3aR5-5XlmfeA_uZcYNbUfFlu_Usexao6dhcLlY-47i97ZVzN9Q-bcC8rq5shYrgT0NQ2TgKUFzP7hE8rY5wGRPBqs1sQZGcEHbgQU_C8AybwujGtgZS3V1NFlLGqVXIjFmZMb6U-vEqASO1VRAX6M42JGOcTgRwqE8tseO6TI8afylvo-Ddq5Nmq5Hz4iFB5DKDbkpDMmq4Q0qpX0laaK0mM4FlB4qecTKN5R_HhDFg"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-sm text-label-sm font-semibold">Lunch</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-[10px]">Home-Cooked</span>
+</div>
+<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-sm text-label-sm font-bold">661 kcal</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-primary leading-tight">Herb-Grilled Pasture Chicken</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Marinated breast with mountain za'atar, steamed brown basmati, and roasted courgettes.</p>
+<div class="flex items-center gap-3 mt-3 pt-3 text-on-surface-variant font-label-sm text-label-sm">
+<span>P: 54g</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>C: 58g</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>F: 24g</span>
+</div>
+</div>
+</div>
+<!-- Dinner Card -->
+<div class="group rounded-3xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="relative w-full h-44 rounded-2xl overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Levantine sumac crusted baked cod fillet over sauteed bitter Swiss chard, caramelized shallots, and extra virgin olive oil drizzle with roasted lemon wedge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByjSeKlyWUnR2yGR4kLNfhgbBpJSXBskYBHNQ4GfPuzMPcWP55P8eAnCP6j8V7bTZ3xylXYAMrIZzasuqqIy0LMUolBZbqf56xn9E6z2GWI-uddhXAAhy0e0rF3d0Up9sD817bnBEdueH8C40GdgLZ8ESZs86njdqNSGRApMTLnGRHnRh_1rmYFNnibe83-1Hjc5jYe7XR6Mi-0N5zw7hsqU3IhPtPRc9T6gGqCgzRYH8A3kXXLLs"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-sm text-label-sm font-semibold">Dinner</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-[10px]">Home-Cooked</span>
+</div>
+<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-sm text-label-sm font-bold">580 kcal</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-primary leading-tight">Levantine Sumac Baked Cod</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Fresh line-caught white fish, wilted rainbow chard, cold-pressed olive oil, garlic confit.</p>
+<div class="flex items-center gap-3 mt-3 pt-3 text-on-surface-variant font-label-sm text-label-sm">
+<span>P: 46g</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>C: 22g</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>F: 32g</span>
+</div>
+</div>
+</div>
+<!-- Afternoon Snack Card -->
+<div class="group rounded-3xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="relative w-full h-44 rounded-2xl overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Artisanal glass jar of Aleppo pepper spiced roasted California almonds alongside fresh dried organic Turkish apricots on a warm raw wood counter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKgDeSRct8XEoLkQSwlyvPEF2dAAOfM1lbECTyvEUUzunROxACP7mlTO79FWhmavFWw3TiFblhIjsWzZ7vkwS5EP6ainu0SSt_vEDQ33X-HH_e10tXhG8664wZalMAkZxNetnOadrTUc2HGKVIc3tqpujA-NuKt9xnnVhnoX-vdMtSycGofjCX5D20Udj6iVlmL82fpDrEaWyAkovz6gf9lkpUg_7InfJz8MFQOVaiLdMrrTmgE_I"/>
+<div class="absolute top-3 left-3 flex items-center gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-sm text-label-sm font-semibold">Snack</span>
+<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-[10px]">Store • 2.10 JOD</span>
+</div>
+<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-sm text-label-sm font-bold">180 kcal</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-primary leading-tight">Aleppo Spiced Almonds</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Slow-roasted dry almonds, silk chili flakes, sea salt crystals, and sun-dried organic apricot.</p>
+<div class="flex items-center gap-3 mt-3 pt-3 text-on-surface-variant font-label-sm text-label-sm">
+<span>P: 7g</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>C: 11g</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>F: 13g</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Weekend Previews Accordion Section -->
+<div class="space-y-4 pt-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-primary">Weekend Schedule Preview</h3>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">2 Days Upcoming</span>
+</div>
+<!-- Saturday Preview Accordion Row -->
+<div class="p-5 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-[11px] text-primary font-semibold">Saturday, Oct 25</span>
+<span class="font-label-sm text-label-sm text-secondary">2,250 kcal • Weekend Family Dining</span>
+</div>
+<p class="font-title-md text-title-md text-primary pt-1">
+                Sourdough Shakshuka (420 kcal) • Levantine Glow Bowl (510 kcal) • Za'atar Lamb Cutlets with Freekeh (720 kcal)
+              </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2 Home recipes + 1 Fresh Bowl delivered from BALANCE Kitchen.</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3.5 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all" type="button">
+                Edit Day
+              </button>
+<button class="px-3.5 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all" type="button">
+                Replace Meal
+              </button>
+</div>
+</div>
+<!-- Sunday Preview Accordion Row -->
+<div class="p-5 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-[11px] text-primary font-semibold">Sunday, Oct 26</span>
+<span class="font-label-sm text-label-sm text-secondary">2,080 kcal • Meal Prep Day</span>
+</div>
+<p class="font-title-md text-title-md text-primary pt-1">
+                Baked Avocado &amp; Egg (390 kcal) • Spiced Lentil Mujadara (560 kcal) • Herb-Seared Sea Bass Kit (620 kcal)
+              </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Includes batch prep for Monday/Tuesday lunches (free-range chicken &amp; grains).</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3.5 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all" type="button">
+                Edit Day
+              </button>
+<button class="px-3.5 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all" type="button">
+                Alternatives
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: AI Sommelier Advisory & Culinary Insights Dock -->
+<div class="xl:col-span-4 space-y-6">
+<!-- AI Chef Sommelier Insight Card -->
+<div class="p-6 rounded-3xl bg-surface-container-lowest shadow-sm space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[26px]">psychology</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Culinary Advisory</h3>
+<p class="font-label-sm text-label-sm text-secondary">Autonomous Chef Analysis</p>
+</div>
+</div>
+<!-- Insight 1: Antioxidant Diversity -->
+<div class="p-4 rounded-2xl bg-surface-container-low space-y-2">
+<div class="flex items-center gap-2 text-primary font-title-md text-[14px]">
+<span class="material-symbols-outlined text-secondary text-[18px]">eco</span>
+<span>Antioxidant &amp; Herb Diversity</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              You have <strong class="text-primary font-semibold">14 distinct seasonal vegetables</strong> and wild herbs incorporated across this week's plan, surpassing the Mediterranean gut-diversity threshold.
+            </p>
+</div>
+<!-- Insight 2: Batch Cooking Efficiency -->
+<div class="p-4 rounded-2xl bg-surface-container-low space-y-2">
+<div class="flex items-center gap-2 text-primary font-title-md text-[14px]">
+<span class="material-symbols-outlined text-secondary text-[18px]">sync</span>
+<span>Home Cooking Efficiency</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Lunches on Monday, Wednesday, and Friday share prep batches (Free-range chicken breast and basmati grain), saving <strong class="text-primary font-semibold">110 minutes</strong> of weekday prep.
+            </p>
+</div>
+<!-- Quick Action Buttons -->
+<div class="space-y-2 pt-2">
+<button class="w-full py-3.5 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md transition-all hover:bg-primary-container flex items-center justify-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">checklist</span>
+<span>Generate Smart Prep List</span>
+</button>
+<button class="w-full py-3.5 px-4 rounded-full bg-surface-container text-primary font-label-md text-label-md transition-all hover:bg-surface-container-high flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Export Menu to Apple / Google Calendar</span>
+</button>
+</div>
+</div>
+<!-- Weekly Grocery Sync Snapshot -->
+<div class="p-6 rounded-3xl bg-surface-container-lowest shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h4 class="font-title-lg text-title-lg text-primary">Grocery &amp; Pantry Sync</h4>
+<span class="font-label-sm text-label-sm text-secondary font-bold">8 Items</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Scheduled for automatic batch delivery via BALANCE Express Amman.</p>
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between py-2 border-b-0">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<div>
+<p class="font-title-md text-[14px] text-primary">Cold-Pressed Olive Oil (750ml)</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant">Extra Virgin • Jerash Harvest</p>
+</div>
+</div>
+<span class="font-title-md text-[13px] text-primary">8.50 JOD</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b-0">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<div>
+<p class="font-title-md text-[14px] text-primary">Chia Seed Pudding Jars (x3)</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant">Almond Milk • Raspberry Puree</p>
+</div>
+</div>
+<span class="font-title-md text-[13px] text-primary">9.60 JOD</span>
+</div>
+<div class="flex items-center justify-between py-2 border-b-0">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<div>
+<p class="font-title-md text-[14px] text-primary">Sea Bass &amp; Asparagus Kit</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant">Pre-Portioned Dinner Kit</p>
+</div>
+</div>
+<span class="font-title-md text-[13px] text-primary">6.80 JOD</span>
+</div>
+</div>
+<div class="pt-4 flex items-center justify-between font-label-md text-label-md text-primary">
+<span>Pantry Subtotal</span>
+<span class="font-bold text-headline-sm">34.50 JOD</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></body></html>

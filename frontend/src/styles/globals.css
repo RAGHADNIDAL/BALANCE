@@ -1,0 +1,39 @@
+/* Remove default spacing and simplify sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Main page styles */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Form elements */
+button, input, textarea, select {
+  font: inherit;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+}

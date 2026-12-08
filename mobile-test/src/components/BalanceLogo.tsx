@@ -1,5 +1,6 @@
+import { Text, View } from '../i18n/ui';
 
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
 
 type BalanceLogoProps = {
   size?: 'small' | 'medium' | 'large';
@@ -46,9 +47,11 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
+    direction: 'ltr',
+
   },
   textContainer: {
-    marginLeft: 2,
+    marginStart: 2,
   },
   brandName: {
     fontSize: 21,

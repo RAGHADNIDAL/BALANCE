@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed-variant":"#294e37","outline":"#727974","primary-fixed-dim":"#adcebc","secondary-container":"#c2edcd","secondary-fixed-dim":"#a7d0b2","surface-container-highest":"#dbe5de","surface-container-lowest":"#ffffff","tertiary-container":"#5b1f00","inverse-primary":"#adcebc","inverse-on-surface":"#e9f3ec","secondary":"#41664e","primary":"#042217","error":"#ba1a1a","background":"#f2fcf5","surface-container-high":"#e1ebe4","tertiary-fixed":"#ffdbcd","on-secondary-container":"#476d54","surface-bright":"#f2fcf5","on-primary-container":"#82a291","surface-container":"#e6f0ea","surface-container-low":"#ecf6ef","on-secondary":"#ffffff","outline-variant":"#c2c8c2","primary-container":"#1b382b","on-background":"#151d1a","primary-fixed":"#c9ead7","surface-tint":"#476556","on-error-container":"#93000a","on-error":"#ffffff","error-container":"#ffdad6","tertiary-fixed-dim":"#ffb596","inverse-surface":"#29322e","on-tertiary-fixed":"#360f00","surface":"#f2fcf5","secondary-fixed":"#c2edcd","on-secondary-fixed":"#002110","on-surface-variant":"#424844","tertiary":"#391000","on-tertiary":"#ffffff","surface-dim":"#d2dcd6","on-primary-fixed-variant":"#304d3f","on-tertiary-fixed-variant":"#7a2f06","on-primary-fixed":"#022015","on-primary":"#ffffff","on-surface":"#151d1a","on-tertiary-container":"#e48052","surface-variant":"#dbe5de"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-md":"1rem","margin":"1.5rem","space-lg":"1.5rem","space-sm":"0.5rem","gutter":"1.25rem","margin-desktop":"2.5rem","margin-mobile":"1rem","gutter-mobile":"0.75rem","space-xs":"0.25rem","space-xl":"2.25rem","gutter-desktop":"1.75rem"},fontFamily:{"headline-lg-mobile":["Playfair Display"],"headline-md":["Playfair Display"],"headline-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"display-lg":["Playfair Display"],"headline-lg":["Playfair Display"],"body-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Playfair Display"],"title-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"]},fontSize:{"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-md":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"700"}],"display-lg":["52px",{"lineHeight":"60px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"body-lg":["17px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"400"}],"display-lg-mobile":["38px",{"lineHeight":"46px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0.005em","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-background text-on-surface font-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(27,56,43,0.05)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-6"><a class="flex flex-col group flex-shrink-0" data-path="culinary-assistant" href="#"><span class="font-headline-md text-headline-md tracking-tight text-primary leading-none">BALANCE</span><span class="font-label-sm text-[10px] tracking-widest uppercase text-secondary font-medium mt-1">Culinary Wellness &amp; AI Nutrition</span></a><nav class="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface-container-low" data-active-classes="bg-primary-container text-on-primary font-title-md shadow-sm"><a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="culinary-assistant" href="#">Culinary Assistant</a><a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="meal-plans" href="#">Meal Plans</a><a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="meal-history-and-food-journal" href="#">Food Journal</a><a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="smart-notifications-center" href="#">Notifications</a><a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-path="notification-preferences-and-reminder-settings" href="#">Preferences</a></nav></div><div class="flex items-center gap-3.5"><div class="hidden md:flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><div class="flex items-center gap-1.5 text-secondary"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span>Amman District 1</span></div><span class="w-1 h-1 rounded-full bg-outline-variant"></span><span class="text-on-surface font-title-md text-[12px]">28–35 min delivery</span></div><a aria-label="Smart Notifications (3 unread)" class="relative flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container text-primary transition-all" data-path="smart-notifications-center" href="#"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute -top-0.5 -right-0.5 flex h-4 min-w-[1rem] px-1 items-center justify-center rounded-full bg-tertiary text-on-tertiary font-label-sm text-[10px] ring-2 ring-surface">3</span></a><div class="flex items-center gap-3 pl-1"><div class="hidden sm:flex flex-col text-right"><span class="font-title-md text-[13px] text-primary leading-tight">Elena R.</span><span class="font-label-sm text-[10px] text-secondary leading-tight tracking-wider uppercase font-semibold">Premium Member</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-surface-container-low"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-8">
+<!-- Top Breadcrumb & Quick Cadence Pill -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+<nav aria-label="Breadcrumbs" class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="text-outline-variant font-light">/</span>
+<a class="hover:text-primary transition-colors" href="#">Activity</a>
+<span class="text-outline-variant font-light">/</span>
+<span class="text-primary font-semibold">Notifications Center</span>
+</nav>
+<div class="flex items-center gap-2 self-start sm:self-auto bg-surface-container-low px-3.5 py-1.5 rounded-full text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">sync_saved_locally</span>
+<span>Synchronized with Circadian Rhythm</span>
+</div>
+</div>
+<!-- Editorial Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8">
+<div class="max-w-2xl">
+<div class="flex items-center gap-2.5 mb-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm tracking-widest uppercase text-secondary font-bold">Personal Cadence Stream</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-medium">Your BALANCE Updates</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-xl">
+          Mindful nudges, hydration milestones, and intelligent culinary insights synchronized with your personal cadence.
+        </p>
+</div>
+<!-- Header Global Actions -->
+<div class="flex items-center gap-3 flex-shrink-0">
+<button class="px-4 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-title-md text-[13px] transition-all flex items-center gap-2 shadow-sm active:scale-95" id="mark-all-btn">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+<span>Mark All as Read</span>
+</button>
+<a class="px-4 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-title-md text-[13px] transition-all flex items-center gap-2 shadow-sm" data-path="notification-preferences-and-reminder-settings" href="#">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Notification Preferences</span>
+</a>
+</div>
+</div>
+<!-- Filter Bar & Counter Pill -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 bg-surface-container-low/60 p-2.5 rounded-2xl">
+<!-- Segmented Category Filters -->
+<div class="flex flex-wrap items-center gap-1.5" id="filter-container">
+<button class="filter-tab px-4 py-2 rounded-full font-title-md text-[13px] bg-surface-container-lowest text-primary shadow-sm transition-all flex items-center gap-1.5" data-filter="all">
+<span>All Notifications</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container font-label-sm text-[11px] text-secondary">8</span>
+</button>
+<button class="filter-tab px-4 py-2 rounded-full font-title-md text-[13px] text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/60 transition-all flex items-center gap-1.5" data-filter="hydration">
+<span>Hydration</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high font-label-sm text-[11px]">2</span>
+</button>
+<button class="filter-tab px-4 py-2 rounded-full font-title-md text-[13px] text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/60 transition-all flex items-center gap-1.5" data-filter="meal">
+<span>Meal Logging</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high font-label-sm text-[11px]">3</span>
+</button>
+<button class="filter-tab px-4 py-2 rounded-full font-title-md text-[13px] text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/60 transition-all flex items-center gap-1.5" data-filter="insights">
+<span>Nutrition Insights</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high font-label-sm text-[11px]">2</span>
+</button>
+<button class="filter-tab px-4 py-2 rounded-full font-title-md text-[13px] text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/60 transition-all flex items-center gap-1.5" data-filter="ai">
+<span>AI Suggestions</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high font-label-sm text-[11px]">1</span>
+</button>
+</div>
+<!-- Unread Indicator Badge -->
+<div class="flex items-center gap-2 pr-2">
+<span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-title-md text-[12px] shadow-sm" id="unread-pill">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span id="unread-text">3 Unread</span>
+</span>
+</div>
+</div>
+<!-- Main Content Layout (12-Column Editorial Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Notifications Feed Column (8 Columns) -->
+<div class="lg:col-span-8 flex flex-col gap-10">
+<!-- SECTION 1: TODAY -->
+<section class="flex flex-col gap-4" id="section-today">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-[11px] uppercase tracking-widest text-secondary font-bold">Today</span>
+<span class="h-px w-16 bg-surface-container-high"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Thursday, Oct 23</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">3 New Updates</span>
+</div>
+<!-- Notification Card 1 (Unread, Meal Logging) -->
+<article class="notification-item unread-card group relative p-6 rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row gap-5" data-category="meal">
+<!-- Unread Pip -->
+<div class="unread-dot absolute top-6 right-6 flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-sm"></span>
+</div>
+<!-- Icon Visual -->
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/40 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">soup_kitchen</span>
+</div>
+<!-- Content -->
+<div class="flex flex-col flex-grow pr-6">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-[11px] font-semibold text-secondary px-2 py-0.5 rounded-md bg-secondary-container/30 uppercase tracking-wider">
+                  Meal Logging • Thoughtful Check-in
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mt-1 mb-1.5">Evening Meal Reflection</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                You haven't recorded dinner today. If you enjoyed a meal this evening, would you like to take a moment to log it or capture a quick scanner photo?
+              </p>
+<span class="font-label-sm text-label-sm text-outline mt-3 mb-4 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                8:15 PM • 25m ago
+              </span>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary font-title-md text-[13px] hover:bg-primary transition-all shadow-sm active:scale-95 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Log Meal</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-low text-primary hover:bg-surface-container font-title-md text-[13px] transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span>
+<span>Scan Food Photo</span>
+</button>
+<button class="dismiss-btn ml-auto text-on-surface-variant hover:text-error p-2 rounded-full hover:bg-surface-container-low transition-colors" title="Dismiss notification">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Notification Card 2 (Unread, Hydration) -->
+<article class="notification-item unread-card group relative p-6 rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row gap-5" data-category="hydration">
+<!-- Unread Pip -->
+<div class="unread-dot absolute top-6 right-6 flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-sm"></span>
+</div>
+<!-- Icon Visual -->
+<div class="w-12 h-12 rounded-2xl bg-surface-container text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">water_drop</span>
+</div>
+<!-- Content -->
+<div class="flex flex-col flex-grow pr-6">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-[11px] font-semibold text-secondary px-2 py-0.5 rounded-md bg-surface-container uppercase tracking-wider">
+                  Hydration • Gentle Nudge
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mt-1 mb-1.5">Midday Hydration Rhythm</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                You are currently at 2,250 ml of your 3,000 ml daily mindful goal. A refreshing glass of filtered water or herbal infusion would keep you gracefully balanced.
+              </p>
+<!-- Progress visualization snippet -->
+<div class="mt-3 mb-2 p-3 rounded-xl bg-surface-container-low flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] uppercase text-outline tracking-wider">Today's Hydration</span>
+<span class="font-title-md text-[14px] text-primary">2,250 / 3,000 ml (75%)</span>
+</div>
+<div class="w-32 bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-2 mb-4 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                5:30 PM • 3h ago
+              </span>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="quick-log-water-btn px-4 py-2 rounded-full bg-primary-container text-on-primary font-title-md text-[13px] hover:bg-primary transition-all shadow-sm active:scale-95 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>+250 ml Water</span>
+</button>
+<a class="px-4 py-2 rounded-full bg-surface-container-low text-primary hover:bg-surface-container font-title-md text-[13px] transition-all flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px]">water_full</span>
+<span>View Hydration Progress</span>
+</a>
+<button class="dismiss-btn ml-auto text-on-surface-variant hover:text-error p-2 rounded-full hover:bg-surface-container-low transition-colors" title="Dismiss notification">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Notification Card 3 (Unread, AI Culinary Suggestion) -->
+<article class="notification-item unread-card group relative p-6 rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row gap-5" data-category="ai">
+<!-- Unread Pip -->
+<div class="unread-dot absolute top-6 right-6 flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-sm"></span>
+</div>
+<!-- Icon Visual -->
+<div class="w-12 h-12 rounded-2xl bg-tertiary-fixed text-on-tertiary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">auto_awesome</span>
+</div>
+<!-- Content -->
+<div class="flex flex-col flex-grow pr-6">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-[11px] font-semibold text-on-tertiary-fixed-variant px-2 py-0.5 rounded-md bg-tertiary-fixed/60 uppercase tracking-wider">
+                  AI Culinary Intelligence
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mt-1 mb-1.5">Levantine High-Fiber Dinner Inspiration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Based on your lunch intake (Herb Chicken &amp; Turmeric Rice) and your Mediterranean preferences, our culinary agent crafted 3 antioxidant-rich dinner concepts.
+              </p>
+<!-- Inline Recipe Teasers -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-3.5">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col justify-between">
+<span class="font-title-md text-[12px] text-primary leading-tight">Sumac Baked Cod</span>
+<span class="font-label-sm text-[11px] text-secondary mt-1">32g Protein • 380 kcal</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col justify-between">
+<span class="font-title-md text-[12px] text-primary leading-tight">Warm Lentil Mujadara</span>
+<span class="font-label-sm text-[11px] text-secondary mt-1">14g Prebiotic Fiber</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col justify-between">
+<span class="font-title-md text-[12px] text-primary leading-tight">Fattoush Bowl</span>
+<span class="font-label-sm text-[11px] text-secondary mt-1">Herbaceous &amp; Light</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline mb-4 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                4:10 PM • 4h ago
+              </span>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary font-title-md text-[13px] hover:bg-primary-container transition-all shadow-sm active:scale-95 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Explore Suggestions</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-low text-primary hover:bg-surface-container font-title-md text-[13px] transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">chat_bubble_outline</span>
+<span>Ask BALANCE AI</span>
+</button>
+<button class="dismiss-btn ml-auto text-on-surface-variant hover:text-error p-2 rounded-full hover:bg-surface-container-low transition-colors" title="Dismiss notification">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- SECTION 2: YESTERDAY -->
+<section class="flex flex-col gap-4" id="section-yesterday">
+<div class="flex items-center justify-between pb-2 pt-4">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-[11px] uppercase tracking-widest text-on-surface-variant font-bold">Yesterday</span>
+<span class="h-px w-16 bg-surface-container-high"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Wednesday, Oct 22</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-medium">All Read</span>
+</div>
+<!-- Notification Card 4 (Read, Nutrition Summary) -->
+<article class="notification-item group relative p-6 rounded-2xl bg-surface-container-lowest/80 hover:bg-surface-container-lowest shadow-sm transition-all flex flex-col sm:flex-row gap-5 opacity-90 hover:opacity-100" data-category="insights">
+<!-- Icon Visual -->
+<div class="w-12 h-12 rounded-2xl bg-surface-container text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">scale</span>
+</div>
+<!-- Content -->
+<div class="flex flex-col flex-grow pr-6">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-[11px] font-semibold text-secondary px-2 py-0.5 rounded-md bg-surface-container uppercase tracking-wider">
+                  Nutrition Progress • Informational Summary
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mt-1 mb-1.5">Daily Micronutrient Summary</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Yesterday's recorded logs fulfilled 94% of your daily protein target and optimal prebiotic fiber buffer. Estimates derived from verified user-confirmed logs.
+              </p>
+<!-- Macro breakdown row -->
+<div class="flex items-center gap-4 my-3 font-label-md text-[12px] text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span>Protein: <strong class="text-primary">112g (94%)</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>Fiber: <strong class="text-primary">31g (Optimal)</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Hydration: <strong class="text-primary">100%</strong></span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline mb-4 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">history</span>
+                Yesterday • 9:30 PM
+              </span>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center gap-3">
+<a class="px-4 py-2 rounded-full bg-surface-container-low text-primary hover:bg-surface-container font-title-md text-[13px] transition-all flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px]">insights</span>
+<span>View Nutrition Dashboard</span>
+</a>
+<button class="dismiss-btn ml-auto text-on-surface-variant hover:text-error p-2 rounded-full hover:bg-surface-container-low transition-colors" title="Dismiss notification">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Notification Card 5 (Read, Water Reminder) -->
+<article class="notification-item group relative p-6 rounded-2xl bg-surface-container-lowest/80 hover:bg-surface-container-lowest shadow-sm transition-all flex flex-col sm:flex-row gap-5 opacity-90 hover:opacity-100" data-category="hydration">
+<!-- Icon Visual -->
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/40 text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">check_circle</span>
+</div>
+<!-- Content -->
+<div class="flex flex-col flex-grow pr-6">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-[11px] font-semibold text-secondary px-2 py-0.5 rounded-md bg-secondary-container/30 uppercase tracking-wider">
+                  Hydration • Completed
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mt-1 mb-1.5">Evening Hydration Target Met</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                You reached your 3,000 ml water goal yesterday with mindful evening herbal tea.
+              </p>
+<span class="font-label-sm text-label-sm text-outline mt-3 mb-4 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">history</span>
+                Yesterday • 8:45 PM
+              </span>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center gap-3">
+<a class="px-4 py-2 rounded-full bg-surface-container-low text-primary hover:bg-surface-container font-title-md text-[13px] transition-all flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Review Log</span>
+</a>
+<button class="dismiss-btn ml-auto text-on-surface-variant hover:text-error p-2 rounded-full hover:bg-surface-container-low transition-colors" title="Dismiss notification">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- SECTION 3: EARLIER THIS WEEK -->
+<section class="flex flex-col gap-4" id="section-earlier">
+<div class="flex items-center justify-between pb-2 pt-4">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-[11px] uppercase tracking-widest text-on-surface-variant font-bold">Earlier This Week</span>
+<span class="h-px w-16 bg-surface-container-high"></span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-medium">Archived Updates</span>
+</div>
+<!-- Notification Card 6 (Read, Meal Logging) -->
+<article class="notification-item group relative p-6 rounded-2xl bg-surface-container-lowest/80 hover:bg-surface-container-lowest shadow-sm transition-all flex flex-col sm:flex-row gap-5 opacity-90 hover:opacity-100" data-category="meal">
+<!-- Icon Visual -->
+<div class="w-12 h-12 rounded-2xl bg-surface-container text-on-surface-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">lunch_dining</span>
+</div>
+<!-- Content -->
+<div class="flex flex-col flex-grow pr-6">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-[11px] font-semibold text-secondary px-2 py-0.5 rounded-md bg-surface-container uppercase tracking-wider">
+                  Meal Logging
+                </span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mt-1 mb-1.5">Afternoon Snack Check-in</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Logged: Cold-Pressed Levantine Green Detox Juice (115 kcal).
+              </p>
+<span class="font-label-sm text-label-sm text-outline mt-3 mb-4 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                Wed, Oct 22 • 4:30 PM
+              </span>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center gap-3">
+<a class="px-4 py-2 rounded-full bg-surface-container-low text-primary hover:bg-surface-container font-title-md text-[13px] transition-all flex items-center gap-1.5" data-path="meal-history-and-food-journal" href="#">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>View in Food Journal</span>
+</a>
+<button class="dismiss-btn ml-auto text-on-surface-variant hover:text-error p-2 rounded-full hover:bg-surface-container-low transition-colors" title="Dismiss notification">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- Empty State Container (Hidden by default, triggered by filters or dismissal) -->
+<div class="hidden p-12 rounded-3xl bg-surface-container-lowest text-center flex-col items-center justify-center shadow-sm" id="empty-state">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-4">
+<span class="material-symbols-outlined text-[32px]">spa</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary font-medium">All Clear &amp; Mindfully Balanced</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-2">
+            No notifications in this filter view. Your mindful rhythm continues uninterrupted according to your personal cadence.
+          </p>
+<button class="mt-6 px-5 py-2.5 rounded-full bg-primary text-on-primary font-title-md text-[13px] hover:bg-primary-container transition-all" id="reset-filter-btn">
+            Show All Notifications
+          </button>
+</div>
+</div>
+<!-- Right Auxiliary Column (4 Columns) -->
+<aside class="lg:col-span-4 flex flex-col gap-6 sticky top-28">
+<!-- Card 1: Quiet Hours Active Status Card -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-28 h-28 bg-secondary-container/20 rounded-full blur-2xl pointer-events-none -mr-8 -mt-8"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">bedtime</span>
+</div>
+<span class="font-title-md text-title-md text-primary">Quiet Hours Active</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Notifications are thoughtfully muted from <strong class="text-primary font-semibold">10:00 PM to 7:30 AM</strong> according to your circadian schedule. Urgent clinical meal safety alerts remain accessible.
+          </p>
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between text-[12px]">
+<span class="text-on-surface-variant">Scheduled Window</span>
+<span class="font-title-md text-primary">10:00 PM – 7:30 AM</span>
+</div>
+<a class="font-title-md text-[13px] text-secondary hover:text-primary transition-colors flex items-center gap-1.5 self-start pt-1" data-path="notification-preferences-and-reminder-settings" href="#">
+<span>Adjust Quiet Hours</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Card 2: Mindful AI Notification Philosophy -->
+<div class="p-6 rounded-2xl bg-surface-container shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+<h4 class="font-title-md text-title-md text-primary">Our Notification Philosophy</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            BALANCE respects your focus. We promise:
+          </p>
+<ul class="flex flex-col gap-2 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5">check</span>
+<span>Zero guilt-driven alerts or artificial urgency</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5">check</span>
+<span>We never label missed logs as "skipped meals"</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5">check</span>
+<span>Nutritional estimates are transparently distinguished from clinical laboratory data</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5">check</span>
+<span>Strictly user-controlled frequency cadence</span>
+</li>
+</ul>
+<div class="pt-2">
+<a class="text-secondary hover:text-primary font-label-md text-label-md underline underline-offset-4 transition-colors" href="#">
+              Read Dietary Transparency Protocol
+            </a>
+</div>
+</div>
+<!-- Card 3: Quick Hydration Dock -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">local_drink</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary">Quick Hydration Dock</h4>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Daily Goal: 3.0L</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Log your fluid intake without leaving notifications. Increments adjust your circadian metabolic tracking in real-time.
+          </p>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<button class="quick-log-water-btn p-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-primary transition-all flex flex-col items-center justify-center gap-1 active:scale-95 group">
+<span class="material-symbols-outlined text-[20px] text-secondary group-hover:scale-110 transition-transform">water_drop</span>
+<span class="font-title-md text-[13px]">+250 ml</span>
+<span class="font-label-sm text-[10px] text-outline">Standard Glass</span>
+</button>
+<button class="quick-log-water-btn p-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-primary transition-all flex flex-col items-center justify-center gap-1 active:scale-95 group">
+<span class="material-symbols-outlined text-[20px] text-secondary group-hover:scale-110 transition-transform">water_full</span>
+<span class="font-title-md text-[13px]">+500 ml</span>
+<span class="font-label-sm text-[10px] text-outline">Active Flask</span>
+</button>
+</div>
+<div class="hidden text-center py-1.5 px-3 rounded-lg bg-secondary-container/40 text-on-secondary-container font-label-sm text-[11px] animate-fade-in" id="quick-dock-toast">
+            Logged successfully! Cadence updated.
+          </div>
+</div>
+<!-- Ambient Culinary Imagery Card -->
+<div class="relative rounded-2xl overflow-hidden p-6 bg-primary-container text-on-primary flex flex-col justify-end min-h-[180px] shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay" data-alt="Warm top-down archival editorial photography of an organic kitchen counter with a ceramic mug of herbal chamomile tea, fresh rosemary sprigs, and filtered glass decanter in soft warm Mediterranean morning sunlight." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgsJtHmxHjSKzkE5U3sMPIghPCk24U-Gg4vvD9ry8nRpI0u4QHM0nWp0UnRRUB0afVqXZ9vqJLLXp3IuxqVhM8oYua5sbJ4S6bCBLS2VOpe5QeSDPhGSbZE_IdHsjStu85QlCrnHKbI3T6C8gOzf-qLvqIfSQQiAlqWqhwdJ9h7yd2Gg2SVJVPGT7TkI1vpZdA4LXhmuWHR22ZpR2mk8diWIgWUXwkLHXcBMBtTQShK1vLnWIDYAk')"></div>
+<div class="relative z-10">
+<span class="font-label-sm text-[10px] uppercase tracking-widest text-on-primary-container font-bold">Mindful Note</span>
+<p class="font-headline-md text-[17px] leading-snug mt-1 italic font-light text-on-primary">
+              "True nourishment is quiet, deliberate, and respectful of natural appetite."
+            </p>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</div>
+<script>
+  // Filter tabs behavior
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  const items = document.querySelectorAll('.notification-item');
+  const emptyState = document.getElementById('empty-state');
+  const sections = [
+    document.getElementById('section-today'),
+    document.getElementById('section-yesterday'),
+    document.getElementById('section-earlier')
+  ];
+
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      filterTabs.forEach(t => {
+        t.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        t.classList.add('text-on-surface-variant');
+      });
+      tab.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      tab.classList.remove('text-on-surface-variant');
+
+      const filter = tab.getAttribute('data-filter');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const category = item.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      // Handle visibility of date headings
+      sections.forEach(sec => {
+        if (!sec) return;
+        const visibleChildren = sec.querySelectorAll('.notification-item:not(.hidden)');
+        if (visibleChildren.length === 0) {
+          sec.classList.add('hidden');
+        } else {
+          sec.classList.remove('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+      } else {
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+      }
+    });
+  });
+
+  // Reset filter button
+  const resetBtn = document.getElementById('reset-filter-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      const allTab = document.querySelector('[data-filter="all"]');
+      if (allTab) allTab.click();
+    });
+  }
+
+  // Dismiss notification card action
+  const dismissButtons = document.querySelectorAll('.dismiss-btn');
+  dismissButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const card = e.target.closest('.notification-item');
+      if (card) {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(-8px)';
+        card.style.transition = 'all 0.25s ease';
+        setTimeout(() => {
+          card.remove();
+          updateUnreadCount();
+        }, 260);
+      }
+    });
+  });
+
+  // Mark all as read button
+  const markAllBtn = document.getElementById('mark-all-btn');
+  markAllBtn.addEventListener('click', () => {
+    const unreadDots = document.querySelectorAll('.unread-dot');
+    unreadDots.forEach(dot => dot.remove());
+
+    const unreadCards = document.querySelectorAll('.unread-card');
+    unreadCards.forEach(c => {
+      c.classList.remove('unread-card');
+      c.classList.add('opacity-90');
+    });
+
+    const unreadPill = document.getElementById('unread-pill');
+    if (unreadPill) {
+      unreadPill.innerHTML = '<span class="material-symbols-outlined text-[14px]">check</span><span>0 Unread</span>';
+      unreadPill.classList.remove('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+      unreadPill.classList.add('bg-surface-container', 'text-secondary');
+    }
+  });
+
+  function updateUnreadCount() {
+    const dots = document.querySelectorAll('.unread-dot');
+    const unreadPill = document.getElementById('unread-pill');
+    if (unreadPill) {
+      if (dots.length === 0) {
+        unreadPill.innerHTML = '<span class="material-symbols-outlined text-[14px]">check</span><span>0 Unread</span>';
+        unreadPill.classList.remove('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+        unreadPill.classList.add('bg-surface-container', 'text-secondary');
+      } else {
+        const txt = document.getElementById('unread-text');
+        if (txt) txt.textContent = dots.length + ' Unread';
+      }
+    }
+  }
+
+  // Quick hydration dock one-tap reaction
+  const quickWaterBtns = document.querySelectorAll('.quick-log-water-btn');
+  const quickDockToast = document.getElementById('quick-dock-toast');
+  quickWaterBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      if (quickDockToast) {
+        quickDockToast.classList.remove('hidden');
+        setTimeout(() => {
+          quickDockToast.classList.add('hidden');
+        }, 3000);
+      }
+    });
+  });
+</script></main><footer class="w-full bg-surface-container-low py-12 shadow-[0_-1px_6px_rgba(27,56,43,0.03)]"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6"><div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left"><span class="font-headline-sm text-primary tracking-tight font-semibold">BALANCE</span><span class="hidden sm:inline text-outline-variant font-light">•</span><span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 BALANCE Wellness Technologies. All rights reserved.</span></div><div class="flex flex-wrap justify-center items-center gap-6 font-label-sm text-label-sm text-on-surface-variant"><a class="hover:text-primary transition-colors" href="#">Dietary Transparency &amp; Sourcing</a><span class="w-1 h-1 rounded-full bg-outline-variant"></span><a class="hover:text-primary transition-colors" href="#">Privacy Protocol</a><span class="w-1 h-1 rounded-full bg-outline-variant"></span><a class="hover:text-primary transition-colors" href="#">Clinical Concierge Support</a></div></div></footer></body></html>

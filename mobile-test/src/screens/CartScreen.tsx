@@ -1,20 +1,15 @@
-import {
-  Image,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-
+import { Pressable, Text, View } from '../i18n/ui';
+import { Image, ScrollView, StyleSheet } from 'react-native';
+ import CartIcon from '../components/CartIcon';
 import BalanceLogo from '../components/BalanceLogo';
 import { useCart } from '../context/CartContext';
-
+import { getProductImageUrl } from '../services/api';
+ 
 type CartScreenProps = {
   onBack: () => void;
   onCheckout: () => void;
 };
-
+ 
 export default function CartScreen({
   onBack,
   onCheckout,
@@ -27,7 +22,7 @@ export default function CartScreen({
     decreaseQuantity,
     removeItem,
   } = useCart();
-
+ 
   return (
     <View style={styles.screen}>
       {/* Header */}
@@ -40,10 +35,10 @@ export default function CartScreen({
         >
           <Text style={styles.backArrow}>‹</Text>
         </Pressable>
-
+ 
         <BalanceLogo size="small" showName />
       </View>
-
+ 
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}
@@ -54,11 +49,13 @@ export default function CartScreen({
         <Text style={styles.subtitle}>
           Your meals, your choices.
         </Text>
-
+ 
         {/* Empty cart state */}
         {items.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Text style={styles.emptyIcon}>🛒</Text>
+            <View style={styles.emptyIcon}>
+  <CartIcon size={54} color="#042217" />
+</View>
             <Text style={styles.emptyTitle}>
               Your cart is empty
             </Text>
@@ -66,7 +63,7 @@ export default function CartScreen({
               Explore meals with BALANCE AI and add
               something delicious.
             </Text>
-
+ 
             <Pressable
               onPress={onBack}
               style={styles.exploreButton}
@@ -81,52 +78,63 @@ export default function CartScreen({
             <Text style={styles.itemCount}>
               {itemCount} {itemCount === 1 ? 'item' : 'items'} in your cart
             </Text>
-
+ 
             {/* Cart items */}
             {items.map((item) => (
               <View key={item.id} style={styles.itemCard}>
                 <View style={styles.itemTop}>
                   
 <View style={styles.mealIcon}>
-  <Image
-    source={require('../../assets/Chicken.png')}
-    style={styles.mealImage}
-    resizeMode="contain"
-    accessibilityLabel="Chicken Power Bowl"
-  />
+  {getProductImageUrl(item.imageUrl ?? null) ? (
+    <Image
+      source={{ uri: getProductImageUrl(item.imageUrl ?? null)! }}
+      style={styles.mealImage}
+      resizeMode="contain"
+      accessibilityLabel={item.name}
+    />
+  ) : item.mealId === 'chicken-power-bowl' ? (
+    <Image
+      source={require('../../assets/Chicken.png')}
+      style={styles.mealImage}
+      resizeMode="contain"
+      accessibilityLabel={item.name}
+    />
+  ) : (
+    <Text style={styles.mealEmoji}>🍽️</Text>
+  )}
 </View>
-
-
+ 
+ 
                   <View style={styles.itemInfo}>
                     <Text style={styles.itemName}>
                       {item.name}
                     </Text>
-
+ 
                     <Text style={styles.itemDescription}>
                       {item.customization.length > 0
                         ? 'Customized meal'
                         : 'Regular meal'}
                     </Text>
-
+ 
                     <Text style={styles.itemPrice}>
                       {item.price.toFixed(2)} JOD
                     </Text>
                   </View>
                 </View>
-
+ 
                 {/* Display saved ingredient choices */}
                 {item.customization.length > 0 && (
                   <View style={styles.customizationBox}>
                     <Text style={styles.customizationTitle}>
                       Your customization
                     </Text>
-
+ 
                     {item.customization.map((ingredient) => (
                       <Text
                         key={ingredient.id}
                         style={styles.customizationText}
                       >
-                        {ingredient.id}: {' '}
+                        {ingredient.name ?? ingredient.id}: {' '}
                         {ingredient.included
                           ? `${ingredient.grams} g`
                           : 'Removed'}
@@ -134,7 +142,7 @@ export default function CartScreen({
                     ))}
                   </View>
                 )}
-
+ 
                 {/* Quantity controls */}
                 <View style={styles.itemBottom}>
                   <View style={styles.quantityRow}>
@@ -151,11 +159,11 @@ export default function CartScreen({
                     >
                       <Text style={styles.quantitySymbol}>−</Text>
                     </Pressable>
-
+ 
                     <Text style={styles.quantityText}>
                       {item.quantity}
                     </Text>
-
+ 
                     <Pressable
                       onPress={() =>
                         increaseQuantity(item.id)
@@ -165,7 +173,7 @@ export default function CartScreen({
                       <Text style={styles.quantitySymbol}>+</Text>
                     </Pressable>
                   </View>
-
+ 
                   <Pressable
                     onPress={() => removeItem(item.id)}
                   >
@@ -174,9 +182,9 @@ export default function CartScreen({
                     </Text>
                   </Pressable>
                 </View>
-
+ 
                 <View style={styles.line} />
-
+ 
                 <View style={styles.lineTotalRow}>
                   <Text style={styles.lineTotalLabel}>
                     Item total
@@ -187,13 +195,13 @@ export default function CartScreen({
                 </View>
               </View>
             ))}
-
+ 
             {/* Order summary */}
             <View style={styles.summaryCard}>
               <Text style={styles.summaryTitle}>
                 Order Summary
               </Text>
-
+ 
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryLabel}>
                   Subtotal
@@ -202,7 +210,7 @@ export default function CartScreen({
                   {subtotal.toFixed(2)} JOD
                 </Text>
               </View>
-
+ 
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryLabel}>
                   Delivery
@@ -211,9 +219,9 @@ export default function CartScreen({
                   Calculated later
                 </Text>
               </View>
-
+ 
               <View style={styles.line} />
-
+ 
               <View style={styles.summaryRow}>
                 <Text style={styles.totalLabel}>
                   Total before delivery
@@ -235,14 +243,14 @@ export default function CartScreen({
     Proceed to Checkout →
   </Text>
 </Pressable>
-
+ 
           </>
         )}
       </ScrollView>
     </View>
   );
 }
-
+ 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
@@ -264,7 +272,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E2ECE1',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
+    marginEnd: 14,
   },
   backArrow: {
     fontSize: 31,
@@ -312,10 +320,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 20,
   },
-  emptyIcon: {
-    fontSize: 50,
-    marginBottom: 15,
-  },
+   emptyIcon: {
+   marginBottom: 15,
+  },  
   emptyTitle: {
     color: '#042217',
     fontSize: 21,
@@ -359,7 +366,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F1F5EF',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 13,
+    marginEnd: 13,
   },
   mealEmoji: {
     fontSize: 30,
@@ -511,3 +518,4 @@ const styles = StyleSheet.create({
   height: 64,
 },
 });
+ 

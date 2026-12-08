@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-error-container":"#93000a","surface-container-highest":"#dbe5de","error-container":"#ffdad6","tertiary-fixed-dim":"#ffb596","primary":"#042217","on-background":"#151d1a","secondary-container":"#c2edcd","on-secondary":"#ffffff","primary-container":"#1b382b","tertiary-container":"#5b1f00","on-primary":"#ffffff","on-secondary-container":"#476d54","primary-fixed-dim":"#adcebc","tertiary-fixed":"#ffdbcd","on-tertiary":"#ffffff","on-surface-variant":"#424844","on-primary-container":"#82a291","surface-variant":"#dbe5de","on-tertiary-container":"#e48052","surface":"#f2fcf5","secondary-fixed":"#c2edcd","on-error":"#ffffff","on-tertiary-fixed":"#360f00","secondary-fixed-dim":"#a7d0b2","surface-dim":"#d2dcd6","surface-bright":"#f2fcf5","inverse-on-surface":"#e9f3ec","error":"#ba1a1a","on-primary-fixed-variant":"#304d3f","outline-variant":"#c2c8c2","inverse-primary":"#adcebc","on-secondary-fixed":"#002110","secondary":"#41664e","primary-fixed":"#c9ead7","outline":"#727974","on-secondary-fixed-variant":"#294e37","surface-container":"#e6f0ea","on-primary-fixed":"#022015","surface-container-low":"#ecf6ef","surface-container-lowest":"#ffffff","on-surface":"#151d1a","surface-container-high":"#e1ebe4","on-tertiary-fixed-variant":"#7a2f06","tertiary":"#391000","background":"#f2fcf5","surface-tint":"#476556","inverse-surface":"#29322e"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter":"1.25rem","space-sm":"0.5rem","margin-desktop":"2.5rem","space-xs":"0.25rem","gutter-desktop":"1.75rem","margin-mobile":"1rem","gutter-mobile":"0.75rem","space-md":"1rem","margin":"1.5rem","space-xl":"2.25rem","space-lg":"1.5rem"},fontFamily:{"body-sm":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Playfair Display"],"headline-md":["Playfair Display"],"body-md":["Plus Jakarta Sans"],"display-lg":["Playfair Display"],"title-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Playfair Display"],"label-sm":["Plus Jakarta Sans"],"headline-lg":["Playfair Display"]},fontSize:{"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"600"}],"display-lg-mobile":["38px",{"lineHeight":"46px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-md":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"display-lg":["52px",{"lineHeight":"60px","letterSpacing":"-0.02em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0.005em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"600"}],"body-lg":["17px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"700"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(27,56,43,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><a class="flex items-center gap-space-sm group" data-path="dashboard" href="#"><span class="font-headline-md text-headline-md text-primary tracking-tight">BALANCE</span><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm tracking-wider uppercase">AI NUTRITION</span></a><nav class="hidden xl:flex items-center gap-space-xs p-1 rounded-full bg-surface-container-low" data-active-classes="bg-surface-container-high text-primary font-title-md"><a aria-current="page" class="px-space-md py-2 rounded-full transition-all bg-surface-container-high text-primary font-title-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="ai-assistant" href="#">AI Assistant</a><a class="px-space-md py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="meal-history" href="#">Meal History</a><a class="px-space-md py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="nutrition-insights" href="#">Nutrition Insights</a><a class="px-space-md py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="orders" href="#">Orders</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-md py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-[18px] text-secondary">calendar_today</span><span class="">Today, Oct 24</span></div><button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-low hover:bg-surface-container text-on-surface transition-all" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span></button><button class="hidden lg:flex items-center gap-space-xs px-space-lg py-2.5 rounded-full bg-primary-container text-on-primary font-title-md text-title-md hover:bg-primary transition-all shadow-[0_2px_12px_rgba(27,56,43,0.12)]" onclick="document.getElementById('ai-assistant-modal').showModal()" type="button"><span class="material-symbols-outlined text-[18px] text-tertiary-fixed">auto_awesome</span><span class="">Ask BALANCE AI</span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="hidden sm:flex flex-col text-right"><span class="font-title-md text-title-md text-on-surface leading-tight">Elena Rostova</span><span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Curated Tier</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-140px)]"><div class="flex flex-col w-full">
+<!-- Page Ambient Mesh Backdrop -->
+<div class="relative w-full overflow-hidden px-margin-desktop py-space-xl max-w-7xl mx-auto">
+<div class="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-secondary-container/30 blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-tertiary-fixed-dim/20 blur-3xl pointer-events-none -z-10"></div>
+<!-- 1. WELCOMING DASHBOARD HERO & TIME CONTROLS -->
+<header class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg mb-space-xl">
+<div class="space-y-space-xs max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="">Biometrics &amp; Meals Synced • 3 Recorded Today</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">
+  Your Nutrition, Beautifully Balanced.
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+  Explore your recorded meals, mindful hydration, and intentional progress toward your personal nutritional baseline.
+</p>
+</div>
+<!-- Time & Quick Action Cluster -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
+<!-- Interactive Date Picker Bar -->
+<div class="inline-flex items-center p-1 rounded-full bg-surface-container shadow-sm border border-outline-variant/30">
+<button aria-label="Previous Day" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<div class="flex items-center gap-1.5 px-3 py-1 text-primary font-title-md text-title-md">
+<span class="material-symbols-outlined text-secondary text-[18px]">calendar_month</span>
+<span class="">Today, Oct 24, 2025</span>
+</div>
+<button aria-label="Next Day" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Filter Segmented Tabs -->
+<div class="hidden sm:inline-flex items-center p-1 rounded-full bg-surface-container-high text-label-md font-label-md"><button aria-pressed="true" class="px-3 py-1 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm transition-all font-semibold">Daily</button><button class="px-3 py-1 rounded-full text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all">Weekly</button><button class="px-3 py-1 rounded-full text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all">Monthly</button></div>
+<!-- Ask Balance AI Quick Trigger -->
+<button class="inline-flex items-center justify-center gap-2 px-space-lg py-2.5 rounded-full bg-primary-container text-on-primary font-title-md text-title-md hover:bg-primary transition-all shadow-md group" id="open-ai-modal">
+<span class="material-symbols-outlined text-tertiary-fixed text-[19px] group-hover:rotate-12 transition-transform">auto_awesome</span>
+<span class="">Ask BALANCE AI</span>
+</button>
+</div>
+</header>
+<!-- 2. DAILY NUTRITION OVERVIEW (4 KPI Cards Bento Grid) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Card 1: Calories Consumed -->
+<div class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Energy Intake</span>
+<div class="w-8 h-8 rounded-full bg-secondary-container/50 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+</div>
+</div>
+<div class="flex items-baseline gap-1.5 mb-1">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight font-semibold">1,520</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 2,100 kcal</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Recorded Intake • 72% of Target</p>
+</div>
+<div class="mt-space-md pt-space-sm">
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-secondary transition-all duration-700" style="width: 72.4%"></div>
+</div>
+<div class="flex items-center justify-between mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="">580 kcal remaining</span>
+<span class="text-secondary font-medium px-2 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container text-[11px]">Optimal pace</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Protein Recorded -->
+<div class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Slow-Digest Protein</span>
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">temp_preferences_custom</span>
+</div>
+</div>
+<div class="flex items-baseline gap-1.5 mb-1">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight font-semibold">98</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 125 g</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pasture • Marine • Seed Peptides</p>
+</div>
+<div class="mt-space-md pt-space-sm">
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container transition-all duration-700" style="width: 78.4%"></div>
+</div>
+<div class="flex items-center justify-between mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="">27g to reach baseline</span>
+<span class="text-secondary font-medium">78%</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Complex Carbohydrates -->
+<div class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary-container/80">Complex Whole Carbs</span>
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed/60 flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">grain</span>
+</div>
+</div>
+<div class="flex items-baseline gap-1.5 mb-1">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight font-semibold">165</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 220 g</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ancient Grain • Tubers • Prebiotics</p>
+</div>
+<div class="mt-space-md pt-space-sm">
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-container transition-all duration-700" style="width: 75%"></div>
+</div>
+<div class="flex items-center justify-between mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="">Sustained glycemic energy</span>
+<span class="text-tertiary-container font-medium">75%</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Healthy Fats Recorded -->
+<div class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Cold-Pressed Lipids</span>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed/50 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">opacity</span>
+</div>
+</div>
+<div class="flex items-baseline gap-1.5 mb-1">
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight font-semibold">54</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 70 g</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">EV Olive Oil • Avocado • Nuts</p>
+</div>
+<div class="mt-space-md pt-space-sm">
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-secondary-fixed-dim transition-all duration-700" style="width: 77.1%"></div>
+</div>
+<div class="flex items-center justify-between mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="">High polyphenol ratio</span>
+<span class="text-secondary font-medium">77%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. RESTORED 2-COLUMN MAIN CONTENT GRID -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- LEFT COLUMN (Visual Analytics + Water Tracker) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Macro Distribution Visual Analytics -->
+<div class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Macro Distribution &amp; Balance</span>
+<h3 class="font-headline-sm text-headline-sm text-primary tracking-tight mt-0.5">Nutritional Pacing Progress</h3>
+</div>
+<div class="inline-flex items-center p-0.5 rounded-full bg-surface-container-high text-label-sm font-label-sm self-start sm:self-auto">
+<button class="px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary font-semibold shadow-xs">Daily</button>
+<button class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary transition-colors">Weekly</button>
+<button class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-primary transition-colors">Monthly</button>
+</div>
+</div>
+<!-- Concentric Circular Graphic & Stats Breakdown -->
+<div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-space-lg py-space-sm">
+<!-- SVG Multi-Ring Dial -->
+<div class="sm:col-span-5 flex items-center justify-center relative">
+<svg class="w-48 h-48 -rotate-90 transform" viewbox="0 0 160 160">
+<!-- Background Tracks -->
+<circle cx="80" cy="80" fill="none" r="68" stroke="#e6f0ea" stroke-width="8"></circle>
+<circle cx="80" cy="80" fill="none" r="54" stroke="#e6f0ea" stroke-width="8"></circle>
+<circle cx="80" cy="80" fill="none" r="40" stroke="#e6f0ea" stroke-width="8"></circle>
+<circle cx="80" cy="80" fill="none" r="26" stroke="#e6f0ea" stroke-width="8"></circle>
+<!-- Progress Arcs -->
+<!-- Calories (72%) r=68 circumference=427.26 dash=307.6 -->
+<circle cx="80" cy="80" fill="none" r="68" stroke="#41664e" stroke-dasharray="427.26" stroke-dashoffset="119.6" stroke-linecap="round" stroke-width="8"></circle>
+<!-- Protein (78%) r=54 circumference=339.29 dash=264.6 -->
+<circle cx="80" cy="80" fill="none" r="54" stroke="#1b382b" stroke-dasharray="339.29" stroke-dashoffset="74.6" stroke-linecap="round" stroke-width="8"></circle>
+<!-- Carbs (75%) r=40 circumference=251.33 dash=188.5 -->
+<circle cx="80" cy="80" fill="none" r="40" stroke="#5b1f00" stroke-dasharray="251.33" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+<!-- Lipids (77%) r=26 circumference=163.36 dash=125.8 -->
+<circle cx="80" cy="80" fill="none" r="26" stroke="#a7d0b2" stroke-dasharray="163.36" stroke-dashoffset="37.6" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+<span class="font-headline-md text-headline-md text-primary font-bold leading-none">72%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-[10px] mt-1">Caloric Target</span>
+</div>
+</div>
+<!-- Metric Legend Breakdown -->
+<div class="sm:col-span-7 flex flex-col justify-center gap-2.5">
+<div class="flex items-center justify-between p-2 rounded-2xl bg-surface-container-low/80">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-title-md text-title-md text-primary">Calories</span>
+</div>
+<div class="text-right">
+<span class="font-title-md text-title-md text-primary font-semibold">1,520</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 2,100 kcal (72%)</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-2xl bg-surface-container-low/80">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="font-title-md text-title-md text-primary">Protein</span>
+</div>
+<div class="text-right">
+<span class="font-title-md text-title-md text-primary font-semibold">98</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 125 g (78%)</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-2xl bg-surface-container-low/80">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+<span class="font-title-md text-title-md text-primary">Carbohydrates</span>
+</div>
+<div class="text-right">
+<span class="font-title-md text-title-md text-primary font-semibold">165</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 220 g (75%)</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-2xl bg-surface-container-low/80">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-fixed-dim"></span>
+<span class="font-title-md text-title-md text-primary">Fats / Lipids</span>
+</div>
+<div class="text-right">
+<span class="font-title-md text-title-md text-primary font-semibold">54</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 70 g (77%)</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant">
+<span class="font-body-sm text-body-sm text-[12px] italic text-outline">• Recorded intake shown. Missing entries are not interpreted as zero food consumption.</span>
+</div>
+</div>
+<!-- Complete Interactive Water Tracking Card -->
+<div class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-sm border border-outline-variant/20">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-secondary-container/60 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-primary font-semibold">Mindful Hydration</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pure spring &amp; electrolyte balance</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-secondary hover:text-primary font-label-sm text-label-sm tracking-wide underline underline-offset-4" onclick="editWaterGoal()" type="button">Edit Goal</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-space-md items-center mb-space-md">
+<!-- Hydration Gauge visual -->
+<div class="sm:col-span-5 flex items-center gap-4">
+<div class="relative w-14 h-24 rounded-2xl bg-surface-container-high overflow-hidden border border-outline-variant/30 flex-shrink-0 flex items-end">
+<div class="w-full bg-gradient-to-t from-secondary to-secondary-container transition-all duration-500 rounded-b-2xl relative" id="water-gauge" style="height: 74%">
+<div class="absolute inset-x-0 top-0 h-1.5 bg-white/40 animate-pulse"></div>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-primary font-bold" id="water-current">1,850</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ <span id="water-goal-target">2,500</span> mL</span>
+</div>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold" id="water-percentage">74% Logged</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px] mt-1">650 mL to reach daily baseline</p>
+</div>
+</div>
+<!-- Quick Add Buttons & Custom Amount Input -->
+<div class="sm:col-span-7 flex flex-col gap-2.5">
+<div class="flex items-center gap-2 flex-wrap">
+<button class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-secondary-container text-primary font-label-md text-label-md transition-all flex items-center gap-1" onclick="addWater(150)" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">add</span> 150 mL
+            </button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-secondary-container text-primary font-label-md text-label-md transition-all flex items-center gap-1 font-semibold" onclick="addWater(250)" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">add</span> 250 mL
+            </button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-secondary-container text-primary font-label-md text-label-md transition-all flex items-center gap-1" onclick="addWater(500)" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">add</span> 500 mL
+            </button>
+</div>
+<!-- Clean Custom Input Field -->
+<div class="flex items-center gap-2 mt-1">
+<div class="relative flex-1">
+<input class="w-full h-9 pl-3 pr-8 rounded-full bg-surface-container text-primary placeholder:text-on-surface-variant/60 text-body-sm font-body-sm border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-secondary" id="custom-water-input" max="1500" min="50" placeholder="Custom mL (e.g. 350)" step="50" type="number"/>
+<span class="absolute right-3 top-2 text-[11px] font-label-sm text-on-surface-variant pointer-events-none">mL</span>
+</div>
+<button class="px-3 py-2 rounded-full bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md transition-all flex-shrink-0 flex items-center gap-1" onclick="addCustomWater()" type="button">
+<span class="material-symbols-outlined text-[14px]">water_ph</span>
+<span>+ Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (AI-Powered Nutrition Insights Card - Clean, Boxed, No Warping) -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="p-space-lg rounded-3xl bg-gradient-to-br from-surface-container to-surface-container-high/70 shadow-sm border border-outline-variant/20 flex flex-col justify-between h-full relative overflow-hidden">
+<!-- Decorative ambient gradient -->
+<div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-tertiary-fixed-dim/20 blur-2xl pointer-events-none"></div>
+<div class="space-y-space-md relative z-10">
+<!-- Header Tag -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="material-symbols-outlined text-[15px] text-tertiary-fixed">auto_awesome</span>
+<span>BALANCE AI Synthesis</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Based on 3 of 4 logged meals today</span>
+</div>
+<!-- Editorial Quote -->
+<h3 class="font-headline-md text-headline-md text-primary leading-snug">
+          "Elena, your glycemic energy curve is remarkably steady today."
+        </h3>
+<!-- Body text -->
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Your whole-food pacing across breakfast and lunch kept satiety levels balanced with zero afternoon slump. Incorporating <strong class="text-primary font-semibold">~27g protein</strong> into dinner (such as wild sea bass, roasted lentils, or sheep's milk halloumi) will cleanly complete your personal daily target.
+        </p>
+<!-- Attribute badges -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span>Metabolic Harmony: 88% Alignment</span>
+</span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-xs">
+<span class="material-symbols-outlined text-[15px]">eco</span>
+<span>Mediterranean Whole-Food Standard</span>
+</span>
+</div>
+<!-- Action Links & AI Modal Trigger -->
+<div class="flex flex-col gap-2 pt-2">
+<button class="w-full px-space-md py-2.5 rounded-2xl bg-surface-container-lowest hover:bg-surface-bright text-primary font-title-md text-title-md text-left flex items-center justify-between shadow-xs hover:shadow-sm transition-all group" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">restaurant_menu</span>
+<span>Get Dinner Ideas</span>
+</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="w-full px-space-md py-2.5 rounded-2xl bg-surface-container-lowest hover:bg-surface-bright text-primary font-title-md text-title-md text-left flex items-center justify-between shadow-xs hover:shadow-sm transition-all group" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">insights</span>
+<span>Weekly Overview</span>
+</span>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="w-full px-space-md py-2.5 rounded-2xl bg-primary text-on-primary font-title-md text-title-md text-left flex items-center justify-between shadow-xs hover:bg-primary-container transition-all group" onclick="document.getElementById('ai-assistant-modal').showModal()" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-[18px]">chat_spark</span>
+<span>Ask BALANCE AI</span>
+</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Footnote -->
+<div class="mt-space-md pt-space-xs border-t border-outline-variant/20 relative z-10">
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px] leading-tight">
+          • Informational wellness insights synthesized from logged entries. Non-diagnostic.
+        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. MEAL TIMELINE & FOOD LOGGING SECTION -->
+<section class="mb-space-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Today's Recorded Meal Timeline</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Chronological dietary log with macro composition &amp; sourcing details</p>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-primary font-title-md text-title-md transition-all">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span class="">Scan Photo</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-primary font-title-md text-title-md transition-all">
+<span class="material-symbols-outlined text-[18px]">soup_kitchen</span>
+<span class="">Recipe Builder</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-lg py-2 rounded-full bg-primary text-on-primary font-title-md text-title-md hover:bg-primary-container transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="">+ Log Meal</span>
+</button>
+</div>
+</div>
+<!-- Timeline Entries Stack -->
+<div class="space-y-space-md">
+<!-- Meal 1: Breakfast -->
+<article class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md border border-outline-variant/10">
+<div class="flex items-start sm:items-center gap-space-md">
+<img class="w-20 h-20 rounded-2xl object-cover flex-shrink-0 shadow-sm" data-alt="An editorial culinary photograph of soft poached eggs over vibrant wilted garlicky greens and dark artisan sourdough bread served on rustic stoneware in bright morning sunlight, warm earth tones and sage garnishes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP3cS6SpPq58t_DglhTXzS36PP6nxN9TfS8qg-pFYy0i67hj_ZMybLH9gAeAnbE6MQ0lDVF1no0I4hg9NtKX2eeLsmhpnwXfPXWSkTyfQuZFGXcWZXE_i8t5p5p0W2zrnYB22nJWrTuowfessfrrA8A0SW4rDKVWdnAmVOEeb6sUIUGqcx5f-od3PlW11MMyNOvQfUV4QWfshyuC7m5QrqWXhEn3QH5sSQ-GGk9xccuhtGVcZmtUA"/>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">Breakfast • 8:15 AM</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Recorded &amp; Synced
+</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Levantine Poached Eggs &amp; Wilted Spinach Bowl</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Pasture-raised eggs, organic sourdough, baby spinach, Aleppo sumac, cold-pressed olive oil.</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center gap-space-lg md:border-l md:border-outline-variant/20 md:pl-space-lg flex-shrink-0"><div class="text-left md:text-right"><span class="font-headline-md text-headline-md text-primary font-bold">420</span><span class="font-body-sm text-body-sm text-on-surface-variant"> kcal</span><div class="flex items-center gap-2 mt-0.5 font-label-sm text-label-sm text-on-surface-variant"><span class="">24g P</span> • <span class="">32g C</span> • <span class="">18g F</span></div></div><div class="flex items-center gap-1"><button aria-label="View Details" class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-primary transition-all" title="View Details" type="button"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button aria-label="Edit Log" class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-primary transition-all" title="Edit Log" type="button"><span class="material-symbols-outlined text-[20px]">edit</span></button><button aria-label="Delete Log" class="p-2 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error transition-all" onclick="openDeleteModal('Levantine Poached Eggs &amp; Wilted Spinach Bowl', '420 kcal, 24g protein')" title="Delete Log" type="button"><span class="material-symbols-outlined text-[20px]">delete</span></button></div></div>
+</article>
+<!-- Meal 2: Lunch -->
+<article class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md border border-outline-variant/10">
+<div class="flex items-start sm:items-center gap-space-md">
+<img class="w-20 h-20 rounded-2xl object-cover flex-shrink-0 shadow-sm" data-alt="An overhead lifestyle culinary photo of caramelized roasted butternut squash cubes on a bed of warm tri-color quinoa, jeweled with ruby pomegranate arils and toasted pepitas in a ceramic artisan bowl." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVq11JySJVu2ca3pVeYETIVJz-6gFZCL4ndt7VAmK0_pbu5PwukFowfS9bLertRhxatgyePwqc2sQm4XCkzw0hb1xmilawgIoeWuDMlKBE4J0ji6z0nqVX2M2sQMQRpkSyLVXiQwj8YEYapClsFKt9dzJjKzY068Ln29KY9aJHmtKjQfqlF5zDCBzt2sp3AnhGDZZR7JN_NHtPlgmieBxfXCgsBNdZyKbMzfyTiHoDf-DYY98Yt2E"/>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">Lunch • 1:30 PM</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">restaurant</span> Chef-Curated Partner Meal
+</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Warm Roasted Butternut Squash &amp; Wild Quinoa Harvest</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Pomegranate arils, toasted pumpkin seeds, tahini-lemon emulsified dressing, steamed leafy kale.</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center gap-space-lg md:border-l md:border-outline-variant/20 md:pl-space-lg flex-shrink-0"><div class="text-left md:text-right"><span class="font-headline-md text-headline-md text-primary font-bold">580</span><span class="font-body-sm text-body-sm text-on-surface-variant"> kcal</span><div class="flex items-center gap-2 mt-0.5 font-label-sm text-label-sm text-on-surface-variant"><span class="">32g P</span> • <span class="">68g C</span> • <span class="">19g F</span></div></div><div class="flex items-center gap-1"><button aria-label="View Details" class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-primary transition-all" title="View Details" type="button"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button aria-label="Edit Log" class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-primary transition-all" title="Edit Log" type="button"><span class="material-symbols-outlined text-[20px]">edit</span></button><button aria-label="Delete Log" class="p-2 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error transition-all" onclick="openDeleteModal('Warm Roasted Butternut Squash &amp; Wild Quinoa Harvest', '580 kcal, 32g protein')" title="Delete Log" type="button"><span class="material-symbols-outlined text-[20px]">delete</span></button></div></div>
+</article>
+<!-- Meal 3: Afternoon Snack -->
+<article class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md border border-outline-variant/10">
+<div class="flex items-start sm:items-center gap-space-md">
+<div class="w-20 h-20 rounded-2xl bg-surface-container flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[36px]">nutrition</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">Afternoon Snack • 4:45 PM</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+  Quick Log
+</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Greek Yogurt with Raw Mountain Walnuts &amp; Wild Honey</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Grass-fed strained yogurt (5% M.F.), raw California walnuts, unheated mountain cedar honey.</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center gap-space-lg md:border-l md:border-outline-variant/20 md:pl-space-lg flex-shrink-0"><div class="text-left md:text-right"><span class="font-headline-md text-headline-md text-primary font-bold">220</span><span class="font-body-sm text-body-sm text-on-surface-variant"> kcal</span><div class="flex items-center gap-2 mt-0.5 font-label-sm text-label-sm text-on-surface-variant"><span class="">16g P</span> • <span class="">18g C</span> • <span class="">8g F</span></div></div><div class="flex items-center gap-1"><button aria-label="View Details" class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-primary transition-all" title="View Details" type="button"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button aria-label="Edit Log" class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-primary transition-all" title="Edit Log" type="button"><span class="material-symbols-outlined text-[20px]">edit</span></button><button aria-label="Delete Log" class="p-2 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error transition-all" onclick="openDeleteModal('Greek Yogurt with Raw Mountain Walnuts &amp; Wild Honey', '220 kcal, 16g protein')" title="Delete Log" type="button"><span class="material-symbols-outlined text-[20px]">delete</span></button></div></div>
+</article>
+<!-- Meal 4: Dinner (Pending / Planned Record) -->
+<article class="p-space-lg rounded-3xl bg-surface-container-low/70 border border-dashed border-outline-variant/40 flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start sm:items-center gap-space-md">
+<div class="w-20 h-20 rounded-2xl bg-surface-container-high/60 flex items-center justify-center flex-shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[36px]">dinner_dining</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">Dinner • Scheduled ~7:30 PM</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Pending Record</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Dinner Not Yet Recorded</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Planning your evening dining? You currently have ~580 kcal and ~27g protein buffer toward your personal target.</p>
+<p class="font-body-sm text-body-sm text-secondary italic text-[12px]">• Missing or unlogged meals are not assumed skipped or zero intake. You can log anytime.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm flex-shrink-0">
+<button class="px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-title-md text-title-md transition-all" type="button">Suggest: Grilled Sea Bass (480 kcal)</button>
+<button class="px-space-lg py-2 rounded-full bg-primary-container text-on-primary font-title-md text-title-md hover:bg-primary transition-all" type="button">+ Log Dinner Now</button>
+</div>
+</article>
+</div>
+</section>
+<!-- 5. ELEGANT BOTTOM QUICK ACTIONS DOCK -->
+<section class="p-space-md rounded-full bg-surface-container-lowest shadow-md flex flex-wrap items-center justify-between gap-space-sm border border-outline-variant/30">
+<div class="flex items-center gap-2 pl-space-sm">
+<span class="font-title-md text-title-md text-primary font-semibold">Quick Actions</span>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<span class="hidden sm:inline font-body-sm text-body-sm text-on-surface-variant">Tap to update today's log</span>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all">
+<span class="material-symbols-outlined text-[16px] text-secondary">edit_note</span>
+<span class="">Log Meal</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all" onclick="addWater(250)">
+<span class="material-symbols-outlined text-[16px] text-secondary">water_drop</span>
+<span class="">+250 mL Water</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all">
+<span class="material-symbols-outlined text-[16px] text-secondary">barcode_scanner</span>
+<span class="">Barcode</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-all">
+<span class="material-symbols-outlined text-[16px] text-secondary">tune</span>
+<span class="">Edit Target</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Delete Confirmation Modal Dialog -->
+<dialog class="p-0 rounded-3xl bg-surface-container-lowest shadow-xl backdrop:bg-primary/40 backdrop:backdrop-blur-sm max-w-md w-[90%] border border-outline-variant/30" id="delete-meal-modal">
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">Delete Recorded Meal?</span>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all" onclick="document.getElementById('delete-meal-modal').close()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<p class="">Are you sure you want to remove <strong class="text-primary font-semibold" id="delete-meal-name">this meal</strong> (<span class="" id="delete-meal-stats">420 kcal</span>)?</p>
+<p class="text-body-sm text-outline">Deleting will adjust today's recorded nutritional totals and recalculate your remaining targets.</p>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-2">
+<button class="px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-title-md text-title-md transition-all" onclick="document.getElementById('delete-meal-modal').close()" type="button">Keep Meal</button>
+<button class="px-space-md py-2 rounded-full bg-error text-on-error font-title-md text-title-md hover:opacity-90 transition-all" onclick="alert('Meal log removed. Daily totals recalibrated.'); document.getElementById('delete-meal-modal').close()" type="button">Confirm Delete</button>
+</div>
+</div>
+</dialog>
+<!-- Interactive AI Assistant Modal Dialog -->
+<dialog class="p-0 rounded-3xl bg-surface-container-lowest shadow-xl backdrop:bg-primary/40 backdrop:backdrop-blur-sm max-w-xl w-[90%] border border-outline-variant/30" id="ai-assistant-modal">
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-tertiary-fixed">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">BALANCE Assistant</span>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all" id="close-ai-modal">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-md rounded-2xl bg-surface-container-low text-on-surface font-body-md text-body-md space-y-2">
+<p class="font-title-md text-title-md text-primary">Good evening, Elena.</p>
+<p class="text-on-surface-variant">I notice you've achieved 72% of today's calorie baseline and have 27g protein remaining. How would you like me to assist your dinner decision?</p>
+</div>
+<!-- Quick prompts -->
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm hover:bg-secondary-container transition-all">
+  "Suggest a 500 kcal dinner with high fiber"
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm hover:bg-secondary-container transition-all">
+  "How was my glycemic load today?"
+</button>
+</div>
+<!-- Input Field -->
+<div class="relative flex items-center">
+<input class="w-full h-12 pl-4 pr-12 rounded-full bg-surface-container text-primary placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-secondary text-body-md font-body-md" placeholder="Ask about recipes, digestion, or today's macros..." type="text"/>
+<button class="absolute right-2 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</div>
+</div>
+</dialog>
+<!-- Interactive Logic -->
+<script>
+  let currentWater = 1850;
+  let targetWater = 2500;
+
+  function updateWaterUI() {
+    const percentage = Math.round((currentWater / targetWater) * 100);
+    const waterCurrentEl = document.getElementById('water-current');
+    const waterPercentageEl = document.getElementById('water-percentage');
+    const waterGaugeEl = document.getElementById('water-gauge');
+    const waterGoalTargetEl = document.getElementById('water-goal-target');
+
+    if (waterCurrentEl) waterCurrentEl.textContent = currentWater.toLocaleString();
+    if (waterGoalTargetEl) waterGoalTargetEl.textContent = targetWater.toLocaleString();
+    if (waterPercentageEl) waterPercentageEl.textContent = percentage + '% Logged';
+    if (waterGaugeEl) waterGaugeEl.style.height = Math.min(percentage, 100) + '%';
+  }
+
+  function addWater(amount) {
+    currentWater = Math.min(currentWater + amount, 5000);
+    updateWaterUI();
+  }
+
+  function addCustomWater() {
+    const input = document.getElementById('custom-water-input');
+    if (!input) return;
+    const val = parseInt(input.value, 10);
+    if (!isNaN(val) && val > 0) {
+      addWater(val);
+      input.value = '';
+    }
+  }
+
+  function editWaterGoal() {
+    const newGoal = prompt('Enter your daily hydration target in mL:', targetWater);
+    if (newGoal && !isNaN(parseInt(newGoal, 10)) && parseInt(newGoal, 10) > 500) {
+      targetWater = parseInt(newGoal, 10);
+      updateWaterUI();
+    }
+  }
+
+  // Modal Control
+  const modal = document.getElementById('ai-assistant-modal');
+  const openBtn = document.getElementById('open-ai-modal');
+  const closeBtn = document.getElementById('close-ai-modal');
+
+  if (openBtn && modal) {
+    openBtn.addEventListener('click', () => modal.showModal());
+  }
+  if (closeBtn && modal) {
+    closeBtn.addEventListener('click', () => modal.close());
+  }
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      const rect = modal.getBoundingClientRect();
+      const isInDialog = (rect.top <= e.clientY && e.clientY <= rect.top + rect.height && rect.left <= e.clientX && e.clientX <= rect.left + rect.width);
+      if (!isInDialog) {
+        modal.close();
+      }
+    });
+  }
+
+  function openDeleteModal(name, stats) {
+    const m = document.getElementById('delete-meal-modal');
+    const n = document.getElementById('delete-meal-name');
+    const s = document.getElementById('delete-meal-stats');
+    if(n) n.textContent = name;
+    if(s) s.textContent = stats;
+    if(m) m.showModal();
+  }
+</script>
+</div></main><footer class="w-full bg-surface-container-low mt-space-xl"><div class="max-w-7xl mx-auto px-margin-desktop py-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col sm:flex-row items-center gap-space-md text-center sm:text-left"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">BALANCE</span><span class="hidden sm:inline text-outline-variant">•</span><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 BALANCE AI Nutrition. Curated Culinary Wellness.</p></div><div class="flex flex-wrap items-center justify-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant"><a class="hover:text-primary transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="hover:text-primary transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><a class="hover:text-primary transition-colors" data-path="dietary-standards" href="#">Dietary Standards</a><a class="hover:text-primary transition-colors" data-path="support" href="#">Support</a><span class="text-outline-variant">•</span><span class="flex items-center gap-1 font-label-sm text-label-sm text-secondary"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Amman • Global</span></div></div></footer></body></html>

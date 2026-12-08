@@ -5,9 +5,9 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-
+ 
 import type { CustomizedIngredient } from '../components/MealCustomizationCard';
-
+ 
 // One item stored in the shopping cart
 export type CartItem = {
   id: string;
@@ -16,10 +16,12 @@ export type CartItem = {
   price: number;
   quantity: number;
   customization: CustomizedIngredient[];
+  // Product image path from the database (optional)
+  imageUrl?: string | null;
 };
-
+ 
 type AddCartItem = Omit<CartItem, 'id' | 'quantity'>;
-
+ 
 type CartContextType = {
   items: CartItem[];
   itemCount: number;
@@ -30,18 +32,18 @@ type CartContextType = {
   removeItem: (id: string) => void;
   clearCart: () => void;
 };
-
+ 
 const CartContext = createContext<CartContextType | undefined>(
   undefined
 );
-
+ 
 export function CartProvider({
   children,
 }: {
   children: ReactNode;
 }) {
   const [items, setItems] = useState<CartItem[]>([]);
-
+ 
   // Add a meal or increase an identical item's quantity
   const addItem = (newItem: AddCartItem) => {
     setItems((current) => {
@@ -50,7 +52,7 @@ export function CartProvider({
           a.id.localeCompare(b.id)
         )
       );
-
+ 
       const existing = current.find(
         (item) =>
           item.mealId === newItem.mealId &&
@@ -60,7 +62,7 @@ export function CartProvider({
             )
           ) === customizationKey
       );
-
+ 
       if (existing) {
         return current.map((item) =>
           item.id === existing.id
@@ -68,7 +70,7 @@ export function CartProvider({
             : item
         );
       }
-
+ 
       return [
         ...current,
         {
@@ -79,7 +81,7 @@ export function CartProvider({
       ];
     });
   };
-
+ 
   const increaseQuantity = (id: string) => {
     setItems((current) =>
       current.map((item) =>
@@ -89,7 +91,7 @@ export function CartProvider({
       )
     );
   };
-
+ 
   const decreaseQuantity = (id: string) => {
     setItems((current) =>
       current.map((item) =>
@@ -99,20 +101,20 @@ export function CartProvider({
       )
     );
   };
-
+ 
   const removeItem = (id: string) => {
     setItems((current) =>
       current.filter((item) => item.id !== id)
     );
   };
-
+ 
   const clearCart = () => setItems([]);
-
+ 
   const itemCount = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
     [items]
   );
-
+ 
   const subtotal = useMemo(
     () =>
       items.reduce(
@@ -121,7 +123,7 @@ export function CartProvider({
       ),
     [items]
   );
-
+ 
   return (
     <CartContext.Provider
       value={{
@@ -139,14 +141,15 @@ export function CartProvider({
     </CartContext.Provider>
   );
 }
-
+ 
 // Use this hook in the chat and cart screens
 export function useCart() {
   const context = useContext(CartContext);
-
+ 
   if (!context) {
     throw new Error('useCart must be used within CartProvider');
   }
-
+ 
   return context;
 }
+ 

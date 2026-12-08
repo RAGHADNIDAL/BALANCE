@@ -1,121 +1,130 @@
+import { Alert, Pressable, Text, TextInput, View } from '../i18n/ui';
 import { useState } from 'react';
 import BalanceLogo from '../components/BalanceLogo';
-import { loginUser, registerUser } from '../services/api';
+import { loginUser, loginWithGoogle, registerUser } from '../services/api';
+import GoogleSignInButton from '../components/GoogleSignInButton';
+import type { GoogleCredential } from '../components/GoogleSignInButton.types';
 import { saveAccessToken } from '../services/tokenStorage';
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
-  View,
 } from 'react-native';
 
 type AuthMode = 'signup' | 'login';
 
-
 type AuthScreenProps = {
   onBack: () => void;
   onContinue: () => void;
+  onForgotPassword: () => void;
 };
 
 export default function AuthScreen({
   onBack,
   onContinue,
+  onForgotPassword,
 }: AuthScreenProps) {
   const [mode, setMode] = useState<AuthMode>('signup');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);const [authError, setAuthError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [authError, setAuthError] = useState('');
   const isSignUp = mode === 'signup';
-  
-  
 
-const handleAuth = async () => {
-  if (isLoading) return;
+  const handleAuth = async () => {
+    if (isLoading) return;
 
-  setAuthError('');
+    setAuthError('');
 
-  const normalizedName = fullName.trim();
-  const normalizedEmail = email.trim().toLowerCase();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const normalizedName = fullName.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  // Validate full name when creating an account
-  if (isSignUp && normalizedName.length < 2) {
-    setAuthError('Please enter a name with at least 2 characters.');
-    return;
-  }
+    // Validate full name when creating an account
+    if (isSignUp && normalizedName.length < 2) {
+      setAuthError('Please enter a name with at least 2 characters.');
+      return;
+    }
 
-  // Validate email address
-  if (!emailPattern.test(normalizedEmail)) {
-    setAuthError('Please enter a valid email address.');
-    return;
-  }
+    // Validate email address
+    if (!emailPattern.test(normalizedEmail)) {
+      setAuthError('Please enter a valid email address.');
+      return;
+    }
 
-  // Validate password
-  if (isSignUp && password.length < 8) {
-    setAuthError('Password must contain at least 8 characters.');
-    return;
-  }
+    // Validate password
+    if (isSignUp && password.length < 8) {
+      setAuthError('Password must contain at least 8 characters.');
+      return;
+    }
 
-  if (!password) {
-    setAuthError('Please enter your password.');
-    return;
-  }
+    if (!password) {
+      setAuthError('Please enter your password.');
+      return;
+    }
 
-  setIsLoading(true);
+    setIsLoading(true);
 
-  try {
-    if (isSignUp) {
-      // Create a new user account in PostgreSQL
-      await registerUser({
-        full_name: normalizedName,
+    try {
+      if (isSignUp) {
+        // Create a new user account in PostgreSQL
+        await registerUser({
+          full_name: normalizedName,
+          email: normalizedEmail,
+          password,
+        });
+      }
+
+      // Authenticate the user after registration or login
+      const result = await loginUser({
         email: normalizedEmail,
         password,
       });
-    }
 
-    // Authenticate the user after registration or login
-    const result = await loginUser({
-      email: normalizedEmail,
-      password,
-    });
-
-    
-if (!result.access_token) {
-  throw new Error('Missing access token');
-}
-
-// Save the JWT securely on native devices
-
-await saveAccessToken(result.access_token);
-
-// Navigate only after successful authentication
-onContinue();
-
-  } catch (error) {
-    if (error instanceof Error) {
-      if (error.message.includes('already exists')) {
-        setAuthError('This email is already registered. Please log in.');
-      } else if (error.message === 'Invalid email or password') {
-        setAuthError('Incorrect email or password.');
-      } else if (error.message.includes('registration details')) {
-        setAuthError('Please check your registration information.');
-      } else {
-        setAuthError('Something went wrong. Please try again.');
+      if (!result.access_token) {
+        throw new Error('Missing access token');
       }
-    } else {
-      setAuthError('Unable to connect. Please try again.');
+
+      // Save the JWT securely on native devices
+      await saveAccessToken(result.access_token);
+
+      // Navigate only after successful authentication
+      onContinue();
+    } catch (error) {
+      if (error instanceof Error) {
+        if (error.message.includes('already exists')) {
+          setAuthError('This email is already registered. Please log in.');
+        } else if (error.message === 'Invalid email or password') {
+          setAuthError('Incorrect email or password.');
+        } else if (error.message.includes('registration details')) {
+          setAuthError('Please check your registration information.');
+        } else {
+          setAuthError('Something went wrong. Please try again.');
+        }
+      } else {
+        setAuthError('Unable to connect. Please try again.');
+      }
+    } finally {
+      setIsLoading(false);
     }
-  } finally {
-    setIsLoading(false);
-  }
-};
+  };
+  const handleGoogleCredential = async ({ idToken, nonce }: GoogleCredential) => {
+    try {
+      const result = await loginWithGoogle(idToken, nonce);
+      if (!result.access_token) throw new Error('Missing access token');
+      await saveAccessToken(result.access_token);
+      onContinue();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      setAuthError(message === 'Google sign-in is not configured'
+        ? 'Google sign-in setup is not finished yet.'
+        : message === 'Use your existing sign-in method for this email.'
+          ? message : 'Google sign in failed. Please try again.');
+    }
+  };
 
   return (
     <KeyboardAvoidingView
@@ -127,24 +136,23 @@ onContinue();
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        
-{/* Back navigation and shared logo */}
-<View style={styles.topHeader}>
-  <Pressable
-    onPress={onBack}
-    style={styles.backButton}
-    accessibilityRole="button"
-    accessibilityLabel="Back to welcome"
-  >
-    <Text style={styles.backArrow}>‹</Text>
-  </Pressable>
+        {/* Back navigation and shared logo */}
+        <View style={styles.topHeader}>
+          <Pressable
+            onPress={onBack}
+            style={styles.backButton}
+            accessibilityRole="button"
+            accessibilityLabel="Back to welcome"
+          >
+            <Text style={styles.backArrow}>‹</Text>
+          </Pressable>
 
-  <BalanceLogo
-  size="medium"
-  showName={true}
-  showSubtitle={false}
-/>
-</View>
+          <BalanceLogo
+            size="medium"
+            showName={true}
+            showSubtitle={false}
+          />
+        </View>
 
         {/* Headline */}
         <Text style={styles.eyebrow}>WELCOME TO BALANCE</Text>
@@ -162,16 +170,10 @@ onContinue();
         <View style={styles.tabs}>
           <Pressable
             onPress={() => setMode('signup')}
-            style={[
-              styles.tab,
-              isSignUp && styles.activeTab,
-            ]}
+            style={[styles.tab, isSignUp && styles.activeTab]}
           >
             <Text
-              style={[
-                styles.tabText,
-                isSignUp && styles.activeTabText,
-              ]}
+              style={[styles.tabText, isSignUp && styles.activeTabText]}
             >
               Create Account
             </Text>
@@ -179,16 +181,10 @@ onContinue();
 
           <Pressable
             onPress={() => setMode('login')}
-            style={[
-              styles.tab,
-              !isSignUp && styles.activeTab,
-            ]}
+            style={[styles.tab, !isSignUp && styles.activeTab]}
           >
             <Text
-              style={[
-                styles.tabText,
-                !isSignUp && styles.activeTabText,
-              ]}
+              style={[styles.tabText, !isSignUp && styles.activeTabText]}
             >
               Log In
             </Text>
@@ -264,68 +260,75 @@ onContinue();
           </View>
 
           {!isSignUp && (
-            <Pressable style={styles.forgotPassword}>
-              <Text style={styles.forgotText}>
-                Forgot password?
-              </Text>
+            <Pressable
+              style={styles.forgotPassword}
+              onPress={onForgotPassword}
+              hitSlop={8}
+            >
+              <Text style={styles.forgotText}>Forgot password?</Text>
             </Pressable>
           )}
-          
 
-          
-<Pressable
-  style={styles.primaryButton}
-  onPress={handleAuth}
-  disabled={isLoading}
-  accessibilityRole="button"
->
-  <Text style={styles.primaryButtonText}>
-    {isLoading
-      ? 'Please wait...'
-      : isSignUp
-        ? 'Create My Account →'
-        : 'Log In →'}
-  </Text>
-</Pressable>
+          <Pressable
+            style={styles.primaryButton}
+            onPress={handleAuth}
+            disabled={isLoading}
+            accessibilityRole="button"
+          >
+            <Text style={styles.primaryButtonText}>
+              {isLoading
+                ? 'Please wait...'
+                : isSignUp
+                  ? 'Create My Account →'
+                  : 'Log In →'}
+            </Text>
+          </Pressable>
 
-{authError ? (
-  <Text
-    style={{
-      color: '#B42318',
-      fontSize: 12,
-      marginTop: 12,
-      textAlign: 'center',
-    }}
-  >
-    {authError}
-  </Text>
-) : null}
+          {authError ? (
+            <Text
+              style={{
+                color: '#B42318',
+                fontSize: 12,
+                marginTop: 12,
+                textAlign: 'center',
+              }}
+            >
+              {authError}
+            </Text>
+          ) : null}
 
-<View style={styles.socialSection}>
-  <Text style={styles.socialDividerText}>
-    or continue with
-  </Text>
+          {/* Social sign-in: two round buttons */}
+          <View style={styles.socialSection}>
+            <View style={styles.dividerRow}>
+              <View style={styles.dividerLine} />
+              <Text style={styles.socialDividerText}>or continue with</Text>
+              <View style={styles.dividerLine} />
+            </View>
 
-  <Pressable
-    style={styles.socialButton}
-    onPress={() => Alert.alert('Apple Sign In', 'Apple sign in will be connected later.')}
-  >
-    <Text style={styles.socialIcon}></Text>
-    <Text style={styles.socialButtonText}>
-      Continue with Apple
-    </Text>
-  </Pressable>
+            <View style={styles.socialRow}>
+              <GoogleSignInButton disabled={isLoading} onCredential={handleGoogleCredential}
+                onBusyChange={setIsLoading} onError={setAuthError} />
 
-  <Pressable
-    style={styles.socialButton}
-    onPress={() => Alert.alert('Google Sign In', 'Google sign in will be connected later.')}
-  >
-    <Text style={styles.socialIcon}>G</Text>
-    <Text style={styles.socialButtonText}>
-      Continue with Google
-    </Text>
-  </Pressable>
-</View>
+              <Pressable
+                style={({ pressed }) => [
+                  styles.socialCircle,
+                  pressed && styles.socialPressed,
+                ]}
+                onPress={() =>
+                  Alert.alert(
+                    'Apple Sign In',
+                    'Apple sign in will be connected later.'
+                  )
+                }
+                accessibilityRole="button"
+                accessibilityLabel="Continue with Apple"
+              >
+                {/* \uF8FF is the Apple logo character (shows on iPhone) */}
+                <Text style={styles.appleIcon}>{'\uF8FF'}</Text>
+              </Pressable>
+            </View>
+          </View>
+
           <Text style={styles.disclaimer}>
             {isSignUp
               ? 'By continuing, you agree to our Terms and Privacy Policy.'
@@ -362,22 +365,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingTop: 65,
     paddingBottom: 50,
-  },
-  brandRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 35,
-  },
-  brandIcon: {
-    fontSize: 25,
-    color: '#042217',
-    marginRight: 10,
-  },
-  brandName: {
-    fontSize: 21,
-    fontWeight: '800',
-    color: '#042217',
-    letterSpacing: 2,
   },
   eyebrow: {
     color: '#67806E',
@@ -484,7 +471,7 @@ const styles = StyleSheet.create({
     color: '#376748',
     fontSize: 12,
     fontWeight: '700',
-    marginLeft: 10,
+    marginStart: 10,
   },
   forgotPassword: {
     alignSelf: 'flex-end',
@@ -529,13 +516,11 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '800',
   },
-  
   topHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 35,
   },
-
   backButton: {
     width: 42,
     height: 42,
@@ -543,47 +528,66 @@ const styles = StyleSheet.create({
     backgroundColor: '#E2ECE1',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
+    marginEnd: 14,
   },
-
   backArrow: {
     color: '#042217',
     fontSize: 32,
     lineHeight: 36,
   },
-socialSection: {
-  marginTop: 18,
-},
 
-socialDividerText: {
-  textAlign: 'center',
-  color: '#7A8A7E',
-  fontSize: 12,
-  marginBottom: 14,
-},
-
-socialButton: {
-  height: 52,
-  borderWidth: 1,
-  borderColor: '#DFE8DC',
-  backgroundColor: '#FFFFFF',
-  borderRadius: 16,
-  flexDirection: 'row',
-  alignItems: 'center',
-  justifyContent: 'center',
-  marginBottom: 12,
-},
-
-socialIcon: {
-  fontSize: 18,
-  color: '#042217',
-  fontWeight: '700',
-  marginRight: 10,
-},
-
-socialButtonText: {
-  fontSize: 14,
-  color: '#042217',
-  fontWeight: '700',
-},
+  // Social sign-in
+  socialSection: {
+    marginTop: 18,
+  },
+  // "—— or continue with ——"
+  dividerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginBottom: 16,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#DFE8DC',
+  },
+  socialDividerText: {
+    color: '#7A8A7E',
+    fontSize: 12,
+  },
+  // two round buttons side by side
+  socialRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 22,
+  },
+  socialCircle: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E4EBE1',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#042217',
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 3,
+  },
+  socialPressed: {
+    opacity: 0.75,
+    transform: [{ scale: 0.95 }],
+  },
+  googleIcon: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#4285F4',
+  },
+  appleIcon: {
+    fontSize: 26,
+    color: '#000000',
+  },
 });

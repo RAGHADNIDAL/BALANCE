@@ -1,10 +1,5 @@
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, Text, View } from '../i18n/ui';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import BalanceLogo from '../components/BalanceLogo';
 
@@ -34,7 +29,7 @@ export default function OrderConfirmationScreen({
         </Text>
 
         <Text style={styles.title}>
-          You're all set!
+          You&apos;re all set!
         </Text>
 
         <Text style={styles.subtitle}>

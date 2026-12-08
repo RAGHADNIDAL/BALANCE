@@ -1,18 +1,24 @@
-import { useEffect } from 'react';
-import { checkBackendHealth } from './src/services/api';
-import { useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { signOutFromGoogle } from './src/services/googleSignIn';
+import { LanguageProvider, useLanguage } from './src/i18n/LanguageContext';
+import LanguageScreen from './src/screens/LanguageScreen';
+import LanguageSwitcher from './src/i18n/LanguageSwitcher';
+import { useEffect, useState } from 'react';
+import { Platform, StyleSheet } from 'react-native';
+import { View } from './src/i18n/ui';
 import { StatusBar } from 'expo-status-bar';
 import { useEventListener } from 'expo';
 import { useVideoPlayer, VideoView } from 'expo-video';
 
 import WelcomeScreen from './src/screens/WelcomeScreen';
 import AuthScreen from './src/screens/AuthScreen';
+import ForgotPasswordScreen from './src/screens/ForgotPasswordScreen';
 import AIChatScreen from './src/screens/AIChatScreen';
+import ProductsScreen from './src/screens/ProductsScreen';
 import CartScreen from './src/screens/CartScreen';
 import CheckoutScreen from './src/screens/CheckoutScreen';
 import OrderReviewScreen from './src/screens/OrderReviewScreen';
-import OrderConfirmationScreen from './src/screens/OrderConfirmationScreen';
+import OrderTrackingScreen from './src/screens/OrderTrackingScreen';
+import DashboardScreen from './src/screens/DashboardScreen';
 
 import { CartProvider, useCart } from './src/context/CartContext';
 import type { DeliveryDetails } from './src/screens/OrderReviewScreen';
@@ -20,7 +26,7 @@ import {
   getAccessToken,
   deleteAccessToken,
 } from './src/services/tokenStorage';
-import { getCurrentUser } from './src/services/api';
+import { getCurrentUser, type Order } from './src/services/api';
 
 // The original Adobe Express animation
 const introVideo = require('./assets/videos/balance-intro.mp4');
@@ -65,52 +71,72 @@ function AnimatedLogoIntro({
 
 function BalanceApp() {
   const { clearCart } = useCart();
+  const { ready, hasChosenLanguage } = useLanguage();
   // Track whether the user is authenticated
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   // Identify each authenticated session
   const [sessionVersion, setSessionVersion] = useState(0);
-
+  
   // Manage navigation between application screens
   const [currentScreen, setCurrentScreen] = useState<
     | 'welcome'
     | 'auth'
+    | 'forgot'
     | 'chat'
+    | 'products'
     | 'cart'
     | 'checkout'
     | 'review'
-    | 'confirmation'
+    | 'tracking'
+    | 'dashboard'
   >('welcome');
+
+  // Which screen the cart's back button returns to
+  const [cartReturn, setCartReturn] = useState<'products' | 'chat'>('chat');
+
+  // Which screen the meals page's back button returns to
+  const [productsReturn, setProductsReturn] = useState<
+    'welcome' | 'dashboard'
+  >('welcome');
+
+  // Where to go after the user logs in: the button they pressed first
+  const [afterLogin, setAfterLogin] = useState<'products' | 'chat'>('chat');
 
   // Store delivery details while navigating
   const [deliveryDetails, setDeliveryDetails] =
     useState<DeliveryDetails | null>(null);
 
+  // The order being tracked
+  const [activeOrder, setActiveOrder] = useState<Order | null>(null);
+
   // Skip intro video on web only
   const [introFinished, setIntroFinished] = useState(
     Platform.OS === 'web'
   );
-  
-  // Log out and remove user-specific temporary data
-// Log out and clear user-specific data
-const handleLogout = async () => {
-  try {
-    // Remove the saved JWT from secure storage
-    await deleteAccessToken();
 
-    // Mark the user as logged out
-    setIsAuthenticated(false);
-   // Reset session-specific screens
-    setSessionVersion((version) => version + 1);
-    // Clear shopping cart and checkout data
-    clearCart();
-    setDeliveryDetails(null);
+  // Log out and clear user-specific data
+  const handleLogout = async () => {
+    try {
+      // Remove the saved JWT from secure storage
+      await deleteAccessToken();
+      await signOutFromGoogle();
 
-    // Return to the login screen
-    setCurrentScreen('auth');
-  } catch (error) {
-    console.error('Unable to complete logout', error);
-  }
-};
+      // Mark the user as logged out
+      setIsAuthenticated(false);
+      // Reset session-specific screens
+      setSessionVersion((version) => version + 1);
+      // Clear shopping cart, checkout data and the tracked order
+      clearCart();
+      setDeliveryDetails(null);
+      setActiveOrder(null);
+
+      // Return to the login screen
+      setCurrentScreen('auth');
+    } catch (error) {
+      console.error('Unable to complete logout', error);
+    }
+  };
+
   // Check for a previously authenticated session
   const [sessionChecked, setSessionChecked] = useState(
     Platform.OS === 'web'
@@ -134,10 +160,10 @@ const handleLogout = async () => {
         const user = await getCurrentUser(token);
 
         if (!cancelled && user) {
-  // The backend verified the saved access token
-  setIsAuthenticated(true);
-  setCurrentScreen('chat');
-}
+          // The backend verified the saved access token
+          setIsAuthenticated(true);
+          setCurrentScreen('chat');
+        }
       } catch {
         // Keep the current screen if verification fails
       } finally {
@@ -152,29 +178,22 @@ const handleLogout = async () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, 
+  []);
 
-// Wait for native session verification
-if (!sessionChecked) {
-  return (
-    <View style={styles.introScreen}>
-      <StatusBar style="dark" />
-    </View>
-  );
-}
-// Prevent unauthenticated users from viewing protected screens
-const protectedScreens = [
-  'chat',
-  'cart',
-  'checkout',
-  'review',
-  'confirmation',
-];
 
-const activeScreen =
-  !isAuthenticated && protectedScreens.includes(currentScreen)
-    ? 'auth'
-    : currentScreen;
+  if (!ready) return <View style={styles.introScreen} />;
+  if (!hasChosenLanguage) return <LanguageScreen />;
+
+  // Wait for native session verification
+  if (!sessionChecked) {
+    return (
+      <View style={styles.introScreen}>
+        <StatusBar style="dark" />
+      </View>
+    );
+  }
+
   // Show the animated logo before the welcome screen
   if (!introFinished) {
     return (
@@ -184,84 +203,141 @@ const activeScreen =
     );
   }
 
-  // Share shopping cart data across all application screens
   return (
     <View style={styles.appContainer}>
-        <StatusBar style="dark" />
+      <LanguageSwitcher />
+      <StatusBar style="dark" />
 
-        {currentScreen === 'welcome' ? (
-          <WelcomeScreen
-            onStart={() => setCurrentScreen('auth')}
-          />
-        ) : currentScreen === 'auth' ? (
-<AuthScreen
-  onBack={() => setCurrentScreen('welcome')}
-  onContinue={() => {
-    setIsAuthenticated(true);
-    setCurrentScreen('chat');
-  }}
-/>        ) : currentScreen === 'chat' ? (
-          
-<AIChatScreen
-  key={sessionVersion}
-  onBack={handleLogout}
-  onOpenCart={() => setCurrentScreen('cart')}
-  onLogout={handleLogout}
-/>
+      {currentScreen === 'welcome' ? (
+        <WelcomeScreen
+          onBrowseMeals={() => {
+            // The meals page returns to the welcome page
+            setProductsReturn('welcome');
 
-        ) : currentScreen === 'cart' ? (
-          <CartScreen
-            onBack={() => setCurrentScreen('chat')}
-            onCheckout={() => setCurrentScreen('checkout')}
-          />
-        ) : currentScreen === 'checkout' ? (
-          <CheckoutScreen
-            onBack={() => setCurrentScreen('cart')}
-            initialDetails={deliveryDetails}
-            onReview={(details) => {
-              setDeliveryDetails(details);
-              setCurrentScreen('review');
-            }}
-          />
-        ) : currentScreen === 'review' && deliveryDetails ? (
-          <OrderReviewScreen
-            deliveryDetails={deliveryDetails}
-            onBack={() => setCurrentScreen('checkout')}
-            onConfirm={() => setCurrentScreen('confirmation')}
-          />
-        ) : currentScreen === 'confirmation' ? (
-          <OrderConfirmationScreen
-            onBackToChat={() => setCurrentScreen('chat')}
-          />
-        ) : (
-          <CheckoutScreen
-            onBack={() => setCurrentScreen('cart')}
-            initialDetails={deliveryDetails}
-            onReview={(details) => {
-              setDeliveryDetails(details);
-              setCurrentScreen('review');
-            }}
-          />
-        )}
-          </View>
+            if (isAuthenticated) {
+              setCurrentScreen('products');
+            } else {
+              setAfterLogin('products');
+              setCurrentScreen('auth');
+            }
+          }}
+          onAskAssistant={() => {
+            if (isAuthenticated) {
+              setCurrentScreen('chat');
+            } else {
+              setAfterLogin('chat');
+              setCurrentScreen('auth');
+            }
+          }}
+        />
+      ) : currentScreen === 'auth' ? (
+        <AuthScreen
+          onBack={() => setCurrentScreen('welcome')}
+          onContinue={() => {
+            setIsAuthenticated(true);
+            setCurrentScreen(afterLogin);
+          }}
+          onForgotPassword={() => setCurrentScreen('forgot')}
+        />
+      ) : currentScreen === 'forgot' ? (
+        <ForgotPasswordScreen
+          onBack={() => setCurrentScreen('auth')}
+          onDone={() => setCurrentScreen('auth')}
+        />
+      ) : currentScreen === 'products' ? (
+        <ProductsScreen
+          onBack={() => setCurrentScreen(productsReturn)}
+          onOpenAssistant={() => setCurrentScreen('chat')}
+          onOpenCart={() => {
+            setCartReturn('products');
+            setCurrentScreen('cart');
+          }}
+        />
+      ) : currentScreen === 'chat' ? (
+        <AIChatScreen
+          key={sessionVersion}
+          onBack={handleLogout}
+          onOpenCart={() => {
+            setCartReturn('chat');
+            setCurrentScreen('cart');
+          }}
+          onOpenDashboard={() => setCurrentScreen('dashboard')}
+          onLogout={handleLogout}
+        />
+      ) : currentScreen === 'dashboard' ? (
+        <DashboardScreen
+          onBack={() => setCurrentScreen('chat')}
+          onBrowseMeals={() => {
+            // The meals page returns to the dashboard
+            setProductsReturn('dashboard');
+            setCurrentScreen('products');
+          }}
+        />
+      ) : currentScreen === 'cart' ? (
+        <CartScreen
+          onBack={() => setCurrentScreen(cartReturn)}
+          onCheckout={() => setCurrentScreen('checkout')}
+        />
+      ) : currentScreen === 'checkout' ? (
+        <CheckoutScreen
+          onBack={() => setCurrentScreen('cart')}
+          initialDetails={deliveryDetails}
+          onReview={(details) => {
+            setDeliveryDetails(details);
+            setCurrentScreen('review');
+          }}
+        />
+      ) : currentScreen === 'review' && deliveryDetails ? (
+        <OrderReviewScreen
+          deliveryDetails={deliveryDetails}
+          onBack={() => setCurrentScreen('checkout')}
+          onPlaced={(order) => {
+            clearCart();
+            setActiveOrder(order);
+            setCurrentScreen('tracking');
+          }}
+        />
+      ) : currentScreen === 'tracking' && activeOrder ? (
+        <OrderTrackingScreen
+          order={activeOrder}
+          onDone={() => setCurrentScreen('products')}
+        />
+      ) : (
+        // Safety net: a screen name that does not match shows the
+        // welcome page, never the checkout by mistake
+        <WelcomeScreen
+          onBrowseMeals={() => {
+            setProductsReturn('welcome');
+            setCurrentScreen(isAuthenticated ? 'products' : 'auth');
+          }}
+          onAskAssistant={() =>
+            setCurrentScreen(isAuthenticated ? 'chat' : 'auth')
+          }
+        />
+      )}
+    </View>
   );
 }
+
 export default function App() {
   return (
+    <LanguageProvider>
     <CartProvider>
-      <BalanceApp />
+    <BalanceApp />
     </CartProvider>
+    </LanguageProvider>
   );
 }
+
 const styles = StyleSheet.create({
   appContainer: {
     flex: 1,
-    backgroundColor: '#F6F8F2',
+    backgroundColor: '#F5F7F2',
   },
 
   introScreen: {
     flex: 1,
-    backgroundColor: '#F6F8F2',
+    backgroundColor: '#F5F7F2',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -269,6 +345,7 @@ const styles = StyleSheet.create({
   introVideo: {
     width: '100%',
     height: '100%',
-    backgroundColor: '#F6F8F2',
+    backgroundColor: '#F5F7F2',
+    
   },
 });

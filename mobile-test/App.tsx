@@ -247,11 +247,11 @@ function BalanceApp() {
       ) : currentScreen === 'chat' ? (
         <AIChatScreen
           key={sessionVersion}
-          onBack={handleLogout}
-          onOpenCart={() => {
-            setCartReturn('chat');
-            setCurrentScreen('cart');
-          }}
+        onBack={() => setCurrentScreen('welcome')}
+        onOpenCart={() => {
+           setCartReturn('chat');
+           setCurrentScreen('cart');
+      }}
           onOpenDashboard={() => setCurrentScreen('dashboard')}
           onLogout={handleLogout}
         />

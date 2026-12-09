@@ -147,6 +147,7 @@ export default function CustomizeMealSheet({
         const count = portions[item.ingredient_id] ?? item.default_portions;
         return {
           id: String(item.ingredient_id),
+          name: item.name,
           grams: count * item.portion_g,
           included: count > 0,
           portions: count,

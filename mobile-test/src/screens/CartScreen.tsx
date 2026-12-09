@@ -140,7 +140,7 @@ export default function CartScreen({
                         key={ingredient.id}
                         style={styles.customizationText}
                       >
-                        {ingredient.id}: {' '}
+                        {ingredient.name ?? ingredient.id}: {' '}
                         {ingredient.included
                           ? `${ingredient.grams} g`
                           : 'Removed'}

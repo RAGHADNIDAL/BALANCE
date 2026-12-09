@@ -24,6 +24,8 @@ export type MealIngredient = {
 
 export type CustomizedIngredient = {
   id: string;
+  // Ingredient name, shown in the cart instead of the id
+  name?: string;
   grams: number;
   included: boolean;
   // Number of portions (the server prices the order from this)
@@ -47,6 +49,7 @@ export default function MealCustomizationCard({
     () =>
       ingredients.map((ingredient) => ({
         id: ingredient.id,
+        name: ingredient.name,
         grams: ingredient.grams,
         included: true,
       }))

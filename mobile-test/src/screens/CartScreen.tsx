@@ -1,11 +1,5 @@
-import {
-  Image,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, Text, View } from '../i18n/ui';
+import { Image, ScrollView, StyleSheet } from 'react-native';
  import CartIcon from '../components/CartIcon';
 import BalanceLogo from '../components/BalanceLogo';
 import { useCart } from '../context/CartContext';
@@ -278,7 +272,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E2ECE1',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
+    marginEnd: 14,
   },
   backArrow: {
     fontSize: 31,
@@ -372,7 +366,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F1F5EF',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 13,
+    marginEnd: 13,
   },
   mealEmoji: {
     fontSize: 30,

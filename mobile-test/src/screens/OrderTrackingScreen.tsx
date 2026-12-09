@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState } from 'react';import {
-  Alert,
+import { useAnimatedValue } from '../hooks/useAnimatedValue';
+import { getActiveLanguage } from '../i18n/localize';
+import { Alert, Pressable, Text, View } from '../i18n/ui';
+import { useEffect, useState } from 'react';import {
   Animated,
   Easing,
   Linking,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import LiveMap from '../components/LiveMap';
@@ -51,7 +50,7 @@ function clockTime(iso: string): string {
   if (Number.isNaN(date.getTime())) {
     return '';
   }
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleTimeString(getActiveLanguage() === 'ar' ? 'ar-JO' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
 }
 
 // ---------------------------------------------------------------------
@@ -157,7 +156,7 @@ export default function OrderTrackingScreen({
   }, [order.id, finished]);
 
   // Screen enters softly
-  const enter = useRef(new Animated.Value(0)).current;
+  const enter = useAnimatedValue(0);
   useEffect(() => {
     Animated.timing(enter, {
       toValue: 1,
@@ -168,7 +167,7 @@ export default function OrderTrackingScreen({
   }, [enter]);
 
   // Blinking "live" dot
-  const pulse = useRef(new Animated.Value(0.35)).current;
+  const pulse = useAnimatedValue(0.35);
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
@@ -181,9 +180,7 @@ export default function OrderTrackingScreen({
   }, [pulse]);
 
   // Progress bar between the five stages
-  const bar = useRef(
-    new Animated.Value(Math.max(order.stage_index, 0) / 4)
-  ).current;
+  const bar = useAnimatedValue(Math.max(order.stage_index, 0) / 4);
   useEffect(() => {
     Animated.timing(bar, {
       toValue: Math.max(order.stage_index, 0) / 4,
@@ -524,7 +521,7 @@ const styles = StyleSheet.create({
     height: 8,
     borderRadius: 4,
     backgroundColor: COLORS.accent,
-    marginRight: 7,
+    marginEnd: 7,
   },
   liveText: {
     fontSize: 10,
@@ -549,7 +546,7 @@ const styles = StyleSheet.create({
     height: 74,
     borderRadius: 37,
     backgroundColor: COLORS.forest,
-    marginLeft: 14,
+    marginStart: 14,
   },
   etaNumber: {
     fontSize: 28,
@@ -667,7 +664,7 @@ const styles = StyleSheet.create({
   },
   riderInfo: {
     flex: 1,
-    marginLeft: 12,
+    marginStart: 12,
   },
   riderName: {
     fontSize: 15,
@@ -732,7 +729,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 13,
     color: COLORS.moss,
-    marginLeft: 8,
+    marginStart: 8,
   },
   timelineLabelOn: {
     color: COLORS.ink,
@@ -752,7 +749,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: COLORS.ink,
     fontWeight: '600',
-    marginRight: 10,
+    marginEnd: 10,
   },
   itemPrice: {
     fontSize: 13,

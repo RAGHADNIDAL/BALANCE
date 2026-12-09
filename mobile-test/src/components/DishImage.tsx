@@ -1,4 +1,5 @@
-import { Image, Text, View } from 'react-native';
+import { Text, View } from '../i18n/ui';
+import { Image } from 'react-native';
 import { COLORS } from '../constants/colors';
 
 // A round dish: the whole photo sits INSIDE the circle (with a little

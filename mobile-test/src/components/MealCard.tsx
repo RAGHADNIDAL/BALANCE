@@ -1,10 +1,5 @@
-import {
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, Text, View } from '../i18n/ui';
+import { Image, StyleSheet } from 'react-native';
 
 type MealCardProps = {
   name: string;

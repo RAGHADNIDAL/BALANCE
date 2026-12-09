@@ -1,12 +1,10 @@
+import { Pressable, Text, View } from '../i18n/ui';
 import { useState } from 'react';
 import {
   Modal,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   useWindowDimensions,
-  View,
 } from 'react-native';
 import DishImage from './DishImage';
 import CustomizeMealSheet, {
@@ -297,8 +295,8 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     backgroundColor: COLORS.white,
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
+    borderTopStartRadius: 30,
+    borderTopEndRadius: 30,
     paddingHorizontal: 22,
     paddingTop: 16,
     paddingBottom: 34,

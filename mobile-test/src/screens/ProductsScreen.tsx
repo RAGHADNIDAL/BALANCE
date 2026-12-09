@@ -1,12 +1,10 @@
+import { Pressable, Text, View } from '../i18n/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   useWindowDimensions,
-  View,
 } from 'react-native';
 import BalanceLogo from '../components/BalanceLogo';
 import CartIcon from '../components/CartIcon';

@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from '../i18n/ui';
+import { StyleSheet } from 'react-native';
 
 import { COLORS } from '../constants/colors';
 import type { Coords } from '../constants/order';

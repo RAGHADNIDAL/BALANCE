@@ -7,8 +7,8 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-    "supportsTablet": true,
-    "bundleIdentifier": "com.raghadnidal.balance"
+      "supportsTablet": true,
+      "bundleIdentifier": "com.raghadnidal.balance"
     },
     "android": {
       "adaptiveIcon": {
@@ -23,17 +23,11 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-        "plugins": [
+    "plugins": [
       "expo-status-bar",
       "expo-video",
       "expo-secure-store",
-      "expo-audio",
-      [
-        "@react-native-google-signin/google-signin",
-        {
-          "iosUrlScheme": "com.googleusercontent.apps.955573260334-qikkmjvhj6dt8co27bjsbonu2g8781si"
-        }
-      ]
+      "expo-audio"
     ]
   }
 }

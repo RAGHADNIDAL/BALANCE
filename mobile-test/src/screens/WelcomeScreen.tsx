@@ -1,13 +1,11 @@
+import { useAnimatedValue } from '../hooks/useAnimatedValue';
+import { Pressable, Text, View } from '../i18n/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { 
+import {
   Animated,
   Easing,
-  Image,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
 
 import type { ImageSourcePropType } from 'react-native';
@@ -86,8 +84,8 @@ export default function WelcomeScreen({
 const [showIntro, setShowIntro] = useState(false);
 
   // Intro animation values
-  const introOpacity = useRef(new Animated.Value(0)).current;
-  const introScale = useRef(new Animated.Value(0.88)).current;
+  const introOpacity = useAnimatedValue(0);
+  const introScale = useAnimatedValue(0.88);
 
   // Current visible meal index
   const indexRef = useRef(0);
@@ -96,20 +94,14 @@ const [showIntro, setShowIntro] = useState(false);
   const busyRef = useRef(false);
 
   // Keep all meal images mounted
-  const imageOpacity = useRef(
-    meals.map((_, i) => new Animated.Value(i === 0 ? 1 : 0))
-  ).current;
+  const [imageOpacity] = useState(() => meals.map((_, i) => new Animated.Value(i === 0 ? 1 : 0)));
 
-  const imageRotation = useRef(
-    meals.map(() => new Animated.Value(0))
-  ).current;
+  const [imageRotation] = useState(() => meals.map(() => new Animated.Value(0)));
 
-  const imageScale = useRef(
-    meals.map(() => new Animated.Value(1))
-  ).current;
+  const [imageScale] = useState(() => meals.map(() => new Animated.Value(1)));
 
   // Meal information animation
-  const infoOpacity = useRef(new Animated.Value(1)).current;
+  const infoOpacity = useAnimatedValue(1);
 
   // Automatic carousel timer
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(
@@ -656,7 +648,7 @@ introOverlay: {
   brandLogo: {
     width: 50,
     height: 48,
-    marginRight: 1,
+    marginEnd: 1,
     tintColor: '#042217',
   },
 
@@ -927,7 +919,7 @@ titleItalic: {
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 3,
-    marginLeft: 10,
+    marginStart: 10,
   },
   freeBadgeText: {
     color: COLORS.white,

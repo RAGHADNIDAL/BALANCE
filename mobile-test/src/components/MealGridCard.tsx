@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from '../i18n/ui';
+import { StyleSheet } from 'react-native';
 import DishImage from './DishImage';
 import { COLORS } from '../constants/colors';
 import { getProductImageUrl, type Product } from '../services/api';
@@ -116,7 +117,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: 6,
   },
-  sub: { flex: 1, fontSize: 11, color: COLORS.moss, marginRight: 8 },
+  sub: { flex: 1, fontSize: 11, color: COLORS.moss, marginEnd: 8 },
   plus: {
     width: 32,
     height: 32,

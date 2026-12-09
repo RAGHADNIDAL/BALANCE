@@ -1,5 +1,7 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { Animated, Easing, View } from 'react-native';
+import { useAnimatedValue } from '../hooks/useAnimatedValue';
+import { View } from '../i18n/ui';
+import { useEffect, useId, useState } from 'react';
+import { Animated, Easing } from 'react-native';
 import Svg, {
   Circle,
   Defs,
@@ -37,8 +39,8 @@ export default function AvocadoMascot({
   const fleshId = `flesh${uid}`;
   const pitId = `pit${uid}`;
  
-  const float = useRef(new Animated.Value(0)).current;
-  const hop = useRef(new Animated.Value(0)).current;
+  const float = useAnimatedValue(0);
+  const hop = useAnimatedValue(0);
   const [blink, setBlink] = useState(false);
  
   // Gentle floating up and down
@@ -256,7 +258,7 @@ export default function AvocadoMascot({
 // Small wrapper for chat rows
 export function MascotAvatar({ mood = 'idle' }: { mood?: MascotMood }) {
   return (
-    <View style={{ width: 34, height: 41, marginRight: 9 }}>
+    <View style={{ width: 34, height: 41, marginEnd: 9 }}>
       <AvocadoMascot mood={mood} size={34} animated={false} />
     </View>
   );

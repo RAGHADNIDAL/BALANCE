@@ -1,11 +1,7 @@
+import { Pressable, Text, View } from '../i18n/ui';
 
 import { useState } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { StyleSheet } from 'react-native';
 
 // Ingredient data supplied by the parent component
 export type MealIngredient = {
@@ -23,8 +19,8 @@ export type MealIngredient = {
 };
 
 export type CustomizedIngredient = {
-  id: string;
-  // Ingredient name, shown in the cart instead of the id
+   id: string;
+  // Display metadata only; requests continue to use ingredient IDs.
   name?: string;
   grams: number;
   included: boolean;

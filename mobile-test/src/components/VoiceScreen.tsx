@@ -1,5 +1,7 @@
+import { useAnimatedValue } from '../hooks/useAnimatedValue';
+import { Pressable, Text, View } from '../i18n/ui';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Modal, StyleSheet } from 'react-native';
 import {
   RecordingPresets,
   requestRecordingPermissionsAsync,
@@ -38,7 +40,7 @@ async function uriToBase64(uri: string): Promise<{ base64: string; mime: string 
   };
 }
  
-export default function VoiceScreen({ visible, onClose, onSend }: Props) {
+function VoiceSession({ visible, onClose, onSend }: Props) {
   const recorder = useAudioRecorder(RECORDING_OPTIONS);
   const recorderState = useAudioRecorderState(recorder, 100);
  
@@ -47,8 +49,9 @@ export default function VoiceScreen({ visible, onClose, onSend }: Props) {
   const [fullText, setFullText] = useState('');
   const [shownText, setShownText] = useState('');
  
-  const pulse = useRef(new Animated.Value(1)).current;
+  const pulse = useAnimatedValue(1);
   const recording = useRef(false);
+  const activeSession = useRef(false);
  
   // Orb pulse follows the loudness of the voice
   useEffect(() => {
@@ -74,27 +77,27 @@ export default function VoiceScreen({ visible, onClose, onSend }: Props) {
     setPhase('error');
   };
  
-  const startRecording = async () => {
-    setFullText('');
-    setShownText('');
-    setErrorText('');
-    setPhase('starting');
-    try {
-      const permission = await requestRecordingPermissionsAsync();
+  const startRecording = () => requestRecordingPermissionsAsync().then(async permission => {
+      if (!activeSession.current) return;
+      setFullText('');
+      setShownText('');
+      setErrorText('');
       if (!permission.granted) {
         fail('Please allow microphone access to talk to BALANCE.');
         return;
       }
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+      if (!activeSession.current) return;
       await recorder.prepareToRecordAsync();
+      if (!activeSession.current) { await recorder.stop().catch(() => {}); return; }
       recorder.record();
       recording.current = true;
       setPhase('listening');
-    } catch (error) {
+    }).catch(error => {
+      if (!activeSession.current) return;
       console.error('Voice start error:', error);
       fail('Could not start the microphone.');
-    }
-  };
+    });
  
   const stopAndTranscribe = async () => {
     if (!recording.current) return;
@@ -132,12 +135,14 @@ export default function VoiceScreen({ visible, onClose, onSend }: Props) {
   // Open: start listening. Close: make sure the microphone is released.
   useEffect(() => {
     if (visible) {
-      startRecording();
+      activeSession.current = true;
+      void startRecording();
     }
     return () => {
+      activeSession.current = false;
       if (recording.current) {
         recording.current = false;
-        recorder.stop().catch(() => {});
+        void recorder.stop().catch(() => {}).finally(() => setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }).catch(() => {}));
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -148,7 +153,6 @@ export default function VoiceScreen({ visible, onClose, onSend }: Props) {
     if (!fullText) return;
     const words = fullText.split(' ');
     let i = 0;
-    setShownText('');
     const timer = setInterval(() => {
       i += 1;
       setShownText(words.slice(0, i).join(' '));
@@ -171,9 +175,10 @@ export default function VoiceScreen({ visible, onClose, onSend }: Props) {
     : '';
  
   const close = () => {
+    activeSession.current = false;
     if (recording.current) {
       recording.current = false;
-      recorder.stop().catch(() => {});
+      void recorder.stop().catch(() => {}).finally(() => setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }).catch(() => {}));
     }
     onClose();
   };
@@ -186,7 +191,7 @@ export default function VoiceScreen({ visible, onClose, onSend }: Props) {
  
   const onMicPress = () => {
     if (phase === 'listening') stopAndTranscribe();
-    else if (phase === 'done' || phase === 'error') startRecording();
+    else if (phase === 'done' || phase === 'error') { setPhase('starting'); void startRecording(); }
   };
  
   return (
@@ -214,7 +219,7 @@ export default function VoiceScreen({ visible, onClose, onSend }: Props) {
           ) : (
             <>
               <Text style={styles.status}>{statusLabel}</Text>
-              {!!shownText && <Text style={styles.transcript}>{shownText}</Text>}
+              {!!shownText && <Text localize={false} style={styles.transcript}>{shownText}</Text>}
             </>
           )}
         </View>
@@ -297,3 +302,7 @@ const styles = StyleSheet.create({
   sideSpacer: { width: 52, height: 52 },
 });
  
+
+export default function VoiceScreen(props: Props) {
+  return props.visible ? <VoiceSession {...props} /> : null;
+}
